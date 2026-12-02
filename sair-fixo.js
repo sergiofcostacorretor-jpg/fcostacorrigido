@@ -5,8 +5,8 @@
    - o botão Voltar do navegador não tira da página;
    - a única saída é o botão dourado "Sair", sempre visível no topo.
    Uso: FCSairFixo.ligar(funcaoQueSai)  e  FCSairFixo.desligar()
-   Nas páginas públicas (icones.js), quando o Sérgio está logado: FCSairFixo.ligar(fn, true)
-   mostra só o botão Sair (sem prender a página). */
+   Nas páginas públicas (icones.js): FCSairFixo.ligar(fn, 'pub') mostra o Sair para todos
+   e prende a página (pedido do Sérgio em 02/12/2026). */
 (function () {
   if (window.FCSairFixo) return;
   var ligado = false, liberado = false, fnSair = null, btn = null, histOk = false;
@@ -41,7 +41,7 @@
     btn = document.createElement('button');
     btn.type = 'button';
     btn.id = 'fc-sair';
-    btn.title = 'Sair da área restrita';
+    btn.title = 'Sair';
     btn.setAttribute('aria-label', 'Sair');
     btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.6 6.6a8 8 0 1 0 10.8 0"/></svg><span>Sair</span>';
     btn.addEventListener('click', function () { if (fnSair) fnSair(); });
@@ -60,7 +60,7 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
     var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
-    if (u.origin !== location.origin) return;
+    if (!/^https?:$/.test(u.protocol)) return;
     if (u.pathname === location.pathname && u.search === location.search) return; // só troca de #
     liberado = true;
     setTimeout(function () { liberado = false; }, 3000);
@@ -82,10 +82,12 @@
   });
 
   window.FCSairFixo = {
-    ligar: function (sair, soBotao) {
+    ligar: function (sair, modo) {
+      // modo 'pub': site público (botão abaixo do cabeçalho, página presa)
+      var pub = modo === 'pub', soBotao = modo === true;
       fnSair = sair; ligado = !soBotao; liberado = false;
       var vai = function () { criaBotao(); btn.style.display = '';
-        if (soBotao) { btn.classList.add('fc-pub'); return; }
+        if (soBotao || pub) { btn.classList.add('fc-pub'); if (pub) prendeHistorico(); return; }
         document.body.classList.add('fc-sair-on');
         if (!document.querySelector('.topo-in,#top,body>header')) document.body.classList.add('fc-sair-espaco'); prendeHistorico(); };
       if (document.body) vai(); else document.addEventListener('DOMContentLoaded', vai);
