@@ -1001,7 +1001,7 @@ var ST_LABEL={venda:'A Venda',aluguel:'Aluguel',lancamento:'Lancamento',panfleto
 var SLUG_PAG={venda:'comprar',aluguel:'alugar',lancamento:'lancamento',panfleto:'panfleto',vendido:'vendido'};
 var GRUPOS_COR={'Servicos':'rgba(214,178,102,.85)','Conteudo':'rgba(255,255,255,.75)','Outros':'rgba(163,163,163,.8)'};
 
-auth.onAuthStateChanged(function(user){if(user){_usuarioAtual=user;document.getElementById('ls').classList.remove('on');document.getElementById('app').style.display='block';var em=user.email||'';document.getElementById('u-email').textContent=em;document.getElementById('u-av').textContent=(em.charAt(0)||'?').toUpperCase();try{localStorage.setItem('fc_logado','1');}catch(e){}if(/[?&]sair=1/.test(location.search)){history.replaceState(null,'',location.pathname);sairDireto();return;}iniciarFB();renderMinhaConta();if(window.FCSairFixo)FCSairFixo.ligar(fazerLogout);}else{_usuarioAtual=null;try{localStorage.removeItem('fc_logado');}catch(e){}if(window.FCSairFixo)FCSairFixo.desligar();document.getElementById('ls').classList.add('on');document.getElementById('app').style.display='none';}});
+auth.onAuthStateChanged(function(user){if(user){_usuarioAtual=user;document.getElementById('ls').classList.remove('on');document.getElementById('app').style.display='block';var em=user.email||'';document.getElementById('u-email').textContent=em;document.getElementById('u-av').textContent=(em.charAt(0)||'?').toUpperCase();try{localStorage.setItem('fc_logado','1');}catch(e){}if(/[?&]sair=1/.test(location.search)){history.replaceState(null,'',location.pathname);sairDireto();return;}iniciarFB();renderMinhaConta();setTimeout(function(){if(!ghCfg()&&!_cofreChave)ghRecuperar();},4000);if(window.FCSairFixo)FCSairFixo.ligar(fazerLogout);}else{_usuarioAtual=null;try{localStorage.removeItem('fc_logado');}catch(e){}if(window.FCSairFixo)FCSairFixo.desligar();document.getElementById('ls').classList.add('on');document.getElementById('app').style.display='none';}});
 var _imovelRef=null,_imovelListener=null,_pausarListener=false;
 function iniciarFB(){if(_fbOk)return;_fbOk=true;_pausarListener=false;_imovelRef=db.ref('fcosta_imoveis');_imovelListener=_imovelRef.on('value',function(snap){if(_pausarListener)return;var d=snap.val()||{};var todos_raw=Object.entries(d).map(function(e){return Object.assign({},e[1],{id:e[0]});});var excluidos=todos_raw.filter(function(i){return i._del===true||i._excluido===true;});if(excluidos.length){excluidos.forEach(function(i){db.ref('fcosta_imoveis/'+i.id).remove().catch(function(){});});}_todos=todos_raw.filter(function(i){return i._del!==true&&i._excluido!==true;});atualizarStats();filtrar();try{renderDestino();}catch(e){}var pc=document.getElementById('p-codigos');if(pc&&pc.classList.contains('on'))renderCodigos();var pr=document.getElementById('p-refs');if(pr&&pr.classList.contains('on'))refRender();if(!window._edUrl){window._edUrl=1;var _q=new URLSearchParams(location.search).get('editar');if(_q&&_todos.find(function(x){return x.id===_q;})){editarImovel(_q);}}});}
 function pararFB(){if(_imovelRef&&_imovelListener){_imovelRef.off('value',_imovelListener);_imovelRef=null;_imovelListener=null;}_fbOk=false;_pausarListener=false;}
@@ -1025,6 +1025,7 @@ function fazerLogin(){
   btn.classList.add('loading');btn.disabled=true;
   auth.signInWithEmailAndPassword(email,senha).then(function(){
     btn.classList.remove('loading');btn.disabled=false;
+    cofreAoEntrar(senha);
     _loginTentativas=0;_loginBloqueadoAte=0;
   }).catch(function(e){
     btn.classList.remove('loading');btn.disabled=false;
@@ -1158,7 +1159,7 @@ function salvar(){
     setTimeout(function(){
       if(status==='panfleto')return;
       if(ghCfg())publicarSite(true);
-      else toast('Salvo! Para o site atualizar sozinho depois de salvar, toque em ⚙ GitHub (só uma vez).','warn');
+      else ghRecuperar().then(function(c){if(c)publicarSite(true);else toast('Salvo no painel, mas o site NÃO foi atualizado: falta o código do GitHub. Toque em ⚙ GitHub.',true);});
     },2500);
   }).catch(function(e){
     setSalvando(false);_pausarListener=false;
@@ -1448,10 +1449,103 @@ function ghConfigurar(forcar){
   var tk=prompt('Cole aqui o seu código do GitHub (token).\n\nVocê só precisa fazer isso uma vez neste aparelho.','');
   if(!tk||!tk.trim())return ghCfg();
   c={repo:GH_PADRAO.repo,branch:GH_PADRAO.branch,token:tk.trim()};
-  ghSalvar(c);
+  ghSalvar(c);setTimeout(function(){cofreTrancar(c.token);},300);
   toast('✅ Código salvo. Da próxima vez é só tocar em Publicar.');
   return c;
 }
+/* ── Cofre do código do GitHub ──
+   O código fica guardado no Firebase CRIPTOGRAFADO com a senha do painel (PBKDF2 + AES-GCM, no próprio navegador).
+   Sem a senha ninguém consegue ler. A senha nunca é guardada: só a chave fica na memória enquanto o painel está aberto.
+   Assim, se o navegador apagar o código (limpeza, antivírus, outro aparelho), ele volta sozinho ao entrar com a senha. */
+var _cofreChave=null,_cofreSal=null,COFRE_IT=310000;
+function _b64(u){var s='';u=new Uint8Array(u);for(var i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s);}
+function _unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}
+function cofreRef(){var u=auth.currentUser;return u?db.ref('fcosta_cofre/'+u.uid+'/gh'):null;}
+function cofreDerivar(senha,sal,it){return crypto.subtle.importKey('raw',new TextEncoder().encode(senha),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:sal,iterations:it,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);});}
+/* abre o cofre com a senha: devolve o código guardado (ou null se ainda não há código ou a senha mudou) */
+function cofreAbrir(senha){
+  var ref=cofreRef();if(!ref||!window.crypto||!crypto.subtle)return Promise.resolve(null);
+  return ref.once('value').then(function(s){
+    var v=s.val();
+    if(!v||!v.ct){_cofreSal=crypto.getRandomValues(new Uint8Array(16));return cofreDerivar(senha,_cofreSal,COFRE_IT).then(function(k){_cofreChave=k;return null;});}
+    var sal=_unb64(v.sal);
+    return cofreDerivar(senha,sal,v.it||COFRE_IT).then(function(k){
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:_unb64(v.iv)},k,_unb64(v.ct)).then(function(p){_cofreChave=k;_cofreSal=sal;return new TextDecoder().decode(p);},function(){
+        /* senha diferente da que trancou: prepara uma chave nova (o cofre é regravado com o código atual) */
+        _cofreSal=crypto.getRandomValues(new Uint8Array(16));return cofreDerivar(senha,_cofreSal,COFRE_IT).then(function(k2){_cofreChave=k2;return null;});
+      });
+    });
+  }).catch(function(e){console.warn('cofre',e);return null;});
+}
+function cofreGuardar(token){
+  var ref=cofreRef();if(!ref||!_cofreChave||!token)return Promise.resolve();
+  var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},_cofreChave,new TextEncoder().encode(token)).then(function(ct){
+    return ref.set({v:1,it:COFRE_IT,sal:_b64(_cofreSal),iv:_b64(iv),ct:_b64(ct),em:new Date().toISOString()});
+  }).catch(function(e){console.warn('cofre',e);});
+}
+/* confere a senha do painel no Firebase antes de usar (evita trancar o cofre com senha errada) */
+function cofreConferir(senha){
+  var u=auth.currentUser;if(!u||!u.email||!senha)return Promise.resolve(false);
+  return u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,senha)).then(function(){return true;},function(){return false;});
+}
+/* código colado com o painel aberto sem digitar senha: pede a senha uma vez para guardar no cofre */
+function cofreTrancar(token){
+  if(_cofreChave)return cofreGuardar(token);
+  return cofrePedirSenha('Para o código <b>nunca mais sumir</b>, digite a senha do painel. Ele fica guardado com segurança (trancado com a sua senha).','Guardar','Agora não').then(function(senha){
+    if(!senha)return;
+    return cofreConferir(senha).then(function(ok){
+      if(!ok){toast('Senha não confere. O código ficou só neste aparelho.',true);return;}
+      return cofreAbrir(senha).then(function(){return cofreGuardar(token);}).then(function(){toast('✅ Código guardado no cofre.');});
+    });
+  });
+}
+/* depois do login com senha: devolve o código se sumiu, ou guarda no cofre o que já está no aparelho */
+function cofreAoEntrar(senha){
+  return cofreAbrir(senha).then(function(tok){
+    var c=ghCfg();
+    if(c){if(tok!==c.token)return cofreGuardar(c.token);return;}
+    if(tok){ghSalvar({repo:GH_PADRAO.repo,branch:GH_PADRAO.branch,token:tok});toast('✅ Código do GitHub recuperado. O site volta a atualizar sozinho.');}
+  });
+}
+/* janelinha para digitar a senha do painel (fica escondida, não aparece na tela) */
+function cofrePedirSenha(txt,bOk,bNao){
+  return new Promise(function(ok){
+    var m=document.createElement('div');
+    m.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px';
+    m.innerHTML='<div role="dialog" aria-modal="true" style="background:#141412;color:#EDE8DF;border:1px solid #C9A96E;border-radius:14px;max-width:420px;width:100%;padding:20px;font:16px Inter,system-ui,sans-serif">'+
+      '<b style="display:block;font-size:18px;color:#E3CFA4;margin-bottom:8px">Código do GitHub</b><p style="margin:0 0 12px;line-height:1.45">'+txt+'</p>'+
+      '<input type="password" autocomplete="current-password" placeholder="Senha do painel" style="width:100%;box-sizing:border-box;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #C9A96E;background:#0C0C0C;color:#fff;font:inherit">'+
+      '<div style="display:flex;gap:10px;margin-top:14px"><button type="button" data-a="ok" style="flex:1;min-height:48px;border:0;border-radius:10px;background:#C9A96E;color:#0C0C0C;font:600 16px Inter,system-ui,sans-serif;cursor:pointer">'+(bOk||'Recuperar')+'</button>'+
+      '<button type="button" data-a="nao" style="flex:1;min-height:48px;border:1px solid rgba(237,232,223,.25);border-radius:10px;background:transparent;color:#EDE8DF;font:inherit;cursor:pointer">'+(bNao||'Agora não')+'</button></div></div>';
+    document.body.appendChild(m);
+    var inp=m.querySelector('input');setTimeout(function(){inp.focus();},50);
+    function fim(v){m.remove();ok(v);}
+    m.querySelector('[data-a=ok]').onclick=function(){fim(inp.value||null);};
+    m.querySelector('[data-a=nao]').onclick=function(){fim(null);};
+    inp.onkeydown=function(e){if(e.key==='Enter')fim(inp.value||null);if(e.key==='Escape')fim(null);};
+  });
+}
+/* código sumiu do aparelho: se existe no cofre, pede só a senha do painel para trazer de volta */
+var _cofrePedindo=null;
+function ghRecuperar(){
+  var c=ghCfg();if(c)return Promise.resolve(c);
+  if(_cofrePedindo)return _cofrePedindo;
+  var ref=cofreRef();if(!ref)return Promise.resolve(null);
+  _cofrePedindo=ref.once('value').then(function(s){
+    if(!s.exists())return null;
+    return cofrePedirSenha('O navegador apagou o código do GitHub deste aparelho. Digite a <b>senha do painel</b> para trazer de volta (não precisa colar o código).').then(function(senha){
+      if(!senha)return null;
+      return cofreConferir(senha).then(function(ok){if(!ok){toast('Senha errada. Tente de novo em ⚙ GitHub.',true);return null;}return cofreAbrir(senha);}).then(function(tok){
+        if(!tok)return null;
+        ghSalvar({repo:GH_PADRAO.repo,branch:GH_PADRAO.branch,token:tok});toast('✅ Código do GitHub recuperado.');return ghCfg();
+      });
+    });
+  }).catch(function(){return null;}).then(function(r){_cofrePedindo=null;return r;});
+  return _cofrePedindo;
+}
+/* pede ao navegador para não apagar os dados deste site na limpeza automática */
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
 function ghApi(c,path,opt){
   opt=opt||{};opt.headers={'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json'};opt.cache='no-store';
   return fetch('https://api.github.com/repos/'+c.repo+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e;}return j;});});
@@ -1589,7 +1683,7 @@ function sitemapXml(paginas){
 function publicarSite(auto){
   if(_pub){_pubPend=true;return;}
   var c=ghCfg();
-  if(!c){if(auto)return;c=ghConfigurar();if(!c)return;}
+  if(!c){if(auto)return;ghRecuperar().then(function(r){if(r)publicarSite(false);else if(ghConfigurar())publicarSite(false);});return;}
   var vistos={},paginas=[],ignorados=0;
   _todos.forEach(function(i){
     if(i.status==='panfleto'||i.publicado===false)return;
@@ -1620,7 +1714,7 @@ function publicarSite(auto){
   });
   }
   tentar(0).then(function(){_pubFim();toast('✅ Site atualizado: '+paginas.length+' imóvel(is)'+(ignorados?' ('+ignorados+' sem slug válido)':'')+'. Entra no ar em ~1 min.');
-  }).catch(function(e){_pub=false;_pubPend=false;var m=msgErr(e);console.error('publicarSite',e);if(e.status===401){try{localStorage.removeItem('fcosta_gh');document.cookie='fcosta_gh=; max-age=0; path=/';}catch(_){}m='Token do GitHub inválido ou vencido. Gere outro e toque em ⚙ GitHub para colar o novo código.';}else if(e.status===403)m='Token sem permissão. Ele precisa de Contents: Read and write neste repositório (⚙ GitHub).';else if(e.status===404)m='GitHub não achou o repositório ou a branch ("'+(c.repo||'')+'" / "'+(c.branch||'')+'"), ou o token não tem acesso a ele. Confira em ⚙ GitHub.';else if(e.status===422&&/fast.?forward|reference/i.test(m))m='O site estava sendo atualizado ao mesmo tempo. Espere 1 minuto e toque em Publicar de novo. Nada do que você salvou foi perdido.';else if(e.status===422)m='GitHub rejeitou os arquivos: '+m;else if(/Failed to fetch|NetworkError/i.test(m))m='Não consegui falar com o GitHub. Confira a internet. Se a internet estiver boa, toque em ⚙ GitHub e cole o código de novo.';toast('❌ '+m,true);});
+  }).catch(function(e){_pub=false;_pubPend=false;var m=msgErr(e);console.error('publicarSite',e);if(e.status===401){try{localStorage.removeItem('fcosta_gh');document.cookie='fcosta_gh=; max-age=0; path=/';var cr=cofreRef();if(cr)cr.remove();}catch(_){}m='Token do GitHub inválido ou vencido. Gere outro e toque em ⚙ GitHub para colar o novo código.';}else if(e.status===403)m='Token sem permissão. Ele precisa de Contents: Read and write neste repositório (⚙ GitHub).';else if(e.status===404)m='GitHub não achou o repositório ou a branch ("'+(c.repo||'')+'" / "'+(c.branch||'')+'"), ou o token não tem acesso a ele. Confira em ⚙ GitHub.';else if(e.status===422&&/fast.?forward|reference/i.test(m))m='O site estava sendo atualizado ao mesmo tempo. Espere 1 minuto e toque em Publicar de novo. Nada do que você salvou foi perdido.';else if(e.status===422)m='GitHub rejeitou os arquivos: '+m;else if(/Failed to fetch|NetworkError/i.test(m))m='Não consegui falar com o GitHub. Confira a internet. Se a internet estiver boa, toque em ⚙ GitHub e cole o código de novo.';toast('❌ '+m,true);});
 }
 
 /* Ligação com o Tour: ?novo=1&video=URL&titulo=&preco=&bairro=&cidade=&status= abre o formulário de imóvel NOVO já com o vídeo anexado */
