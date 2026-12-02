@@ -4,7 +4,9 @@
    - fechar a aba ou recarregar pede confirmação;
    - o botão Voltar do navegador não tira da página;
    - a única saída é o botão dourado "Sair", sempre visível no topo.
-   Uso: FCSairFixo.ligar(funcaoQueSai)  e  FCSairFixo.desligar() */
+   Uso: FCSairFixo.ligar(funcaoQueSai)  e  FCSairFixo.desligar()
+   Nas páginas públicas (icones.js), quando o Sérgio está logado: FCSairFixo.ligar(fn, true)
+   mostra só o botão Sair (sem prender a página). */
 (function () {
   if (window.FCSairFixo) return;
   var ligado = false, liberado = false, fnSair = null, btn = null, histOk = false;
@@ -28,6 +30,7 @@
       'body.fc-sair-on .marca b{overflow:hidden;text-overflow:ellipsis}' +
       '@media(max-width:480px){#fc-sair{padding:0 15px 0 13px;right:10px}body.fc-sair-on .topo-in,body.fc-sair-on #top,body.fc-sair-on>header:not(.topo){padding-right:108px!important}body.fc-sair-on .marca b{white-space:normal;font-size:.95rem;line-height:1.15}}' +
       'body.fc-sair-on.fc-sair-espaco{padding-top:68px!important}' +
+      '#fc-sair.fc-pub{top:calc(100px + env(safe-area-inset-top,0px))}' +
       '@media print{#fc-sair{display:none!important}}';
     document.head.appendChild(st);
   }
@@ -79,9 +82,11 @@
   });
 
   window.FCSairFixo = {
-    ligar: function (sair) {
-      fnSair = sair; ligado = true; liberado = false;
-      var vai = function () { criaBotao(); btn.style.display = ''; document.body.classList.add('fc-sair-on');
+    ligar: function (sair, soBotao) {
+      fnSair = sair; ligado = !soBotao; liberado = false;
+      var vai = function () { criaBotao(); btn.style.display = '';
+        if (soBotao) { btn.classList.add('fc-pub'); return; }
+        document.body.classList.add('fc-sair-on');
         if (!document.querySelector('.topo-in,#top,body>header')) document.body.classList.add('fc-sair-espaco'); prendeHistorico(); };
       if (document.body) vai(); else document.addEventListener('DOMContentLoaded', vai);
     },

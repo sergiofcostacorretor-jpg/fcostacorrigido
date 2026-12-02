@@ -21,13 +21,14 @@
     mostra();
   }
   var sf = document.createElement('script');
-  sf.src = '/sair-fixo.js?v=1';
+  sf.src = '/sair-fixo.js?v=2';
   document.head.appendChild(sf);
   function ligaSair() {
     var vai = function () {
       window.FCSairFixo.ligar(function () {
         if (!confirm('Deseja sair da área restrita?')) return;
         window.FCSairFixo.liberar();
+        try { localStorage.removeItem('fc_logado'); } catch (e) { }
         var fim = function () { location.href = '/painel_adm'; };
         try { window.__arSair().then(fim, fim); } catch (e) { fim(); }
       });
@@ -42,7 +43,7 @@
     "const app=initializeApp({apiKey:'AIzaSyBo3zQ-yUNJ2Zk9d6jkEpslF-bsrFcRu8I',authDomain:'fcosta2026-847c3.firebaseapp.com',projectId:'fcosta2026-847c3',appId:'1:131225040087:web:d468aad3d80bd26aaa2c92'});" +
     "const au=getAuth(app);window.__arSair=()=>signOut(au);" +
     "onAuthStateChanged(au,u=>{window.__arDecidiu=1;u?window.__arMostra():window.__arBloqueia();});";
-  window.__arMostra = function () { mostra(); ligaSair(); };
+  window.__arMostra = function () { try { localStorage.setItem('fc_logado', '1'); } catch (e) { } mostra(); ligaSair(); };
   window.__arBloqueia = function () { if (document.body) bloqueia(); else document.addEventListener('DOMContentLoaded', bloqueia); };
   s.onerror = window.__arBloqueia;
   document.head.appendChild(s);
