@@ -72,13 +72,22 @@ document.head.appendChild(st);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
 
-/* FCosta: botão Sair dourado nas páginas públicas quando o Sérgio está logado no painel neste aparelho */
+/* FCosta: botão Sair dourado nas páginas públicas quando o Sérgio está logado neste aparelho.
+   Confere o aviso fc_logado OU o login guardado pelo Firebase (sem carregar o Firebase). */
 (function(){
-var on=false;try{on=localStorage.getItem('fc_logado')==='1';}catch(e){}
-if(!on||/\/painel_adm/.test(location.pathname))return;
-var s=document.createElement('script');s.src='/sair-fixo.js?v=2';
-s.onload=function(){if(window.__arMostra)return;FCSairFixo.ligar(function(){
- if(!confirm('Deseja sair do painel FCosta neste aparelho?'))return;
- location.href='/painel_adm?sair=1';},true);};
-document.head.appendChild(s);
+if(/\/painel_adm/.test(location.pathname))return;
+var feito=false;
+function mostra(){if(feito)return;feito=true;
+ var s=document.createElement('script');s.src='/sair-fixo.js?v=3';
+ s.onload=function(){if(window.__arMostra)return;FCSairFixo.ligar(function(){
+  if(!confirm('Deseja sair do painel FCosta neste aparelho?'))return;
+  location.href='/painel_adm?sair=1';},true);};
+ document.head.appendChild(s);}
+try{if(localStorage.getItem('fc_logado')==='1'){mostra();return;}}catch(e){}
+try{var novo=false,r=indexedDB.open('firebaseLocalStorageDb');
+ r.onupgradeneeded=function(){novo=true;try{r.transaction.abort();}catch(e){}};
+ r.onsuccess=function(){var db=r.result;if(novo||!db.objectStoreNames.contains('firebaseLocalStorage')){db.close();return;}
+  var q=db.transaction('firebaseLocalStorage','readonly').objectStore('firebaseLocalStorage').getAllKeys();
+  q.onsuccess=function(){var ks=q.result||[];for(var i=0;i<ks.length;i++)if(/^firebase:authUser:/.test(ks[i])){try{localStorage.setItem('fc_logado','1');}catch(e){}mostra();break;}db.close();};};
+}catch(e){}
 })();
