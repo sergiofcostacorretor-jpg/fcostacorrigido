@@ -742,6 +742,7 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
 ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#0A0B0F}::-webkit-scrollbar-thumb{background:#2C2D35;border-radius:10px;border:2px solid #0A0B0F}::-webkit-scrollbar-thumb:hover{background:#A78340}
 </style>
 <script src="/fotos-reserva.js"></script>
+<script src="/sair-fixo.js?v=1"></script>
 </head>
 <body>
 <div id="ls" class="on">
@@ -769,7 +770,6 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
     <div class="ubadge"><div class="uav" id="u-av">?</div><span class="ueml" id="u-email">...</span></div>
     <a href="https://fcostacorretor.com/" target="_blank" class="tbtn">Site</a>
     <button class="tbtn" id="btn-logo-antigas" onclick="logoFotosAntigas()" title="Aplicar a logo nas fotos que ja estavam enviadas">Logo nas fotos antigas</button>
-    <button class="tbtn out" onclick="fazerLogout()">Sair</button>
   </div>
 </div>
 <div id="tabs">
@@ -1001,7 +1001,7 @@ var ST_LABEL={venda:'A Venda',aluguel:'Aluguel',lancamento:'Lancamento',panfleto
 var SLUG_PAG={venda:'comprar',aluguel:'alugar',lancamento:'lancamento',panfleto:'panfleto',vendido:'vendido'};
 var GRUPOS_COR={'Servicos':'rgba(214,178,102,.85)','Conteudo':'rgba(255,255,255,.75)','Outros':'rgba(163,163,163,.8)'};
 
-auth.onAuthStateChanged(function(user){if(user){_usuarioAtual=user;document.getElementById('ls').classList.remove('on');document.getElementById('app').style.display='block';var em=user.email||'';document.getElementById('u-email').textContent=em;document.getElementById('u-av').textContent=(em.charAt(0)||'?').toUpperCase();iniciarFB();renderMinhaConta();}else{_usuarioAtual=null;document.getElementById('ls').classList.add('on');document.getElementById('app').style.display='none';}});
+auth.onAuthStateChanged(function(user){if(user){_usuarioAtual=user;document.getElementById('ls').classList.remove('on');document.getElementById('app').style.display='block';var em=user.email||'';document.getElementById('u-email').textContent=em;document.getElementById('u-av').textContent=(em.charAt(0)||'?').toUpperCase();iniciarFB();renderMinhaConta();if(window.FCSairFixo)FCSairFixo.ligar(fazerLogout);}else{_usuarioAtual=null;if(window.FCSairFixo)FCSairFixo.desligar();document.getElementById('ls').classList.add('on');document.getElementById('app').style.display='none';}});
 var _imovelRef=null,_imovelListener=null,_pausarListener=false;
 function iniciarFB(){if(_fbOk)return;_fbOk=true;_pausarListener=false;_imovelRef=db.ref('fcosta_imoveis');_imovelListener=_imovelRef.on('value',function(snap){if(_pausarListener)return;var d=snap.val()||{};var todos_raw=Object.entries(d).map(function(e){return Object.assign({},e[1],{id:e[0]});});var excluidos=todos_raw.filter(function(i){return i._del===true||i._excluido===true;});if(excluidos.length){excluidos.forEach(function(i){db.ref('fcosta_imoveis/'+i.id).remove().catch(function(){});});}_todos=todos_raw.filter(function(i){return i._del!==true&&i._excluido!==true;});atualizarStats();filtrar();try{renderDestino();}catch(e){}var pc=document.getElementById('p-codigos');if(pc&&pc.classList.contains('on'))renderCodigos();var pr=document.getElementById('p-refs');if(pr&&pr.classList.contains('on'))refRender();if(!window._edUrl){window._edUrl=1;var _q=new URLSearchParams(location.search).get('editar');if(_q&&_todos.find(function(x){return x.id===_q;})){editarImovel(_q);}}});}
 function pararFB(){if(_imovelRef&&_imovelListener){_imovelRef.off('value',_imovelListener);_imovelRef=null;_imovelListener=null;}_fbOk=false;_pausarListener=false;}
@@ -1043,7 +1043,7 @@ function fazerLogin(){
 }
 function mostrarErrLogin(msg){var el=document.getElementById('l-err');el.textContent=msg;el.classList.add('on');}
 function trErr(code){var m={'auth/user-not-found':'E-mail nao cadastrado.','auth/wrong-password':'Senha incorreta.','auth/invalid-email':'E-mail invalido.','auth/user-disabled':'Usuario desativado.','auth/too-many-requests':'Muitas tentativas. Tente mais tarde.','auth/invalid-credential':'Credenciais invalidas. Verifique email e senha.','auth/network-request-failed':'Sem conexao. Verifique a internet.','auth/email-already-in-use':'E-mail ja cadastrado.','auth/weak-password':'Senha fraca (min. 8 caracteres).','auth/requires-recent-login':'Faca login novamente.'};return m[code]||('Erro: '+(code||'desconhecido'));}
-function fazerLogout(){if(!confirm('Deseja sair do Painel ADM?'))return;auth.signOut().then(function(){pararFB();_ctrlOk=false;_pagsOk=false;_todos=[];_fotosEx=[];_paginasSite=[];_estadosHome={};_estadosHamb={};limpar();toast('Saiu com seguranca!','warn');});}
+function fazerLogout(){if(!confirm('Deseja sair do Painel ADM?'))return;if(window.FCSairFixo)FCSairFixo.liberar();auth.signOut().then(function(){pararFB();_ctrlOk=false;_pagsOk=false;_todos=[];_fotosEx=[];_paginasSite=[];_estadosHome={};_estadosHamb={};limpar();toast('Saiu com seguranca!','warn');});}
 var _tTimer=null;
 function toast(msg,tipo){var el=document.getElementById('toast');el.textContent=msg;el.className='on'+(tipo===true?' err':tipo==='warn'?' warn':'');if(_tTimer)clearTimeout(_tTimer);_tTimer=setTimeout(function(){el.className='';},tipo===true?15000:3200);}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/'/g,'&#39;').replace(/"/g,'&quot;');}
