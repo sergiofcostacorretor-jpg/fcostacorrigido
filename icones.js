@@ -72,22 +72,33 @@ document.head.appendChild(st);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();
 })();
 
-/* FCosta: botão Sair dourado nas páginas públicas quando o Sérgio está logado neste aparelho.
-   Confere o aviso fc_logado OU o login guardado pelo Firebase (sem carregar o Firebase). */
+/* FCosta: botão Sair dourado em todas as páginas públicas, para todos (pedido do Sérgio, 02/12/2026).
+   A página fica presa: fechar a aba pede confirmação e o Voltar não sai. A saída é pelo botão Sair.
+   Se o Sérgio está logado neste aparelho, o Sair também desconecta o painel. */
 (function(){
-if(/\/painel_adm/.test(location.pathname))return;
-var feito=false;
-function mostra(){if(feito)return;feito=true;
- var s=document.createElement('script');s.src='/sair-fixo.js?v=3';
- s.onload=function(){if(window.__arMostra)return;FCSairFixo.ligar(function(){
-  if(!confirm('Deseja sair do painel FCosta neste aparelho?'))return;
-  location.href='/painel_adm?sair=1';},true);};
- document.head.appendChild(s);}
-try{if(localStorage.getItem('fc_logado')==='1'){mostra();return;}}catch(e){}
-try{var novo=false,r=indexedDB.open('firebaseLocalStorageDb');
+if(/\/painel_adm/.test(location.pathname)||window.__arMostra)return;
+var logado=false;
+try{logado=localStorage.getItem('fc_logado')==='1';}catch(e){}
+function encerra(){
+ var b=document.body;if(!b)return;
+ b.innerHTML='<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0C0C0C;color:#EDE8DF;font-family:Inter,system-ui,sans-serif;text-align:center"><div style="max-width:420px">'+
+ '<h1 style="font-family:\'Playfair Display\',Georgia,serif;font-weight:600;font-size:30px;margin:0 0 10px">Obrigado pela visita</h1>'+
+ '<p style="color:#A39D91;margin:0 0 24px">FCosta Corretor de Imóveis · CRECI-SP 294791-F<br>Você já pode fechar esta janela.</p>'+
+ '<a href="/" style="display:inline-block;padding:14px 26px;border-radius:999px;background:linear-gradient(135deg,#E8D3A2,#C9A96E);color:#0C0C0C;font-weight:700;text-decoration:none">Voltar ao site</a></div></div>';
+ window.scrollTo(0,0);}
+function sair(){
+ if(!confirm(logado?'Deseja sair do site e do painel FCosta neste aparelho?':'Deseja sair do site FCosta?'))return;
+ FCSairFixo.liberar();
+ if(logado){location.href='/painel_adm?sair=1';return;}
+ try{window.close();}catch(e){}
+ setTimeout(function(){FCSairFixo.desligar();encerra();},300);}
+var s=document.createElement('script');s.src='/sair-fixo.js?v=4';
+s.onload=function(){if(window.__arMostra)return;FCSairFixo.ligar(sair,'pub');};
+document.head.appendChild(s);
+if(!logado){try{var novo=false,r=indexedDB.open('firebaseLocalStorageDb');
  r.onupgradeneeded=function(){novo=true;try{r.transaction.abort();}catch(e){}};
  r.onsuccess=function(){var db=r.result;if(novo||!db.objectStoreNames.contains('firebaseLocalStorage')){db.close();return;}
   var q=db.transaction('firebaseLocalStorage','readonly').objectStore('firebaseLocalStorage').getAllKeys();
-  q.onsuccess=function(){var ks=q.result||[];for(var i=0;i<ks.length;i++)if(/^firebase:authUser:/.test(ks[i])){try{localStorage.setItem('fc_logado','1');}catch(e){}mostra();break;}db.close();};};
-}catch(e){}
+  q.onsuccess=function(){var ks=q.result||[];for(var i=0;i<ks.length;i++)if(/^firebase:authUser:/.test(ks[i])){logado=true;try{localStorage.setItem('fc_logado','1');}catch(e){}break;}db.close();};};
+}catch(e){}}
 })();

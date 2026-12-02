@@ -21,7 +21,7 @@
     mostra();
   }
   var sf = document.createElement('script');
-  sf.src = '/sair-fixo.js?v=2';
+  sf.src = '/sair-fixo.js?v=4';
   document.head.appendChild(sf);
   function ligaSair() {
     var vai = function () {
