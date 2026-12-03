@@ -925,7 +925,7 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
       <div class="fg"><label>Categoria (opcional)</label><input type="text" id="bl-cat" list="bl-cats" placeholder="Ex: Financiamento"/><datalist id="bl-cats"></datalist></div>
     </div>
     <div class="fg" style="margin-bottom:12px;"><label>Título</label><input type="text" id="bl-tit" placeholder="Ex: 6 curiosidades imobiliárias"/></div>
-    <div class="fg" style="margin-bottom:12px;"><label>Texto</label><textarea id="bl-txt" rows="9" placeholder="Escreva aqui. Para pular linha, aperte Enter."></textarea></div>
+    <div class="fg" style="margin-bottom:12px;"><label>Texto</label><textarea id="bl-txt" rows="12" oninput="blConta()" placeholder="Escreva aqui. Para pular linha, aperte Enter."></textarea><div class="bh-conta" id="bl-conta"><b>0</b> caracteres <span>Recomendado: mínimo 4.000 caracteres</span></div></div>
     <div class="fg" style="margin-bottom:14px;"><label>Foto (opcional)</label>
       <div class="bh-foto"><div class="bh-prev" id="bl-prev"><span>Nenhuma foto</span></div>
       <div class="bh-foto-bts"><label class="btn bgh bh-arq">Escolher foto<input type="file" accept="image/*" onchange="blFoto(this)"/></label><button class="btn bgh" type="button" onclick="blSemFoto()">Remover foto</button><small id="bl-prev-st"></small></div></div>
@@ -1893,9 +1893,14 @@ window.addEventListener('message',function(e){
 .bh-acts .btn{padding:6px 10px;font-size:.68rem;}
 .bh-acts .btn[disabled]{opacity:.35;cursor:default;}
 #p-blog textarea,#p-hcards textarea{font-family:var(--fonte);line-height:1.5;}
+.bh-conta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:6px;font-size:.8rem;color:var(--sec);}
+.bh-conta b{font-family:var(--tit);font-size:1.15rem;font-weight:600;color:#fff;font-variant-numeric:lining-nums;}
+.bh-conta span{padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.25);font-size:.72rem;}
+.bh-conta.ok b{color:#E8D3A2;}
+.bh-conta.ok span{background:#C9A96E;border-color:#C9A96E;color:#0C0C0C;font-weight:700;}
 .bh-vazio{font-size:.8rem;color:var(--sec);padding:14px 0;}
 @media(max-width:600px){.bh-prev{width:100%;}.bh-foto-bts{flex-direction:row;flex-wrap:wrap;align-items:center;}.bh-item{align-items:flex-start;}.bh-item img,.bh-sem{width:76px;height:58px;}}
 </style>
-<script src="/painel-blog-home.js?v=1"></script>
+<script src="/painel-blog-home.js?v=2"></script>
 </body>
 </html>
