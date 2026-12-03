@@ -777,6 +777,8 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
   <div class="tab" data-p="adicionar" onclick="goTab('adicionar',this)">Adicionar/Editar</div>
   <div class="tab" data-p="codigos" onclick="goTab('codigos',this)">Códigos</div>
   <div class="tab" data-p="ctrl-pag" onclick="goTab('ctrl-pag',this)">Botões de Páginas</div>
+  <div class="tab" data-p="blog" onclick="goTab('blog',this)">Blog</div>
+  <div class="tab" data-p="hcards" onclick="goTab('hcards',this)">Cards da Home</div>
   <div class="tab" data-p="paginas" onclick="goTab('paginas',this)">Páginas do Site</div>
   <div class="tab" data-p="ed-pag" id="tab-ed-pag" onclick="goTab('ed-pag',this)" style="display:none;">Editar Página</div>
   <div class="tab" data-p="refs" onclick="goTab('refs',this)">Referências</div>
@@ -913,6 +915,56 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
   <div class="ctrl-section"><div class="ctrl-hdr"><div class="ctrl-tit">Paginas Fixas</div><span style="font-size:.65rem;color:var(--sec);">Sempre visiveis no site</span></div><div class="fixas-grid"><div class="fixa-card"><div class="fixa-ic">🏠</div><div class="fixa-nome">Comprar</div><div class="fixa-badge">FCV FIXO</div></div><div class="fixa-card"><div class="fixa-ic">🔑</div><div class="fixa-nome">Alugar</div><div class="fixa-badge">FCA FIXO</div></div><div class="fixa-card"><div class="fixa-ic">🏗️</div><div class="fixa-nome">Lancamentos</div><div class="fixa-badge">FCL FIXO</div></div><div class="fixa-card"><div class="fixa-ic">📄</div><div class="fixa-nome">Panfletos</div><div class="fixa-badge">FCP FIXO</div></div></div></div>
   <div class="ctrl-section"><div class="ctrl-hdr"><div class="ctrl-tit">Paginas Opcionais</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><span class="ativos-b" id="badge-home">0 Home</span><span class="ativos-b az" id="badge-menu">0 Menu</span></div></div><p class="ctrl-sub">Cada card tem dois toggles: H = Home M = Menu</p><div class="reset-box"><div class="reset-txt"><strong>Aparecem todos selecionados?</strong>Clique em Zerar para resetar.</div><div style="display:flex;gap:7px;"><button class="btn breset" onclick="resetCtrl('home_botoes')">Zerar Home</button><button class="btn breset" onclick="resetCtrl('menu_hamburger')">Zerar Menu</button></div></div><div class="ctrl-grupos" id="ctrl-grupos"><div class="loading"><div class="spin"></div><p>Carregando paginas...</p></div></div></div>
   <div class="pub-bar"><div class="pub-bar-txt"><strong>Botoes de Paginas</strong>Alteracoes salvas automaticamente no Firebase</div><div class="pub-bar-btns"><a href="https://fcostacorretor.com/" target="_blank" class="btn bgh">Ver Site</a></div></div>
+</div>
+<div class="painel" id="p-blog">
+  <div class="bh-box">
+    <h2 class="bh-h" id="bl-form-tit">Escrever novo texto</h2>
+    <input type="hidden" id="bl-id"/><input type="hidden" id="bl-no-orig"/>
+    <div class="fgrid">
+      <div class="fg"><label>Onde aparece no Blog</label><select id="bl-no"><option value="dicas">Artigos do Blog</option><option value="curiosidades">Dicas e Curiosidades</option></select></div>
+      <div class="fg"><label>Categoria (opcional)</label><input type="text" id="bl-cat" list="bl-cats" placeholder="Ex: Financiamento"/><datalist id="bl-cats"></datalist></div>
+    </div>
+    <div class="fg" style="margin-bottom:12px;"><label>Título</label><input type="text" id="bl-tit" placeholder="Ex: 6 curiosidades imobiliárias"/></div>
+    <div class="fg" style="margin-bottom:12px;"><label>Texto</label><textarea id="bl-txt" rows="9" placeholder="Escreva aqui. Para pular linha, aperte Enter."></textarea></div>
+    <div class="fg" style="margin-bottom:14px;"><label>Foto (opcional)</label>
+      <div class="bh-foto"><div class="bh-prev" id="bl-prev"><span>Nenhuma foto</span></div>
+      <div class="bh-foto-bts"><label class="btn bgh bh-arq">Escolher foto<input type="file" accept="image/*" onchange="blFoto(this)"/></label><button class="btn bgh" type="button" onclick="blSemFoto()">Remover foto</button><small id="bl-prev-st"></small></div></div>
+    </div>
+    <div class="bh-salvar"><button class="btn bok bh-grande" id="bl-salvar" onclick="blSalvar()">Publicar no Blog</button><button class="btn bgh" onclick="blLimpa()">Limpar</button></div>
+  </div>
+  <div class="bh-box">
+    <h2 class="bh-h">Botões do Blog no site</h2>
+    <div class="bh-chaves"><label class="bh-chave"><span>Botão Blog na Home</span><span class="tg"><input type="checkbox" id="bl-h" onchange="blChave('home_botoes',this.checked)"/><span class="tg-sl"></span></span></label>
+    <label class="bh-chave"><span>Blog no Menu</span><span class="tg"><input type="checkbox" id="bl-m" onchange="blChave('menu_hamburger',this.checked)"/><span class="tg-sl"></span></span></label>
+    <a class="btn bgh" href="https://fcostacorretor.com/blog" target="_blank">Ver o Blog</a></div>
+  </div>
+  <div class="bh-box">
+    <h2 class="bh-h">Textos publicados <small id="bl-cnt"></small></h2>
+    <div id="bl-lista"><div class="loading"><div class="spin"></div><p>Carregando...</p></div></div>
+  </div>
+</div>
+<div class="painel" id="p-hcards">
+  <div class="bh-box">
+    <h2 class="bh-h" id="hc-form-tit">Criar novo card</h2>
+    <p class="bh-sub">O card aparece na página inicial, com a foto grande e o texto por cima.</p>
+    <input type="hidden" id="hc-id"/>
+    <div class="fg" style="margin-bottom:12px;"><label>Título</label><input type="text" id="hc-tit" maxlength="70" placeholder="Ex: Feirão de imóveis em dezembro"/></div>
+    <div class="fg" style="margin-bottom:12px;"><label>Texto curto (opcional)</label><textarea id="hc-txt" rows="3" maxlength="200" placeholder="Uma ou duas frases."></textarea></div>
+    <div class="fg" style="margin-bottom:14px;"><label>Foto</label>
+      <div class="bh-foto"><div class="bh-prev" id="hc-prev"><span>Nenhuma foto</span></div>
+      <div class="bh-foto-bts"><label class="btn bgh bh-arq">Escolher foto<input type="file" accept="image/*" onchange="hcFoto(this)"/></label><small id="hc-prev-st"></small></div></div>
+    </div>
+    <div class="fgrid">
+      <div class="fg"><label>Ao tocar no card, abrir</label><select id="hc-link" onchange="hcLinkUi()"></select></div>
+      <div class="fg"><label>Texto do botão (opcional)</label><input type="text" id="hc-bt" maxlength="30" placeholder="Saiba mais"/></div>
+    </div>
+    <div class="fg" id="hc-link-outro-w" style="margin-bottom:12px;display:none;"><label>Endereço</label><input type="text" id="hc-link-outro" placeholder="https://..."/></div>
+    <div class="bh-salvar"><button class="btn bok bh-grande" id="hc-salvar" onclick="hcSalvar()">Salvar card</button><button class="btn bgh" onclick="hcLimpa()">Limpar</button><a class="btn bgh" href="https://fcostacorretor.com/#hcards" target="_blank">Ver na Home</a></div>
+  </div>
+  <div class="bh-box">
+    <h2 class="bh-h">Cards da Home <small id="hc-cnt"></small></h2>
+    <div id="hc-lista"><div class="loading"><div class="spin"></div><p>Carregando...</p></div></div>
+  </div>
 </div>
 <div class="painel" id="p-paginas">
   <div class="pagsite-hdr"><h2>Paginas do Site FCosta</h2><div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn" style="background:#6B4E00;color:#FFE9A0;border:1.5px solid #A07800;" onclick="seedPaginas()">Importar Padroes</button><button class="btn bok" onclick="novaPagina()">Nova Pagina</button></div></div>
@@ -1813,5 +1865,37 @@ window.addEventListener('message',function(e){
   var n=0,esp=setInterval(function(){n++;if(typeof _todos!=='undefined'&&_todos.length){clearInterval(esp);timer=setTimeout(mostrar,PRIMEIRO);}else if(n>600)clearInterval(esp);},1000);
 })();
 </script>
+<style>
+.bh-box{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:18px;margin-bottom:16px;}
+.bh-h{font-family:var(--tit);font-weight:600;font-size:1.15rem;color:#fff;margin-bottom:12px;}
+.bh-h small{font-family:var(--fonte);font-size:.7rem;font-weight:500;color:var(--sec);margin-left:6px;}
+.bh-sub{font-size:.78rem;color:var(--sec);margin:-6px 0 12px;}
+.bh-foto{display:flex;gap:12px;align-items:center;flex-wrap:wrap;}
+.bh-prev{width:180px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.35);border:1.5px dashed var(--borda);display:flex;align-items:center;justify-content:center;font-size:.72rem;color:var(--sec);}
+.bh-prev.on{border-style:solid;}
+.bh-prev img{width:100%;height:100%;object-fit:cover;}
+.bh-foto-bts{display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+.bh-foto-bts small{font-size:.7rem;color:var(--sec);}
+.bh-arq{position:relative;overflow:hidden;}
+.bh-arq input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.bh-salvar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;}
+.bh-grande{font-size:.9rem;padding:12px 22px;}
+.bh-chaves{display:flex;gap:16px;flex-wrap:wrap;align-items:center;}
+.bh-chave{display:flex;align-items:center;gap:10px;font-size:.8rem;color:#fff;cursor:pointer;}
+.bh-item{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--borda);border-radius:12px;margin-bottom:10px;background:rgba(0,0,0,.18);}
+.bh-item.off{opacity:.55;}
+.bh-item img,.bh-sem{width:96px;height:72px;border-radius:8px;object-fit:cover;flex-shrink:0;}
+.bh-sem{background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:.62rem;color:var(--sec);}
+.bh-info{flex:1;min-width:0;}
+.bh-info small{display:block;font-size:.66rem;color:var(--sec);margin-bottom:3px;}
+.bh-info b{display:block;font-size:.86rem;color:#fff;margin-bottom:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bh-acts{display:flex;gap:6px;flex-wrap:wrap;}
+.bh-acts .btn{padding:6px 10px;font-size:.68rem;}
+.bh-acts .btn[disabled]{opacity:.35;cursor:default;}
+#p-blog textarea,#p-hcards textarea{font-family:var(--fonte);line-height:1.5;}
+.bh-vazio{font-size:.8rem;color:var(--sec);padding:14px 0;}
+@media(max-width:600px){.bh-prev{width:100%;}.bh-foto-bts{flex-direction:row;flex-wrap:wrap;align-items:center;}.bh-item{align-items:flex-start;}.bh-item img,.bh-sem{width:76px;height:58px;}}
+</style>
+<script src="/painel-blog-home.js?v=1"></script>
 </body>
 </html>
