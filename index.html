@@ -682,6 +682,58 @@ body.cmp-aberto{overflow:hidden}
  </div>
 </section>
 
+<!-- CARDS DA HOME: criados pelo Painel ADM, aba "Cards da Home" (Firebase: fcosta_config/home_cards) -->
+<section class="sec" id="hcards" hidden>
+ <div class="wrap">
+  <div class="sec-hd rv"><div><span class="eyebrow">Novidades</span><h2>Em <em class="gold">destaque</em></h2></div></div>
+  <div class="hc-grade" id="hcGrade"></div>
+ </div>
+</section>
+<style>
+#hcards{scroll-margin-top:84px}
+.hc-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.hc-grade{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media(max-width:640px){.hc-grade{grid-template-columns:1fr;gap:14px}}
+.hc-c{position:relative;display:block;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#141412;border:1px solid rgba(237,232,223,.10);color:#fff;text-decoration:none}
+.hc-c img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+a.hc-c:hover img{transform:scale(1.04)}
+a.hc-c:hover,a.hc-c:focus-visible{border-color:#C9A96E;outline:0}
+.hc-c::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.96) 0%,rgba(0,0,0,.88) 38%,rgba(0,0,0,.55) 68%,rgba(0,0,0,.2) 100%)}
+.hc-tx{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:20px}
+.hc-tx h3{font:600 22px/1.2 "Playfair Display",Georgia,serif;letter-spacing:-.005em;margin:0 0 6px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.hc-tx p{margin:0 0 10px;color:#EDE8DF;font:400 14px/1.5 Inter,system-ui,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hc-tx span{display:inline-flex;align-items:center;gap:6px;color:#E3CFA4;font:600 14px/1 Inter,system-ui,sans-serif}
+.hc-tx span .ic{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){.hc-c img{transition:none}}
+</style>
+<script>
+(function(){
+ var FB='https://fcosta2026-847c3-default-rtdb.firebaseio.com';
+ function https(u){return typeof u==='string'&&/^https:\/\//i.test(u);}
+ function cld(u){return /res\.cloudinary\.com\/[^\/]+\/image\/upload\/(?![^\/]*,)/.test(u)?u.replace('/image/upload/','/image/upload/f_auto,q_auto,w_900/'):u;}
+ function lnk(u){u=String(u||'').trim();if(/^(https?:\/\/|\/)/i.test(u))return u;return '';}
+ function mostra(d){
+  var l=Object.keys(d||{}).map(function(k){return d[k];}).filter(function(c){return c&&c.ativo!==false&&c.titulo&&https(c.imagem);});
+  if(!l.length)return;
+  l.sort(function(a,b){return (a.ordem||0)-(b.ordem||0);});
+  var g=document.getElementById('hcGrade');if(!g)return;g.textContent='';
+  l.forEach(function(c){
+   var href=lnk(c.link),a=document.createElement(href?'a':'div');a.className='hc-c';
+   if(href){a.href=href;if(/^https?:/i.test(href)&&href.indexOf('fcostacorretor.com')<0){a.target='_blank';a.rel='noopener';}}
+   var im=document.createElement('img');im.src=cld(c.imagem);im.alt=c.titulo;im.loading='lazy';a.appendChild(im);
+   var tx=document.createElement('div');tx.className='hc-tx';
+   var h=document.createElement('h3');h.textContent=c.titulo;tx.appendChild(h);
+   if(c.texto){var p=document.createElement('p');p.textContent=c.texto;tx.appendChild(p);}
+   if(href){var sp=document.createElement('span');sp.textContent=(c.botao||'Saiba mais')+' ';sp.insertAdjacentHTML('beforeend','<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>');tx.appendChild(sp);}
+   a.appendChild(tx);g.appendChild(a);
+  });
+  document.getElementById('hcards').hidden=false;
+ }
+ var c=null;try{c=JSON.parse(localStorage.getItem('fc_home_cards')||'null');}catch(e){}
+ fetch(FB+'/fcosta_config/home_cards.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){try{localStorage.setItem('fc_home_cards',JSON.stringify(d));}catch(e){}mostra(d);}).catch(function(){if(c)mostra(c);});
+})();
+</script>
+
 <!-- DESTAQUES -->
 <section class="sec" id="destaques" hidden>
  <div class="wrap">
