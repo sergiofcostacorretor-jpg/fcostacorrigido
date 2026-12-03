@@ -19,7 +19,20 @@
       ex:'Mensais 34 × R$ 405 · Anuais 2 × R$ 2.700 · Pós: 60 × R$ 250 + 5 × R$ 2.023,45'},
     livre:{nome:'Personalizado (em branco)',renda:'',valor:'',fin:'',sub:'',sinal:500,nm:24,na:2,np:0,nq:0,ex:''}
   };
-  var CAMPOS=['renda','valor','fin','sub','sinal','nm','na','m','a','np','nq','p'];
+  /* Faixas do Minha Casa Minha Vida (mesma tabela do Correspondente, abr/2026) */
+  var FAIXAS=[{f:'Faixa 1',renda:3200,teto:270000,jmin:4.00,jmax:4.25},{f:'Faixa 2',renda:5000,teto:350000,jmin:4.75,jmax:7.00},
+    {f:'Faixa 3',renda:9600,teto:400000,jmin:7.66,jmax:8.16},{f:'Faixa 4',renda:13000,teto:600000,jmin:10.00,jmax:10.00}];
+  function faixa(r){for(var i=0;i<FAIXAS.length;i++)if(r<=FAIXAS[i].renda)return i;return -1;}
+  function jurosAno(r){var i=faixa(r);if(i<0)return 11.5;var F=FAIXAS[i],ini=i?FAIXAS[i-1].renda:0,t=Math.max(0,Math.min(1,(r-ini)/(F.renda-ini)));return F.jmin+(F.jmax-F.jmin)*t;}
+  function prazoMeses(idade){var id=num(idade)||30;return Math.max(60,Math.min(420,Math.floor((80.5-id)*12)));}
+  function iMes(aa){return Math.pow(1+aa/100,1/12)-1;}
+  /* Subsídio: estimativa pela curva dos folhetos (renda 2.700 = R$ 5.500; 3.300 = R$ 3.861) */
+  function subEstimado(r){if(!r||r>4700)return 0;return Math.max(0,Math.round(5500-(r-2700)*2.73));}
+  /* Financiamento: parcela (Price, até 420 meses) de no máximo 30% da renda, tirando uns R$ 40 de seguros */
+  function finEstimado(s){var r=num(s.renda);if(!r)return 0;var i=iMes(jurosAno(r)),n=prazoMeses(s.idade),pm=Math.max(0,r*0.30-40);
+    var pv=i>0?pm*(1-Math.pow(1+i,-n))/i:pm*n;var lim=num(s.valor)-subEstimado(r)-num(s.sinal);if(lim>0)pv=Math.min(pv,lim);return Math.floor(pv/100)*100;}
+  function parcelaCaixa(s){var pv=num(s.fin),r=num(s.renda);if(!pv)return 0;var i=iMes(jurosAno(r||3000)),n=prazoMeses(s.idade);return (i>0?pv*i/(1-Math.pow(1+i,-n)):pv/n)+40;}
+  function estimar(s){s.fin=finEstimado(s);s.sub=subEstimado(num(s.renda));}
   var EST={};
   function carregar(){try{EST=JSON.parse(localStorage.getItem('fcosta_fluxo_metro')||'{}')||{};}catch(e){EST={};}}
   function guardar(){try{localStorage.setItem('fcosta_fluxo_metro',JSON.stringify(EST));}catch(e){}}
@@ -32,7 +45,7 @@
   function inteiro(v){return (v===''||v==null)?'':String(v);}
 
   function estado(cid){
-    if(!EST[cid]){var m=MODELOS.guilhermina;EST[cid]={modelo:'guilhermina'};['renda','valor','fin','sub','sinal','nm','na','np','nq'].forEach(function(k){EST[cid][k]=m[k];});autoValores(EST[cid]);}
+    if(!EST[cid]){var m=MODELOS.guilhermina;EST[cid]={modelo:'guilhermina',idade:30};['renda','valor','fin','sub','sinal','nm','na','np','nq'].forEach(function(k){EST[cid][k]=m[k];});autoValores(EST[cid]);}
     return EST[cid];
   }
 
@@ -62,20 +75,27 @@
     function f(k,rot,tipo,dica){var v=(tipo==='q')?inteiro(s[k]):campo(s[k]);
       return '<div class="fg fx-f"><label class="lb">'+rot+'</label><input class="ip" data-k="'+k+'" inputmode="'+(tipo==='q'?'numeric':'decimal')+'" value="'+v+'" oninput="fxMuda(\''+cid+'\',this)">'+(dica?'<div class="fx-mini">'+dica+'</div>':'')+'</div>';}
     return '<div class="cc-panel'+(ativo?' on':'')+'" id="pan-flx-'+cid+'"><div class="fx">'
-      +'<div class="fx-tit"><i class="fas fa-calculator"></i> Simulador de Fluxo Metrocasa</div>'
-      +'<div class="fx-sub">Todos os campos podem ser mudados. Coloque o financiamento e o subsídio que saírem na simulação da Caixa.</div>'
-      +'<div class="fg"><label class="lb">Começar de um folheto</label><select class="ip" onchange="fxModelo(\''+cid+'\',this.value)">'+ops+'</select><div class="fx-mini" id="fx-ex-'+cid+'">'+escHtml((MODELOS[s.modelo]||{}).ex||'')+'</div></div>'
+      +'<div class="fx-tit"><i class="fas fa-calculator"></i> Simulador Metrocasa</div>'
+      +'<div class="fx-leg"><span class="cx"><i></i> Azul = Financiamento (Caixa e governo)</span><span class="mc"><i></i> Dourado = Fluxo (pago à Metrocasa)</span></div>'
+      +'<div class="fg"><label class="lb">Começar de um folheto</label><select class="ip fx-mod" onchange="fxModelo(\''+cid+'\',this.value)">'+ops+'</select><div class="fx-mini" id="fx-ex-'+cid+'">'+escHtml((MODELOS[s.modelo]||{}).ex||'')+'</div></div>'
       +'<div class="fx-sec">1. Cliente e imóvel</div>'
-      +'<div class="fr2">'+f('renda','Renda familiar (R$)')+f('valor','Valor do imóvel (R$)')+'</div>'
-      +'<div class="fr2">'+f('fin','Financiamento Caixa (R$)')+f('sub','Subsídio (R$)')+'</div>'
-      +'<div class="fr2">'+f('sinal','Sinal no ato (R$)','','Padrão Metrocasa: R$ 500')+'<div class="fg fx-f"><label class="lb">Falta pagar à construtora</label><div class="fx-val" id="fx-saldo-'+cid+'">—</div></div></div>'
-      +'<div class="fx-sec">2. Durante a obra</div>'
+      +'<div class="fr2">'+f('renda','Renda familiar (R$)')+f('idade','Idade do mais velho','q','Muda o prazo do financiamento')+'</div>'
+      +'<div class="fr2">'+f('valor','Valor do imóvel (R$)')+f('sinal','Sinal no ato (R$)','','Padrão Metrocasa: R$ 500')+'</div>'
+      +'<div class="fx-box cx"><div class="fx-bt"><i class="fas fa-university"></i> 2. Financiamento – Caixa e governo</div>'
+      +'<div class="fx-mini">Pago pelo banco e pelo governo. O cliente paga a Caixa depois, em até 35 anos.</div>'
+      +'<div class="fr2">'+f('fin','Financiamento Caixa (R$)')+f('sub','Subsídio do governo (R$)')+'</div>'
+      +'<button type="button" class="fx-btn cx" onclick="fxEstimar(\''+cid+'\')"><i class="fas fa-magic"></i> Estimar pela renda</button>'
+      +'<div class="fx-mini" id="fx-cx-'+cid+'"></div></div>'
+      +'<div class="fx-box mc"><div class="fx-bt"><i class="fas fa-building"></i> 3. Fluxo – pago à Metrocasa</div>'
+      +'<div class="fx-mini">É a diferença que o cliente paga direto para a construtora: sinal, mensais e anuais.</div>'
+      +'<div class="fg fx-f"><label class="lb">Falta pagar à construtora (sem o sinal)</label><div class="fx-val" id="fx-saldo-'+cid+'">—</div></div>'
+      +'<div class="fx-sub2">Durante a obra</div>'
       +'<div class="fr2">'+f('nm','Qtd. de mensais','q','Dia 10 de cada mês, até a entrega')+f('m','Valor da mensal (R$)')+'</div>'
       +'<div class="fr2">'+f('na','Qtd. de anuais','q','Sempre em dezembro (13º)')+f('a','Valor da anual (R$)')+'</div>'
-      +'<div class="fx-sec">3. Pós-chaves (opcional)</div>'
+      +'<div class="fx-sub2">Pós-chaves (opcional)</div>'
       +'<div class="fr2">'+f('np','Qtd. de mensais pós','q','Use 0 se não tiver pós-chaves')+f('p','Valor mensal pós (R$)','','Nos folhetos: R$ 250')+'</div>'
       +'<div class="fr2">'+f('nq','Qtd. de anuais pós','q','Uma por ano, em dezembro')+'<div class="fg fx-f"><label class="lb">Valor da anual pós</label><div class="fx-val" id="fx-apos-'+cid+'">—</div><div class="fx-mini">Calculada sozinha para fechar a conta</div></div></div>'
-      +'<button type="button" class="fx-btn" onclick="fxAuto(\''+cid+'\')"><i class="fas fa-magic"></i> Distribuir automático (regra Metrocasa)</button>'
+      +'<button type="button" class="fx-btn mc" onclick="fxAuto(\''+cid+'\')"><i class="fas fa-magic"></i> Distribuir o fluxo automático</button></div>'
       +'<div class="fx-res" id="fx-res-'+cid+'"></div>'
       +'<div class="fx-acts"><button type="button" class="fx-btn wpp" onclick="fxCopiar(\''+cid+'\')"><i class="fab fa-whatsapp"></i> Copiar para o WhatsApp</button></div>'
       +'<details class="fx-dicas"><summary><i class="fas fa-lightbulb"></i> Dicas usadas pela Metrocasa</summary><ul>'
@@ -84,9 +104,9 @@
       +'<li><b>Mensal ideal:</b> perto de 10% a 15% da renda. Acima de 15%, o risco de o cliente atrasar sobe.</li>'
       +'<li><b>Anuais:</b> sempre em dezembro, para usar o 13º. Costumam valer umas 6 mensais.</li>'
       +'<li><b>Pós-chaves:</b> usado quando a obra é longa ou o valor é maior. A mensal cai para uns R$ 250 e a anual fica perto de R$ 2.000.</li>'
-      +'<li><b>Financiamento e subsídio</b> mudam com renda, idade, FGTS e dependentes. Sempre use a simulação da Caixa.</li>'
-      +'<li><b>Na obra o cliente também paga a Caixa</b> (taxa de evolução de obra). Some isso antes de dizer que cabe no bolso.</li>'
-      +'<li><b>Parcela do financiamento</b> pode ser até 30% da renda.</li>'
+      +'<li><b>Financiamento e subsídio estimados</b> são só uma ideia. O valor certo sai na simulação da Caixa (renda, idade, FGTS, dependentes).</li>'
+      +'<li><b>Na obra o cliente também paga a Caixa</b> (taxa de evolução de obra), além do fluxo. Some isso antes de dizer que cabe no bolso.</li>'
+      +'<li><b>Parcela da Caixa</b> pode ser até 30% da renda.</li>'
       +'<li>Os folhetos são <b>sugestão</b>. Confirme a tabela do mês com o coordenador antes de passar ao cliente.</li>'
       +'</ul></details>'
       +'</div></div>';
@@ -101,35 +121,45 @@
     var aPos=nq>0?restoPos/nq:0;
     var el=document.getElementById('fx-saldo-'+cid);if(el)el.textContent=rs(sd);
     var ap=document.getElementById('fx-apos-'+cid);if(ap)ap.textContent=nq>0?rs(aPos):'—';
+    var pc=parcelaCaixa(s);
+    var cx=document.getElementById('fx-cx-'+cid);
+    if(cx)cx.innerHTML=num(s.fin)?('Parcela estimada da Caixa: <b>'+rs(pc)+'</b> por mês, em '+prazoMeses(s.idade)+' meses, juros de cerca de '+br(jurosAno(renda||3000))+'% ao ano'+(faixa(renda)>-1&&renda?' ('+FAIXAS[faixa(renda)].f+')':'')+'.'):'';
     var dif=nq>0?0:restoPos;
-    var total=num(s.sinal)+obra+posM+(nq>0?nq*aPos:0)+num(s.fin)+num(s.sub);
+    var totFluxo=num(s.sinal)+obra+posM+(nq>0?nq*aPos:0);
+    var totCx=num(s.fin)+num(s.sub);
     var alertas=[];
-    if(renda>0&&m>0){var pc=m/renda*100;
-      alertas.push(pc<=15?['ok','Mensal da obra é '+br(pc)+'% da renda. Dentro do costume (até 15%).']:['ruim','Mensal da obra é '+br(pc)+'% da renda. Passou de 15%: tente pós-chaves ou mais meses.']);}
-    else if(!renda)alertas.push(['aviso','Coloque a renda para ver se a mensal cabe no bolso.']);
+    if(renda>0&&m>0){var pm=m/renda*100;
+      alertas.push(pm<=15?['ok','Mensal do fluxo é '+br(pm)+'% da renda. Dentro do costume (até 15%).']:['ruim','Mensal do fluxo é '+br(pm)+'% da renda. Passou de 15%: tente pós-chaves ou mais meses.']);}
+    else if(!renda)alertas.push(['aviso','Coloque a renda para ver se cabe no bolso.']);
+    if(renda>0&&pc>0&&pc>renda*0.30+1)alertas.push(['ruim','A parcela da Caixa ('+rs(pc)+') passa de 30% da renda. O banco pode reprovar.']);
     if(Math.abs(dif)>=1)alertas.push(dif>0?['ruim','Ainda faltam '+rs(dif)+' para fechar. Aumente as parcelas ou use pós-chaves.']:['aviso','As parcelas passam '+rs(-dif)+' do valor. Diminua algum valor.']);
     if(nq>0&&aPos<0)alertas.push(['ruim','As parcelas já passam do valor: a anual pós ficou negativa. Diminua a mensal.']);
     if(na>0&&m>0&&a>0&&(a/m>9||a/m<3))alertas.push(['aviso','A anual está '+br(a/m)+'× a mensal. Nos folhetos ela fica perto de 6×.']);
     if(sd<0)alertas.push(['aviso','Financiamento + subsídio + sinal já passam do valor do imóvel.']);
-    res.innerHTML='<div class="fx-tab">'
+    res.innerHTML='<div class="fx-tab cx"><div class="fx-th">Financiamento – Caixa e governo</div>'
+      +'<div><span>Financiamento Caixa</span><b>'+rs(num(s.fin))+'</b></div>'
+      +'<div><span>Subsídio do governo</span><b>'+rs(num(s.sub))+'</b></div>'
+      +'<div class="fx-st"><span>Subtotal</span><b>'+rs(totCx)+'</b></div></div>'
+      +'<div class="fx-tab mc"><div class="fx-th">Fluxo – pago à Metrocasa</div>'
       +'<div><span>Sinal (ato)</span><b>'+rs(num(s.sinal))+'</b></div>'
-      +'<div><span>Obra: '+nm+' × '+rs(m)+'</span><b>'+rs(nm*m)+'</b></div>'
+      +'<div><span>Mensais: '+nm+' × '+rs(m)+'</span><b>'+rs(nm*m)+'</b></div>'
       +'<div><span>Anuais: '+na+' × '+rs(a)+'</span><b>'+rs(na*a)+'</b></div>'
       +(np>0?'<div><span>Pós-chaves: '+np+' × '+rs(p)+'</span><b>'+rs(posM)+'</b></div>':'')
       +(nq>0?'<div><span>Anuais pós: '+nq+' × '+rs(aPos)+'</span><b>'+rs(nq*aPos)+'</b></div>':'')
-      +'<div><span>Financiamento Caixa</span><b>'+rs(num(s.fin))+'</b></div>'
-      +'<div><span>Subsídio</span><b>'+rs(num(s.sub))+'</b></div>'
-      +'<div class="fx-tot"><span>Total do imóvel</span><b>'+rs(total)+'</b></div>'
-      +'</div>'
+      +'<div class="fx-st"><span>Subtotal</span><b>'+rs(totFluxo)+'</b></div></div>'
+      +'<div class="fx-tot"><span>Total do imóvel</span><b>'+rs(totCx+totFluxo)+'</b></div>'
       +alertas.map(function(x){return '<div class="fx-al '+x[0]+'">'+x[1]+'</div>';}).join('');
   }
+  function preencher(cid,pular){var s=estado(cid),pan=document.getElementById('pan-flx-'+cid);if(!pan)return;
+    pan.querySelectorAll('input[data-k]').forEach(function(i){var k=i.dataset.k;if(k===pular)return;i.value=(['nm','na','np','nq','idade'].indexOf(k)>-1)?inteiro(s[k]):campo(s[k]);});}
 
-  function preencher(cid){var s=estado(cid),pan=document.getElementById('pan-flx-'+cid);if(!pan)return;
-    pan.querySelectorAll('input[data-k]').forEach(function(i){var k=i.dataset.k;i.value=(['nm','na','np','nq'].indexOf(k)>-1)?inteiro(s[k]):campo(s[k]);});}
-
-  window.fxMuda=function(cid,inp){var s=estado(cid);s[inp.dataset.k]=inp.value;guardar();calc(cid);};
+  window.fxMuda=function(cid,inp){var s=estado(cid),k=inp.dataset.k;s[k]=inp.value;
+    if(k==='fin'||k==='sub')s.auto=false;
+    if(s.auto&&(k==='renda'||k==='valor'||k==='idade'||k==='sinal')){estimar(s);autoValores(s);preencher(cid,k);}
+    guardar();calc(cid);};
+  window.fxEstimar=function(cid){var s=estado(cid);if(!num(s.renda)){if(typeof toast==='function')toast('Digite a renda primeiro','err');return;}s.auto=true;estimar(s);autoValores(s);guardar();preencher(cid);calc(cid);};
   window.fxAuto=function(cid){var s=estado(cid);autoValores(s);guardar();preencher(cid);calc(cid);};
-  window.fxModelo=function(cid,k){var m=MODELOS[k];if(!m)return;var s={modelo:k};['renda','valor','fin','sub','sinal','nm','na','np','nq'].forEach(function(x){s[x]=m[x];});autoValores(s);EST[cid]=s;guardar();preencher(cid);var ex=document.getElementById('fx-ex-'+cid);if(ex)ex.textContent=m.ex||'';calc(cid);};
+  window.fxModelo=function(cid,k){var m=MODELOS[k];if(!m)return;var s={modelo:k,idade:(EST[cid]&&EST[cid].idade)||30,auto:k==='livre'};['renda','valor','fin','sub','sinal','nm','na','np','nq'].forEach(function(x){s[x]=m[x];});autoValores(s);EST[cid]=s;guardar();preencher(cid);var ex=document.getElementById('fx-ex-'+cid);if(ex)ex.textContent=m.ex||'';var pan=document.getElementById('pan-flx-'+cid),se=pan&&pan.querySelector('.fx-mod');if(se)se.value=k;calc(cid);};
   window.fxCopiar=function(cid){
     var s=estado(cid),nm=num(s.nm),na=num(s.na),np=num(s.np),nq=num(s.nq),sd=saldo(s);
     var aPos=nq>0?(sd-nm*num(s.m)-na*num(s.a)-np*num(s.p))/nq:0;
@@ -137,9 +167,12 @@
     var t='*Fluxo de pagamento – '+nome+'*\n'
       +(num(s.renda)?'Renda: '+rs(num(s.renda))+'\n':'')
       +'Valor do imóvel: '+rs(num(s.valor))+'\n\n'
-      +'• Sinal (ato): '+rs(num(s.sinal))+'\n'
+      +'🏦 *Financiamento (Caixa e governo)*\n'
       +'• Financiamento Caixa: '+rs(num(s.fin))+'\n'
       +(num(s.sub)?'• Subsídio: '+rs(num(s.sub))+'\n':'')
+      +'• Parcela estimada da Caixa: '+rs(parcelaCaixa(s))+'/mês\n\n'
+      +'🏗️ *Fluxo (pago à construtora)*\n'
+      +'• Sinal (ato): '+rs(num(s.sinal))+'\n'
       +'• Mensais na obra: '+nm+' × '+rs(num(s.m))+' (dia 10)\n'
       +(na?'• Anuais: '+na+' × '+rs(num(s.a))+' (dezembro)\n':'')
       +(np?'• Mensais pós-chaves: '+np+' × '+rs(num(s.p))+'\n':'')
@@ -167,15 +200,25 @@
   css.textContent='.cc-tab.on.t-flx{color:#A78340;border-bottom-color:#A78340}'
     +'.fx{padding:4px 2px}.fx-tit{font-weight:800;font-size:16px;color:var(--tx);margin-bottom:4px}.fx-tit i{color:#A78340}'
     +'.fx-sub{font-size:13px;color:var(--tx2);margin-bottom:14px;line-height:1.45}'
-    +'.fx-sec{font-weight:800;font-size:13px;color:#7A5F2C;margin:16px 0 8px;padding-top:10px;border-top:1px solid var(--borda)}'
+    +'.fx-sec{font-weight:800;font-size:13px;color:var(--tx);margin:16px 0 8px;padding-top:10px;border-top:1px solid var(--borda)}'
     +'.fx-mini{font-size:11.5px;color:var(--tx3);margin-top:4px;line-height:1.35}'
     +'.fx-val{padding:12px 14px;border-radius:10px;background:var(--bg2);font-weight:800;font-size:15px;color:var(--tx)}'
     +'.fx-btn{width:100%;margin-top:12px;padding:13px;border-radius:10px;border:none;background:#1B1C22;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}'
     +'.fx-btn.wpp{background:#25D366;color:#0C0C0C}'
-    +'.fx-res{margin-top:14px}.fx-tab{border:1px solid var(--borda2);border-radius:12px;overflow:hidden;background:#fff}'
+    +'.fx-leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12.5px;font-weight:700;margin:6px 0 14px}.fx-leg span{display:flex;align-items:center;gap:6px}.fx-leg i{width:14px;height:14px;border-radius:4px;display:inline-block}'
+    +'.fx-leg .cx{color:#0B4F8A}.fx-leg .cx i{background:#1565C0}.fx-leg .mc{color:#7A5F2C}.fx-leg .mc i{background:#C9A96E}'
+    +'.fx-box{border-radius:14px;padding:14px;margin-top:16px;border:2px solid}.fx-box.cx{background:#EAF2FB;border-color:#1565C0}.fx-box.mc{background:#FBF5E8;border-color:#C9A96E}'
+    +'.fx-bt{font-weight:800;font-size:15px;margin-bottom:4px}.fx-box.cx .fx-bt{color:#0B4F8A}.fx-box.mc .fx-bt{color:#7A5F2C}'
+    +'.fx-box .fx-mini{margin-bottom:10px}.fx-box .ip{background:#fff}.fx-sub2{font-weight:800;font-size:13px;color:#7A5F2C;margin:12px 0 8px}'
+    +'.fx-btn.cx{background:#1565C0;color:#fff;margin-bottom:8px}.fx-btn.mc{background:#A78340;color:#fff}'
+    +'#fx-cx-x{}.fx-box.cx .fx-mini b{color:#0B4F8A}'
+    +'.fx-tab.cx{border-color:#1565C0;margin-bottom:10px}.fx-tab.mc{border-color:#C9A96E}'
+    +'.fx-th{font-weight:800!important;font-size:13px!important;color:#fff!important}.fx-tab.cx .fx-th{background:#1565C0}.fx-tab.mc .fx-th{background:#A78340}'
+    +'.fx-tab.cx .fx-st{background:#EAF2FB}.fx-tab.mc .fx-st{background:#FBF5E8}.fx-st span,.fx-st b{font-weight:800!important;color:var(--tx)!important}'
+    +'.fx-tot{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding:12px 14px;border-radius:12px;background:#1B1C22;color:#E3CFA4;font-weight:800;font-size:15px}'
+    +'.fx-res{margin-top:16px}.fx-tab{border:1px solid var(--borda2);border-radius:12px;overflow:hidden;background:#fff}'
     +'.fx-tab>div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;font-size:13.5px;border-bottom:1px solid var(--borda)}'
     +'.fx-tab>div span{color:var(--tx2)}.fx-tab>div b{color:var(--tx);white-space:nowrap}'
-    +'.fx-tab>.fx-tot{background:#1B1C22;border:none}.fx-tab>.fx-tot span,.fx-tab>.fx-tot b{color:#E3CFA4;font-size:15px}'
     +'.fx-al{margin-top:8px;padding:10px 13px;border-radius:10px;font-size:13px;line-height:1.4}'
     +'.fx-al.ok{background:#e7f6ec;color:#17643a}.fx-al.ruim{background:#fdeaea;color:#9b1c1c}.fx-al.aviso{background:#fff5da;color:#7a5a00}'
     +'.fx-dicas{margin-top:16px;border:1px solid var(--borda2);border-radius:12px;padding:12px 14px;background:var(--bg)}'
