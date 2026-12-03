@@ -133,14 +133,14 @@ function hcRender(){
 function hcLinkUi(){var o=$('hc-link').value==='outro';$('hc-link-outro-w').style.display=o?'':'none';}
 function hcLimpa(){
   $('hc-id').value='';$('hc-tit').value='';$('hc-txt').value='';$('hc-link').value='';$('hc-link-outro').value='';$('hc-bt').value='';
-  HC.img='';mostraFoto('hc-prev','');$('hc-prev-st').textContent='';$('hc-form-tit').textContent='Criar novo card';hcLinkUi();
+  HC.img='';mostraFoto('hc-prev','');$('hc-prev-st').textContent='';$('hc-form-tit').textContent='Criar novo card';hcLinkUi();hcConta();
 }
 window.hcEditar=function(id){
   var d=HC.lista[id];if(!d)return;
   $('hc-id').value=id;$('hc-tit').value=d.titulo||'';$('hc-txt').value=d.texto||'';$('hc-bt').value=d.botao||'';
   var tem=LINKS.some(function(x){return x[0]===(d.link||'')&&x[0]!=='outro';});
   $('hc-link').value=tem?(d.link||''):'outro';$('hc-link-outro').value=tem?'':(d.link||'');hcLinkUi();
-  HC.img=d.imagem||'';mostraFoto('hc-prev',HC.img);$('hc-prev-st').textContent='';$('hc-form-tit').textContent='Editando card';
+  HC.img=d.imagem||'';mostraFoto('hc-prev',HC.img);$('hc-prev-st').textContent='';$('hc-form-tit').textContent='Editando card';hcConta();
   $('p-hcards').scrollIntoView({behavior:'smooth'});
 };
 window.hcSalvar=function(){
@@ -168,9 +168,12 @@ window.hcMove=function(id,dir){
   db.ref('fcosta_config/home_cards').update(up).catch(function(e){toast('Erro: '+e.message,true);});
 };
 window.hcFoto=function(inp){enviaFoto(inp,HC,'hc-prev');};
-window.hcLinkUi=hcLinkUi;window.hcLimpa=hcLimpa;
+window.hcLinkUi=hcLinkUi;
+function hcConta(){var n=($('hc-txt').value||'').length,w=$('hc-conta');if(!w)return;
+  w.innerHTML='<b>'+n.toLocaleString('pt-BR')+'</b> caracteres <span>'+(n>160?'No card aparece o começo; o resto abre em Ler mais':'Sem limite')+'</span>';}
+window.hcConta=hcConta;window.hcLimpa=hcLimpa;
 
 /* carrega quando a aba é aberta */
 var go=window.goTab;
-window.goTab=function(id,el){go(id,el);if(id==='blog'){blCarrega();blConta();}if(id==='hcards')hcCarrega();};
+window.goTab=function(id,el){go(id,el);if(id==='blog'){blCarrega();blConta();}if(id==='hcards'){hcCarrega();hcConta();}};
 })();

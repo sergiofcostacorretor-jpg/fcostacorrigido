@@ -689,6 +689,7 @@ body.cmp-aberto{overflow:hidden}
   <div class="hc-grade" id="hcGrade"></div>
  </div>
 </section>
+<div class="hc-md" id="hcMd" role="dialog" aria-modal="true" aria-label="Card em destaque" hidden></div>
 <style>
 #hcards{scroll-margin-top:84px}
 .hc-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -704,6 +705,19 @@ a.hc-c:hover,a.hc-c:focus-visible{border-color:#C9A96E;outline:0}
 .hc-tx p{margin:0 0 10px;color:#EDE8DF;font:400 14px/1.5 Inter,system-ui,sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.8);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .hc-tx span{display:inline-flex;align-items:center;gap:6px;color:#E3CFA4;font:600 14px/1 Inter,system-ui,sans-serif}
 .hc-tx span .ic{width:16px;height:16px}
+button.hc-c{width:100%;padding:0;font:inherit;text-align:left;cursor:pointer}
+button.hc-c:hover img{transform:scale(1.04)}
+button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
+.hc-md{position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.hc-md[hidden]{display:none}
+.hc-mb{position:relative;width:min(720px,100%);max-height:100%;overflow:auto;background:#121211;border:1px solid rgba(237,232,223,.10);border-radius:14px}
+.hc-mb>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.hc-mi{padding:20px 22px 24px}
+.hc-mi h3{font:600 24px/1.25 "Playfair Display",Georgia,serif;letter-spacing:-.005em;margin:0 0 12px;color:#EDE8DF}
+.hc-mi p{margin:0 0 12px;color:#D9D3C8;font:400 16px/1.7 Inter,system-ui,sans-serif}
+.hc-mi .btn-gold{display:inline-flex;align-items:center;justify-content:center;margin-top:6px;min-height:46px;padding:0 22px;border-radius:10px;background:#C9A96E;color:#0C0C0C;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none}
+.hc-x{position:absolute;right:10px;top:10px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid rgba(237,232,223,.25);background:rgba(12,12,12,.7);color:#EDE8DF;display:grid;place-items:center;cursor:pointer}
+.hc-x .ic{width:20px;height:20px}
 @media(prefers-reduced-motion:reduce){.hc-c img{transition:none}}
 </style>
 <script>
@@ -718,17 +732,32 @@ a.hc-c:hover,a.hc-c:focus-visible{border-color:#C9A96E;outline:0}
   l.sort(function(a,b){return (a.ordem||0)-(b.ordem||0);});
   var g=document.getElementById('hcGrade');if(!g)return;g.textContent='';
   l.forEach(function(c){
-   var href=lnk(c.link),a=document.createElement(href?'a':'div');a.className='hc-c';
-   if(href){a.href=href;if(/^https?:/i.test(href)&&href.indexOf('fcostacorretor.com')<0){a.target='_blank';a.rel='noopener';}}
+   var href=lnk(c.link),txt=String(c.texto||''),longo=txt.length>160,a=document.createElement(href&&!longo?'a':(longo?'button':'div'));a.className='hc-c';
+   if(longo){a.type='button';a.addEventListener('click',function(){abre(c,href);});}
+   else if(href){a.href=href;if(/^https?:/i.test(href)&&href.indexOf('fcostacorretor.com')<0){a.target='_blank';a.rel='noopener';}}
    var im=document.createElement('img');im.src=cld(c.imagem);im.alt=c.titulo;im.loading='lazy';a.appendChild(im);
    var tx=document.createElement('div');tx.className='hc-tx';
    var h=document.createElement('h3');h.textContent=c.titulo;tx.appendChild(h);
-   if(c.texto){var p=document.createElement('p');p.textContent=c.texto;tx.appendChild(p);}
-   if(href){var sp=document.createElement('span');sp.textContent=(c.botao||'Saiba mais')+' ';sp.insertAdjacentHTML('beforeend','<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>');tx.appendChild(sp);}
+   if(txt){var p=document.createElement('p');p.textContent=txt;tx.appendChild(p);}
+   if(href||longo){var sp=document.createElement('span');sp.textContent=(longo?'Ler mais':(c.botao||'Saiba mais'))+' ';sp.insertAdjacentHTML('beforeend','<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>');tx.appendChild(sp);}
    a.appendChild(tx);g.appendChild(a);
   });
   document.getElementById('hcards').hidden=false;
  }
+ function fecha(){var m=document.getElementById('hcMd');if(m){m.hidden=true;m.textContent='';document.body.style.overflow='';}}
+ function abre(c,href){
+  var m=document.getElementById('hcMd');m.textContent='';
+  var b=document.createElement('div');b.className='hc-mb';
+  var x=document.createElement('button');x.type='button';x.className='hc-x';x.setAttribute('aria-label','Fechar');x.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-x"/></svg>';x.onclick=fecha;b.appendChild(x);
+  var im=document.createElement('img');im.src=cld(c.imagem);im.alt=c.titulo;b.appendChild(im);
+  var d=document.createElement('div');d.className='hc-mi';
+  var h=document.createElement('h3');h.textContent=c.titulo;d.appendChild(h);
+  String(c.texto||'').split(/\n+/).forEach(function(t){if(t.trim()){var p=document.createElement('p');p.textContent=t;d.appendChild(p);}});
+  if(href){var a=document.createElement('a');a.className='btn btn-gold';a.href=href;a.textContent=c.botao||'Saiba mais';if(/^https?:/i.test(href)&&href.indexOf('fcostacorretor.com')<0){a.target='_blank';a.rel='noopener';}d.appendChild(a);}
+  b.appendChild(d);m.appendChild(b);m.hidden=false;document.body.style.overflow='hidden';x.focus();
+ }
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')fecha();});
+ document.getElementById('hcMd').addEventListener('click',function(e){if(e.target===this)fecha();});
  var c=null;try{c=JSON.parse(localStorage.getItem('fc_home_cards')||'null');}catch(e){}
  fetch(FB+'/fcosta_config/home_cards.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){try{localStorage.setItem('fc_home_cards',JSON.stringify(d));}catch(e){}mostra(d);}).catch(function(){if(c)mostra(c);});
 })();

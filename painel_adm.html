@@ -948,8 +948,8 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
     <h2 class="bh-h" id="hc-form-tit">Criar novo card</h2>
     <p class="bh-sub">O card aparece na página inicial, com a foto grande e o texto por cima.</p>
     <input type="hidden" id="hc-id"/>
-    <div class="fg" style="margin-bottom:12px;"><label>Título</label><input type="text" id="hc-tit" maxlength="70" placeholder="Ex: Feirão de imóveis em dezembro"/></div>
-    <div class="fg" style="margin-bottom:12px;"><label>Texto curto (opcional)</label><textarea id="hc-txt" rows="3" maxlength="200" placeholder="Uma ou duas frases."></textarea></div>
+    <div class="fg" style="margin-bottom:12px;"><label>Título</label><input type="text" id="hc-tit" maxlength="120" placeholder="Ex: Feirão de imóveis em dezembro"/></div>
+    <div class="fg" style="margin-bottom:12px;"><label>Texto (opcional)</label><textarea id="hc-txt" rows="6" oninput="hcConta()" placeholder="Escreva o quanto quiser. No card aparece o começo; o texto inteiro abre ao tocar em Ler mais."></textarea><div class="bh-conta" id="hc-conta"><b>0</b> caracteres <span>Sem limite</span></div></div>
     <div class="fg" style="margin-bottom:14px;"><label>Foto</label>
       <div class="bh-foto"><div class="bh-prev" id="hc-prev"><span>Nenhuma foto</span></div>
       <div class="bh-foto-bts"><label class="btn bgh bh-arq">Escolher foto<input type="file" accept="image/*" onchange="hcFoto(this)"/></label><small id="hc-prev-st"></small></div></div>
@@ -1901,6 +1901,6 @@ window.addEventListener('message',function(e){
 .bh-vazio{font-size:.8rem;color:var(--sec);padding:14px 0;}
 @media(max-width:600px){.bh-prev{width:100%;}.bh-foto-bts{flex-direction:row;flex-wrap:wrap;align-items:center;}.bh-item{align-items:flex-start;}.bh-item img,.bh-sem{width:76px;height:58px;}}
 </style>
-<script src="/painel-blog-home.js?v=2"></script>
+<script src="/painel-blog-home.js?v=3"></script>
 </body>
 </html>
