@@ -949,5 +949,6 @@ document.getElementById('busca').addEventListener('input',render);
   rdb.ref('fcosta_imoveis').orderByChild('sigla').equalTo('FCP').on('value',function(s){var d=s.val()||{};FCPS=Object.keys(d).map(function(k){return Object.assign({fbKey:k},d[k]);}).sort(function(a,b){return(a.dataCriacao||'')>(b.dataCriacao||'')?1:-1;});render();updateStats();},function(er){toast('Erro Firebase FCP: '+er.message,'err');});
 })();
 </script>
+<script src="/fluxo-metrocasa.js?v=1"></script>
 </body>
 </html>
