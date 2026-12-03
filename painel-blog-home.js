@@ -65,12 +65,12 @@ function blRender(){
 }
 function blLimpa(){
   $('bl-id').value='';$('bl-no-orig').value='';$('bl-no').value='dicas';$('bl-tit').value='';$('bl-cat').value='';$('bl-txt').value='';
-  BL.img='';mostraFoto('bl-prev','');$('bl-prev-st').textContent='';$('bl-form-tit').textContent='Escrever novo texto';
+  BL.img='';mostraFoto('bl-prev','');$('bl-prev-st').textContent='';$('bl-form-tit').textContent='Escrever novo texto';blConta();
 }
 window.blEditar=function(no,id){
   var d=(BL.lista[no]||{})[id];if(!d)return;
   $('bl-id').value=id;$('bl-no-orig').value=no;$('bl-no').value=no;$('bl-tit').value=d.titulo||'';$('bl-cat').value=d.categoria||'';$('bl-txt').value=d.conteudo||'';
-  BL.img=d.imagem||'';mostraFoto('bl-prev',BL.img);$('bl-prev-st').textContent='';$('bl-form-tit').textContent='Editando texto';
+  BL.img=d.imagem||'';mostraFoto('bl-prev',BL.img);$('bl-prev-st').textContent='';$('bl-form-tit').textContent='Editando texto';blConta();
   $('p-blog').scrollIntoView({behavior:'smooth'});
 };
 window.blSalvar=function(){
@@ -96,6 +96,14 @@ window.blApagar=function(no,id){
 window.blFoto=function(inp){enviaFoto(inp,BL,'bl-prev');};
 window.blSemFoto=function(){BL.img='';mostraFoto('bl-prev','');$('bl-prev-st').textContent='';};
 window.blLimpa=blLimpa;
+var MINIMO=4000;
+function blConta(){
+  var n=($('bl-txt').value||'').length,w=$('bl-conta');if(!w)return;
+  var falta=MINIMO-n,ok=falta<=0;
+  w.classList.toggle('ok',ok);
+  w.innerHTML='<b>'+n.toLocaleString('pt-BR')+'</b> caracteres <span>'+(ok?'Tamanho bom: passou de 4.000':'Recomendado: mínimo 4.000 (faltam '+falta.toLocaleString('pt-BR')+')')+'</span>';
+}
+window.blConta=blConta;
 window.blChave=function(tipo,on){db.ref('fcosta_config/'+tipo+'/pg-blog').set(on).then(function(){toast(on?'Blog ligado.':'Blog desligado.');}).catch(function(e){toast('Erro: '+e.message,true);});};
 
 /* ================= CARDS DA HOME ================= */
@@ -164,5 +172,5 @@ window.hcLinkUi=hcLinkUi;window.hcLimpa=hcLimpa;
 
 /* carrega quando a aba é aberta */
 var go=window.goTab;
-window.goTab=function(id,el){go(id,el);if(id==='blog')blCarrega();if(id==='hcards')hcCarrega();};
+window.goTab=function(id,el){go(id,el);if(id==='blog'){blCarrega();blConta();}if(id==='hcards')hcCarrega();};
 })();
