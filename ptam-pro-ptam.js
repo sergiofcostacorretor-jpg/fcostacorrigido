@@ -210,11 +210,13 @@
     var L = [];
     L.push(F('', 'Região', 'sec'));
     L.push(F('regiao', 'Como é a região', 'area', { ph: 'Bairro residencial consolidado, perto de comércio, escolas e transporte…' }));
+    L.push(F('', '✨ Escrever a região com o Google (pesquisa o bairro)', 'acao', { a: 'g-regiao' }));
     L.push(F('infra', 'Serviços na região', 'chk', { o: ['Água', 'Esgoto', 'Energia elétrica', 'Iluminação pública', 'Rua asfaltada', 'Coleta de lixo', 'Transporte público', 'Comércio', 'Escolas', 'Postos de saúde'] }));
     L.push(F('', 'Vistoria', 'sec'));
     L.push(F('descricao_imovel', 'Descrição do imóvel (cômodos, acabamentos)', 'area'));
     if (t.obra || t.obraOpc || cfg.obra) L.push(F('conservacao', 'Estado de conservação', 'sel', { o: [''].concat(OPT_HEID) }));
     L.push(F('fotos', 'Fotos do imóvel', 'fotos', { aj: 'Tire as fotos no celular. Elas entram no anexo do parecer.' }));
+    L.push(F('', '✨ Descrever o imóvel pelas fotos (IA do Google)', 'acao', { a: 'g-desc' }));
     L.push(F('', 'Documentação', 'sec'));
     L.push(F('situacao_doc', 'Situação documental', 'sel', { o: ['Regular (matrícula em nome do vendedor)', 'Regular com pendências simples', 'Irregular / só contrato de gaveta', 'Sem matrícula (posse)', 'Não verificada (documentos não apresentados)'] }));
     L.push(F('obs_doc', 'Observações (ônus, averbações, construção não averbada…)', 'area'));
@@ -228,7 +230,7 @@
     L.push(F('area_calc', 'Área usada no cálculo (' + unid + ')', 'num', { se: function (d) { return d.metodo === 'comparativo'; }, aj: 'Se ficar vazio, uso a área principal do imóvel.' }));
     L.push(F('farea', 'Ajustar pela diferença de área', 'sel', { o: [['sim', 'Sim (recomendado)'], ['nao', 'Não']], se: function (d) { return d.metodo === 'comparativo'; } }));
     L.push(F('comps', 'Imóveis comparáveis (pesquisa de mercado)', 'tab', {
-      se: function (d) { return d.metodo === 'comparativo'; }, item: 'Comparável', acao: ['banco', '📥 Trazer do banco de comparáveis'],
+      se: function (d) { return d.metodo === 'comparativo'; }, item: 'Comparável', acao: ['banco', '📥 Trazer do banco de comparáveis'], acao2: ['google', '🔎 Buscar comparáveis no Google'],
       aj: 'Use de 3 a 6 imóveis parecidos. Fatores: 1,00 = igual; acima de 1 = o comparável é pior; abaixo de 1 = é melhor.',
       cols: [F('end', 'Endereço / descrição'), m('fonte', 'Fonte (site, imobiliária, telefone)', 'text'), m('area', 'Área (' + unid + ')', 'num'), m('preco', loc ? 'Aluguel pedido (R$/mês)' : 'Preço pedido (R$)', 'money'),
         m('fo', 'Fator oferta', 'num', { v: loc ? '0,95' : '0,90' }), m('fl', 'Fator localização', 'num', { v: '1,00' }), m('fp', 'Fator padrão', 'num', { v: '1,00' }), m('fc', 'Fator conservação', 'num', { v: '1,00' }), m('fx', 'Outros fatores', 'num', { v: '1,00' }), F('foto', 'Foto do imóvel', 'fotos', { aj: 'Print do anúncio ou foto da fachada' })]

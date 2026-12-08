@@ -243,13 +243,15 @@
   };
 
   /* ---------- formulário ---------- */
+  /* botão de ação só aparece se o modelo aberto tiver essa ação (ex.: as do Google, em ptam-pro-google.js) */
+  function it2acao(a) { return !!(estado && estado.it && estado.it.acoes && estado.it.acoes[a]); }
   function rotulo(c) { return '<label>' + esc(c.l) + '</label>'; }
   function campoHTML(c, val, path) {
     var at = ' data-p="' + esc(path) + '"', w = c.w === 'm' ? ' m' : '';
     var aj = c.aj ? '<div class="aj">' + c.aj + '</div>' : '';
     switch (c.t) {
       case 'sec': return '<div class="c f-sec">' + esc(c.l) + '</div>';
-      case 'acao': return '<div class="c"><button class="bt p ouro" data-acao="' + esc(c.a) + '">' + esc(c.l) + '</button></div>';
+      case 'acao': if (!it2acao(c.a)) return ''; return '<div class="c"><button class="bt p ouro" data-acao="' + esc(c.a) + '">' + esc(c.l) + '</button></div>';
       case 'info': return '<div class="c"><p class="dica">' + c.l + '</p></div>';
       case 'area': return '<div class="c">' + rotulo(c) + '<textarea' + at + ' placeholder="' + esc(c.ph || '') + '">' + esc(val) + '</textarea>' + aj + '</div>';
       case 'sel': return '<div class="c' + w + '">' + rotulo(c) + '<select' + at + '>' + c.o.map(function (o) {
@@ -269,7 +271,8 @@
         return '<div class="linha"><div class="linha-t"><span>' + esc(c.item || 'Item') + ' ' + (i + 1) + '</span><button class="bt peq perigo" data-del="' + i + '" data-pt="' + esc(path) + '">Remover</button></div><div class="fl">' +
           c.cols.map(function (cc) { return campoHTML(cc, row[cc.k] == null ? '' : row[cc.k], path + '.' + i + '.' + cc.k); }).join('') + '</div></div>';
       }).join('') + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="bt p" data-add="' + esc(path) + '">+ Adicionar ' + esc((c.item || 'item').toLowerCase()) + '</button>' +
-        (c.acao ? '<button class="bt p" data-acao="' + esc(c.acao[0]) + '">' + esc(c.acao[1]) + '</button>' : '') + '</div></div>';
+        (c.acao ? '<button class="bt p" data-acao="' + esc(c.acao[0]) + '">' + esc(c.acao[1]) + '</button>' : '') +
+        (c.acao2 && it2acao(c.acao2[0]) ? '<button class="bt p ouro" data-acao="' + esc(c.acao2[0]) + '">' + esc(c.acao2[1]) + '</button>' : '') + '</div></div>';
       default:
         var tipo = c.t === 'date' ? 'date' : c.t === 'time' ? 'time' : 'text';
         var mode = (c.t === 'num' || c.t === 'money') ? ' inputmode="decimal"' : (c.t === 'tel' ? ' inputmode="tel"' : '');
@@ -539,7 +542,8 @@
     }
     if (t.hasAttribute('data-acao')) {
       var fn = it.acoes && it.acoes[t.getAttribute('data-acao')];
-      if (fn) { fn(d); salvaRasc(); desenhaForm(); desenhaDoc(); }
+      if (fn) { var pr = fn(d); salvaRasc(); desenhaForm(); desenhaDoc();
+        if (pr && pr.then) pr.then(function () { if (estado.d === d) { salvaRasc(); desenhaForm(); desenhaDoc(); } }); }
       return;
     }
     if (t.hasAttribute('data-copia')) { PP.copiar(t.closest('.msg').querySelector('.msg-t').innerText); return; }
