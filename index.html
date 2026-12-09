@@ -817,6 +817,32 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
 </section>
 
 <!-- TV FCOSTA: YOUTUBE AO VIVO E PLAYLIST -->
+<section class="sec" id="h-blog" data-h="pg-blog" hidden>
+ <div class="wrap">
+  <div class="sec-hd rv"><div><span class="eyebrow">Blog FCosta</span><h2>Artigos e <em class="gold">dicas</em></h2></div><a class="btn btn-ghost" href="/blog">Ver o blog completo <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  <div class="hb-grade" id="hBlogGrade"></div>
+ </div>
+</section>
+<style>
+#h-blog{scroll-margin-top:84px}
+.hb-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:980px){.hb-grade{grid-template-columns:repeat(2,1fr);gap:14px}}
+@media(max-width:640px){.hb-grade{grid-template-columns:1fr;gap:14px}}
+.hb-c{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#141412;border:1px solid rgba(237,232,223,.10);color:#EDE8DF;text-decoration:none;transition:border-color .3s}
+.hb-c:hover{border-color:rgba(201,169,110,.45)}
+.hb-f{position:relative;aspect-ratio:16/9;background:#121211;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#C9A96E}
+.hb-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.hb-c:hover .hb-f img{transform:scale(1.04)}
+.hb-f .ic{width:44px;height:44px}
+.hb-tag{position:absolute;left:12px;top:12px;background:#fff;color:#0C0C0C;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px}
+.hb-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.hb-b h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spacing:-.005em;font-size:21px;line-height:1.25;margin:0;color:#EDE8DF}
+.hb-b p{margin:0;color:#A39D91;font-size:15px;line-height:1.5}
+.hb-l{margin-top:auto;color:#C9A96E;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.hb-l .ic{width:16px;height:16px}
+@media(prefers-reduced-motion:reduce){.hb-f img{transition:none}.hb-c:hover .hb-f img{transform:none}}
+</style>
+
 <section class="sec" id="tv-fcosta">
  <div class="wrap">
   <div class="sec-hd rv">
@@ -1395,6 +1421,28 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
    if(menu[p.id]!==false){var la=el('a');la.href=p.url;var mi=el('span','mi');mi.appendChild(ico('home'));la.appendChild(mi);la.appendChild(document.createTextNode(p.nome));mais.appendChild(la);}
   });
  }).catch(function(){catalogo([]);});
+
+ /* blog do painel (fcosta_dicas e fcosta_curiosidades), carregado à parte para não atrasar os imóveis */
+ Promise.all([get('fcosta_dicas').catch(nulo),get('fcosta_curiosidades').catch(nulo),get('fcosta_config/home_botoes').catch(nulo)]).then(function(r){
+  if((r[2]||{})['pg-blog']===false)return;
+  var l=[];[[r[0],'Artigo'],[r[1],'Dica']].forEach(function(x){var v=x[0]||{};Object.keys(v).forEach(function(k){var d=v[k];if(d&&typeof d==='object'&&d.titulo){d._k=d._uid||k;d._t=x[1];l.push(d);}});});
+  l.sort(function(a,b){return String(b.data||'').localeCompare(String(a.data||''));});
+  var g=document.getElementById('hBlogGrade');if(!g||!l.length)return;
+  l.slice(0,3).forEach(function(d){
+   var a=el('a','hb-c');a.href='/blog#a='+encodeURIComponent(d._k);
+   var f=el('div','hb-f'),img=typeof d.imagem==='string'&&/^(https:|data:image\/)/i.test(d.imagem)?d.imagem:'';
+   if(img){var im=el('img');im.src=/^https:/i.test(img)?otim(img,700):img;im.alt=String(d.titulo);im.loading='lazy';im.decoding='async';f.appendChild(im);}
+   else f.appendChild(ico('book'));
+   f.appendChild(el('span','hb-tag',d._t+(d.data?' · '+new Date(d.data).toLocaleDateString('pt-BR'):'')));a.appendChild(f);
+   var b=el('div','hb-b');
+   b.appendChild(el('h3',null,String(d.titulo).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').trim()));
+   var t=String(d.conteudo||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+   b.appendChild(el('p',null,t.length>150?t.slice(0,150).replace(/\s+\S*$/,'')+'...':t));
+   var lk=el('span','hb-l','Ler artigo');lk.appendChild(ico('arrow'));b.appendChild(lk);a.appendChild(b);
+   g.appendChild(a);
+  });
+  document.getElementById('h-blog').hidden=false;
+ }).catch(nulo);
 
  if(/[?&]debug=1/.test(location.search)){
   setTimeout(function(){

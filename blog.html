@@ -225,6 +225,8 @@ async function init(){
   renderBlog(todosBlog);
   renderDicas(todasDicas);
   atualizarContador();
+  var m=location.hash.match(/^#a=(.+)$/);
+  if(m){var id=decodeURIComponent(m[1]);var achou=todosBlog.find(function(d){return d._uid===id;});var tp='blog';if(!achou){achou=todasDicas.find(function(d){return d._uid===id;});tp='dica';}if(achou)abrirModal(achou,tp);}
 }
 
 function popularCategorias(){
