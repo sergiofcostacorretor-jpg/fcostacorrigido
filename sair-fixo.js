@@ -81,13 +81,43 @@
     if (e.state && e.state.fcBase) { try { history.pushState({ fcTopo: 1 }, ''); } catch (x) { } }
   });
 
+  // modo 'pub': procura, no topo da página, uma altura em que o botão não cubra
+  // nenhum texto, foto ou botão (cada página tem um cabeçalho diferente).
+  function posPub() {
+    if (!btn || !btn.classList.contains('fc-pub') || btn.style.display === 'none') return;
+    var vw = document.documentElement.clientWidth, sy = window.scrollY || 0;
+    btn.style.top = '-200px';
+    var b = btn.getBoundingClientRect(), L = vw - 12 - b.width - 6, H = b.height + 8;
+    var caixas = [], lim = 420, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, r = document.createRange();
+    function guarda(q) { if (q.width > 0 && q.height > 0 && q.right > L && q.top + sy < lim + 60) caixas.push([q.top + sy, q.bottom + sy]); }
+    function visivel(el) { for (; el && el !== document.body; el = el.parentElement) { var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false; } return true; }
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue.trim() || !n.parentElement || btn.contains(n) || !visivel(n.parentElement)) continue;
+      var pe = n.parentElement.getBoundingClientRect(); if (pe.top + sy > lim + 60) continue;
+      r.selectNodeContents(n); var rs = r.getClientRects(); for (var i = 0; i < rs.length; i++) guarda(rs[i]);
+    }
+    var els = document.querySelectorAll('img,svg,button,input,select,textarea,video,iframe,canvas,a');
+    for (var j = 0; j < els.length; j++) { var e = els[j]; if (btn.contains(e) || e.closest('.fc-home')) continue;
+      var q = e.getBoundingClientRect(); if (q.width > vw * 0.9) continue; if (visivel(e)) guarda(q); }
+    var topo = 10;
+    for (var t = 10; t <= lim; t += 4) {
+      var livre = true;
+      for (var k = 0; k < caixas.length; k++) if (caixas[k][1] > t - 4 && caixas[k][0] < t + H) { livre = false; break; }
+      if (livre) { topo = t; break; }
+      topo = 100;
+    }
+    btn.style.top = 'calc(' + topo + 'px + env(safe-area-inset-top,0px))';
+  }
+  var posT = 0;
+  function agendaPos() { clearTimeout(posT); posT = setTimeout(posPub, 400); }
+
   window.FCSairFixo = {
     ligar: function (sair, modo) {
       // modo 'pub': site público (botão abaixo do cabeçalho, página presa)
       var pub = modo === 'pub', soBotao = modo === true;
       fnSair = sair; ligado = !soBotao; liberado = false;
       var vai = function () { criaBotao(); btn.style.display = '';
-        if (soBotao || pub) { btn.classList.add('fc-pub'); if (pub) prendeHistorico(); return; }
+        if (soBotao || pub) { btn.classList.add('fc-pub'); if (pub) prendeHistorico(); agendaPos(); setTimeout(posPub, 2500); window.addEventListener('load', agendaPos); window.addEventListener('resize', agendaPos); return; }
         document.body.classList.add('fc-sair-on');
         if (!document.querySelector('.topo-in,#top,body>header')) document.body.classList.add('fc-sair-espaco'); prendeHistorico(); };
       if (document.body) vai(); else document.addEventListener('DOMContentLoaded', vai);
