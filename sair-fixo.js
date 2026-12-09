@@ -30,7 +30,10 @@
       'body.fc-sair-on .marca b{overflow:hidden;text-overflow:ellipsis}' +
       '@media(max-width:480px){#fc-sair{padding:0 15px 0 13px;right:10px}body.fc-sair-on .topo-in,body.fc-sair-on #top,body.fc-sair-on>header:not(.topo){padding-right:108px!important}body.fc-sair-on .marca b{white-space:normal;font-size:.95rem;line-height:1.15}}' +
       'body.fc-sair-on.fc-sair-espaco{padding-top:68px!important}' +
-      '#fc-sair.fc-pub{top:calc(100px + env(safe-area-inset-top,0px))}' +
+      '#fc-sair.fc-pub{top:calc(12px + env(safe-area-inset-top,0px));min-height:40px;padding:0 14px 0 11px;gap:6px;font-size:14.5px;' +
+      'box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 0 2px rgba(12,12,12,.8)}' +
+      '#fc-sair.fc-pub svg{width:17px;height:17px}' +
+      '.fc-sair-lugar{padding-right:var(--fc-sair-w,104px)!important;box-sizing:border-box}' +
       '@media print{#fc-sair{display:none!important}}';
     document.head.appendChild(st);
   }
@@ -81,35 +84,47 @@
     if (e.state && e.state.fcBase) { try { history.pushState({ fcTopo: 1 }, ''); } catch (x) { } }
   });
 
-  // modo 'pub': procura, no topo da página, uma altura em que o botão não cubra
-  // nenhum texto, foto ou botão (cada página tem um cabeçalho diferente).
-  function posPub() {
-    if (!btn || !btn.classList.contains('fc-pub') || btn.style.display === 'none') return;
-    var vw = document.documentElement.clientWidth, sy = window.scrollY || 0;
-    btn.style.top = '-200px';
-    var b = btn.getBoundingClientRect(), L = vw - 12 - b.width - 6, H = b.height + 8;
-    var caixas = [], lim = 420, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, r = document.createRange();
-    function guarda(q) { if (q.width > 0 && q.height > 0 && q.right > L && q.top + sy < lim + 60) caixas.push([q.top + sy, q.bottom + sy]); }
-    function visivel(el) { for (; el && el !== document.body; el = el.parentElement) { var cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) return false; } return true; }
-    while ((n = w.nextNode())) {
-      if (!n.nodeValue.trim() || !n.parentElement || btn.contains(n) || !visivel(n.parentElement)) continue;
-      var pe = n.parentElement.getBoundingClientRect(); if (pe.top + sy > lim + 60) continue;
-      r.selectNodeContents(n); var rs = r.getClientRects(); for (var i = 0; i < rs.length; i++) guarda(rs[i]);
+  // site público: põe o Sair dentro da faixa do cabeçalho (sem cobrir títulos)
+  // e abre espaço à direita do cabeçalho para não ficar em cima dos botões dele.
+  var hdrSair = null;
+  function achaCabecalho() {
+    var c = document.querySelectorAll('body>header,header.hdr,.topo,#top,.top,.topbar,.header,nav.nav,body>nav,.wh,.hero,body>section,body>div,main>section,main>div');
+    var melhor = null, alt = 1e9;
+    for (var i = 0; i < c.length; i++) {
+      if (c[i].id === 'fc-sair') continue;
+      var r = c[i].getBoundingClientRect();
+      // o mais baixo que encosta no topo (cabeçalho), não o embrulho da página inteira
+      if (r.top < 4 && r.bottom > 36 && r.width > innerWidth * 0.8 && r.height < alt && getComputedStyle(c[i]).display !== 'none') { melhor = c[i]; alt = r.height; }
     }
-    var els = document.querySelectorAll('img,svg,button,input,select,textarea,video,iframe,canvas,a');
-    for (var j = 0; j < els.length; j++) { var e = els[j]; if (btn.contains(e) || e.closest('.fc-home')) continue;
-      var q = e.getBoundingClientRect(); if (q.width > vw * 0.9) continue; if (visivel(e)) guarda(q); }
-    var topo = 10;
-    for (var t = 10; t <= lim; t += 4) {
-      var livre = true;
-      for (var k = 0; k < caixas.length; k++) if (caixas[k][1] > t - 4 && caixas[k][0] < t + H) { livre = false; break; }
-      if (livre) { topo = t; break; }
-      topo = 100;
-    }
-    btn.style.top = 'calc(' + topo + 'px + env(safe-area-inset-top,0px))';
+    return melhor;
   }
-  var posT = 0;
-  function agendaPos() { clearTimeout(posT); posT = setTimeout(posPub, 400); }
+  function encaixa() {
+    if (!btn) return;
+    var h = achaCabecalho();
+    if (hdrSair && hdrSair !== h) hdrSair.classList.remove('fc-sair-lugar');
+    hdrSair = h;
+    if (!h) { btn.style.top = ''; return; }
+    var r = h.getBoundingClientRect(), bh = btn.offsetHeight || 40, w = btn.offsetWidth || 86;
+    var cs = getComputedStyle(h);
+    var topo = cs.position === 'fixed' || cs.position === 'sticky' ? r.top : r.top + window.scrollY;
+    if (r.height <= 140) {
+      // cabeçalho normal: Sair centralizado na faixa e espaço reservado à direita
+      h.style.setProperty('--fc-sair-w', (w + 20) + 'px');
+      h.classList.add('fc-sair-lugar');
+      btn.style.top = Math.max(6, Math.round(topo + (r.height - bh) / 2)) + 'px';
+    } else {
+      // página sem cabeçalho (abre direto na faixa de título): desce o conteúdo para o Sair não cobrir o título
+      if (!h.getAttribute('data-fc-sair')) {
+        h.setAttribute('data-fc-sair', '1');
+        h.style.paddingTop = (parseFloat(cs.paddingTop) || 0) + bh + 16 + 'px';
+      }
+      btn.style.top = Math.max(8, Math.round(topo + 10)) + 'px';
+    }
+  }
+  var tEnc = 0;
+  function encaixaDepois() { clearTimeout(tEnc); tEnc = setTimeout(encaixa, 120); }
+  window.addEventListener('resize', encaixaDepois);
+  window.addEventListener('load', encaixaDepois);
 
   window.FCSairFixo = {
     ligar: function (sair, modo) {
@@ -117,7 +132,7 @@
       var pub = modo === 'pub', soBotao = modo === true;
       fnSair = sair; ligado = !soBotao; liberado = false;
       var vai = function () { criaBotao(); btn.style.display = '';
-        if (soBotao || pub) { btn.classList.add('fc-pub'); if (pub) prendeHistorico(); agendaPos(); setTimeout(posPub, 2500); window.addEventListener('load', agendaPos); window.addEventListener('resize', agendaPos); return; }
+        if (soBotao || pub) { btn.classList.add('fc-pub'); encaixa(); if (pub) prendeHistorico(); return; }
         document.body.classList.add('fc-sair-on');
         if (!document.querySelector('.topo-in,#top,body>header')) document.body.classList.add('fc-sair-espaco'); prendeHistorico(); };
       if (document.body) vai(); else document.addEventListener('DOMContentLoaded', vai);
