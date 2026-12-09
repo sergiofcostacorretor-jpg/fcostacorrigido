@@ -4,471 +4,247 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Galeria de Imóveis — FCosta Corretor</title>
-<meta name="description" content="Galeria completa de imóveis à venda, para alugar, lançamentos e catálogo. FCosta Corretor — CRECI-SP 294791-F">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Galeria completa de imóveis à venda, lançamentos e locação, com todas as fotos. FCosta Corretor — CRECI-SP 294791-F">
+<link rel="canonical" href="https://fcostacorretor.com/galeria">
+<meta name="theme-color" content="#0C0C0C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://res.cloudinary.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
-html,body{width:100%;min-height:100vh;background:#FBF8F1;font-family:'Inter',sans-serif;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0C0C0C;color:#EDE8DF;font-family:'Inter',system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:hidden}
+a{color:inherit}
+.pf{font-family:'Playfair Display',Georgia,serif;font-weight:600;letter-spacing:-.005em;font-variant-numeric:lining-nums}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
-/* ── Topo ── */
-.gal-topo{background:linear-gradient(135deg,#7A5F2C 0%,#7A5F2C 100%);padding:28px 20px 24px;text-align:center;}
-.gal-topo-logo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;}
-.gal-topo-logo img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,0.5);object-fit:cover;}
-.gal-topo-logo span{font-family:'Fraunces',sans-serif;font-size:18px;font-weight:800;color:#fff;}
-.gal-topo h1{font-family:'Fraunces',sans-serif;font-size:24px;font-weight:800;color:#fff;margin-bottom:6px;}
-.gal-topo h1 em{color:#ffcc00;font-style:normal;}
-.gal-topo p{color:rgba(255,255,255,0.75);font-size:13px;}
-.gal-voltar{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.15);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:7px 16px;font-size:12px;font-weight:700;text-decoration:none;margin-top:16px;transition:.2s;cursor:pointer;font-family:inherit;}
-.gal-voltar:hover{background:rgba(255,255,255,0.25);}
-
-/* ── Container principal ── */
-.gal-wrap{max-width:1200px;margin:0 auto;padding:32px 20px 60px;}
-
-/* ── Seções por categoria ── */
-.fcg-secao{margin-bottom:48px;}
-.fcg-secao-header{display:flex;align-items:center;gap:14px;margin-bottom:20px;padding-bottom:14px;border-bottom:3px solid #F6F1E7;}
-.fcg-secao-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;}
-.fcg-secao-titulo{font-family:'Fraunces',sans-serif;font-size:19px;font-weight:800;color:#16171D;}
-.fcg-secao-sub{font-size:12px;color:#B9AE98;margin-top:2px;}
-.fcg-secao-count{margin-left:auto;background:#FBF8F1;color:#7A5F2C;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
-.icon-fcv{background:#fff0f0;}
-.icon-fca{background:#FBF8F1;}
-.icon-fcl{background:#fff7ed;}
-.icon-fcp{background:#f0fdf4;}
-
-/* ── Grid de cards ── */
-.fcg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;}
-.fcg-item{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(122,95,44,0.10);border:1px solid #FBF8F1;transition:transform .2s,box-shadow .2s;}
-.fcg-item:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(122,95,44,0.16);}
-
-/* ── Carrossel ── */
-.fcg-carousel{position:relative;height:220px;background:#FBF8F1;overflow:hidden;}
-.fcg-carousel img{width:100%;height:100%;object-fit:cover;display:block;}
-.fcg-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.45);color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:2;}
-.fcg-item:hover .fcg-nav{display:flex;}
-.fcg-nav.p{left:8px;} .fcg-nav.n{right:8px;}
-.fcg-cnt{position:absolute;bottom:8px;right:10px;background:rgba(0,0,0,0.5);color:#fff;font-size:10px;padding:3px 8px;border-radius:8px;}
-.fcg-sig{position:absolute;top:10px;left:10px;color:#fff;font-size:10px;font-weight:800;padding:4px 10px;border-radius:20px;font-family:'Fraunces',sans-serif;letter-spacing:.5px;z-index:2;}
-.s-fcv{background:#dc1c2d;} .s-fca{background:#A78340;} .s-fcl{background:#d97706;} .s-fcp{background:#10b981;}
-.fcg-home-badge{position:absolute;top:10px;right:10px;background:#f59e0b;color:#333;font-size:9px;font-weight:800;padding:3px 8px;border-radius:10px;z-index:2;}
-
-/* ── Dots ── */
-.fcg-dots{display:flex;gap:5px;justify-content:center;padding:8px 0;background:#FBF8F1;}
-.fcg-dot{width:7px;height:7px;border-radius:50%;background:#EADFC8;cursor:pointer;border:none;transition:.2s;}
-.fcg-dot.on{background:#7A5F2C;transform:scale(1.3);}
-
-/* ── Corpo do card ── */
-.fcg-body{padding:16px;}
-.fcg-local{font-size:11px;color:#B9AE98;margin-bottom:4px;}
-.fcg-titulo{font-family:'Fraunces',sans-serif;font-size:14px;font-weight:800;color:#16171D;margin-bottom:5px;line-height:1.35;}
-.fcg-preco{font-size:17px;font-weight:800;color:#dc1c2d;margin-bottom:14px;font-family:'Fraunces',sans-serif;}
-.fcg-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.fcg-btns button{padding:10px;border-radius:8px;border:none;font-weight:700;font-size:12px;cursor:pointer;font-family:'Inter',sans-serif;transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px;}
-.fcg-wpp{background:#25d366;color:#fff;} .fcg-wpp:hover{background:#1db954;}
-.fcg-det{background:#7A5F2C;color:#fff;} .fcg-det:hover{background:#16171D;}
-
-/* ── Estados ── */
-.fcg-loading{text-align:center;padding:80px 20px;color:#B9AE98;}
-.fcg-spinner{width:44px;height:44px;border:4px solid #FBF8F1;border-top-color:#7A5F2C;border-radius:50%;animation:fcgSpin 1s linear infinite;margin:0 auto 16px;}
-@keyframes fcgSpin{to{transform:rotate(360deg)}}
-.fcg-vazio{text-align:center;padding:40px;color:#B9AE98;grid-column:1/-1;}
-
-/* ── Rodapé ── */
-.gal-footer{text-align:center;padding:24px 20px;background:#fff;border-top:1px solid #FBF8F1;font-size:12px;color:#B9AE98;}
-.gal-footer a{color:#7A5F2C;text-decoration:none;font-weight:600;}
-
-@media(max-width:768px){
-  .fcg-grid{grid-template-columns:1fr 1fr;}
-  .gal-topo h1{font-size:20px;}
-}
-@media(max-width:520px){
-  .fcg-grid{grid-template-columns:1fr;}
-  .fcg-btns{grid-template-columns:1fr;}
-  .fcg-secao-header{flex-wrap:wrap;}
-  .fcg-secao-count{margin-left:0;}
-}
-
-/* ═══════════ TEMA ELEGANTE — galeria (azul-marinho, azul céu e branco) ═══════════ */
-:root{--escuro:#16171D;--ceu:#A78340;--ceu-claro:#FBF8F1;--fundo:#FBF8F1;--texto:#16171D;--sec:#5B6E80;--borda:#F6F1E7;--titulo:'Fraunces',serif;}
-html,body{background:var(--fundo);font-family:'Inter',sans-serif;color:var(--texto);-webkit-font-smoothing:antialiased;}
-:focus-visible{outline:3px solid rgba(167,131,64,.55);outline-offset:2px;}
+/* Barra do topo: marca à esquerda, botão Sair fica à direita */
+.gl-barra{position:relative;z-index:5;display:flex;align-items:center;gap:12px;height:68px;padding:0 128px 0 16px;border-bottom:1px solid rgba(237,232,223,.10);background:#0C0C0C}
+.gl-barra a{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.gl-barra img{width:42px;height:42px;border-radius:50%;border:1px solid #C9A96E;object-fit:cover;flex:none}
+.gl-barra b{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:1.08rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* Abertura */
-.gal-topo{background:var(--escuro);background-image:radial-gradient(ellipse at 15% 0%,rgba(167,131,64,.35) 0%,transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(167,131,64,.18) 0%,transparent 50%);padding:40px 20px 44px;}
-.gal-topo-logo span{font-family:'Inter',sans-serif;font-size:1rem;font-weight:600;}
-.gal-topo h1{font-family:var(--titulo);font-size:clamp(1.9rem,4vw,2.8rem);font-weight:900;letter-spacing:-.4px;margin-bottom:8px;}
-.gal-topo h1 em{color:#EADFC8;}
-.gal-topo p{font-size:1rem;color:rgba(255,255,255,.78);margin-bottom:6px;}
-.gal-voltar{font-family:'Inter',sans-serif;font-size:.84rem;padding:9px 20px;margin-top:14px;}
+.gl-hero{position:relative;padding:46px 20px 40px;text-align:center;background:
+  linear-gradient(180deg,rgba(12,12,12,.72),rgba(12,12,12,.92)),var(--capa,none) center/cover no-repeat,#141412}
+.gl-hero h1{font-size:clamp(1.9rem,6.5vw,3rem);line-height:1.12;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.gl-hero h1 span{color:#E3CFA4}
+.gl-hero p{margin:12px auto 0;max-width:560px;color:#EDE8DF;font-size:1rem;line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.gl-hero .gl-tot{display:inline-block;margin-top:16px;padding:6px 14px;border-radius:999px;border:1px solid rgba(201,169,110,.45);color:#E3CFA4;font-size:.88rem}
+.gl-voltar{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:11px 18px;border-radius:10px;border:1px solid rgba(237,232,223,.22);color:#EDE8DF;text-decoration:none;font-size:.95rem;font-weight:500}
+.gl-voltar:hover{border-color:#C9A96E;color:#E3CFA4}
 
-/* Área principal mais larga para fotos grandes */
-.gal-wrap{max-width:1480px;padding:44px clamp(16px,3vw,44px) 80px;}
-.fcg-secao{margin-bottom:64px;}
-.fcg-secao-header{border-bottom:1px solid var(--borda);padding-bottom:18px;margin-bottom:28px;}
-.fcg-secao-icon{width:52px;height:52px;border-radius:14px;font-size:24px;}
-.icon-fcv{background:var(--ceu-claro);}
-.icon-fca{background:#F6F1E7;}
-.icon-fcl{background:#E5F5EF;}
-.icon-fcp{background:#FBF8F1;}
-.fcg-secao-titulo{font-family:var(--titulo);font-size:clamp(1.4rem,2.4vw,1.9rem);font-weight:900;color:var(--escuro);letter-spacing:-.3px;}
-.fcg-secao-sub{font-size:.9rem;color:var(--sec);margin-top:3px;}
-.fcg-secao-count{background:var(--ceu-claro);color:var(--escuro);font-size:.84rem;font-weight:600;padding:7px 16px;}
+/* Filtros */
+.gl-filtros{position:sticky;top:0;z-index:4;background:rgba(12,12,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(237,232,223,.10)}
+.gl-filtros div{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;max-width:1240px;margin:0 auto;scrollbar-width:none}
+.gl-filtros div::-webkit-scrollbar{display:none}
+.gl-filtros button{flex:none;padding:9px 15px;border-radius:999px;border:1px solid rgba(237,232,223,.18);background:transparent;color:#EDE8DF;font:500 .92rem 'Inter',sans-serif;cursor:pointer}
+.gl-filtros button.on{background:#C9A96E;border-color:#C9A96E;color:#0C0C0C;font-weight:600}
 
-/* Grade com cartões grandes: 2 colunas em notebook, 3 em tela larga, 1 no celular */
-.fcg-grid,
-.fcg-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:32px;}
-.fcg-item{border-radius:20px;border:1px solid var(--borda);box-shadow:0 2px 10px rgba(22,23,29,.06);}
-.fcg-item:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(22,23,29,.15);}
+/* Grade */
+.gl-wrap{max-width:1240px;margin:0 auto;padding:22px 16px 56px}
+.gl-grid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:680px){.gl-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.gl-grid{grid-template-columns:repeat(3,1fr)}}
+.gl-card{background:#141412;border:1px solid rgba(237,232,223,.10);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.gl-fotos{position:relative;aspect-ratio:4/3;background:#121211}
+.gl-tira{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gl-tira::-webkit-scrollbar{display:none}
+.gl-tira img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;cursor:zoom-in;background:#121211}
+.gl-sem{display:flex;align-items:center;justify-content:center;height:100%;color:#A39D91;font-size:.95rem}
+.gl-selo{position:absolute;top:12px;left:12px;background:#fff;color:#0C0C0C;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px}
+.gl-selo.vend{left:auto;right:12px;background:#0C0C0C;color:#E3CFA4;border:1px solid #C9A96E}
+.gl-cnt{position:absolute;bottom:12px;right:12px;display:flex;align-items:center;gap:6px;background:rgba(12,12,12,.72);color:#fff;font-size:.8rem;padding:5px 10px;border-radius:999px}
+.gl-cnt .ic{width:15px;height:15px;color:#E3CFA4}
+.gl-seta{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(12,12,12,.62);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gl-seta .ic{width:22px;height:22px}
+.gl-seta.p{left:10px}.gl-seta.n{right:10px}
+@media(hover:hover){.gl-seta{opacity:0;transition:opacity .2s}.gl-fotos:hover .gl-seta{opacity:1}}
+.gl-corpo{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.gl-preco{font-size:1.5rem;color:#E3CFA4}
+.gl-tit{font-size:1rem;font-weight:600;line-height:1.35;color:#EDE8DF;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gl-info{color:#EDE8DF;font-size:.92rem}
+.gl-local{display:flex;align-items:center;gap:6px;color:#A39D91;font-size:.9rem}
+.gl-local .ic{width:16px;height:16px;color:#C9A96E}
+.gl-btns{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.gl-btns a,.gl-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:10px;font:600 .95rem 'Inter',sans-serif;text-decoration:none;cursor:pointer}
+.gl-ver{background:#C9A96E;color:#0C0C0C;border:0}
+.gl-wpp{background:transparent;color:#EDE8DF;border:1px solid rgba(37,211,102,.55)}
+.gl-wpp .ic{color:#25D366}
+.gl-msg{text-align:center;color:#A39D91;padding:70px 10px;font-size:1.02rem}
+.gl-spin{width:34px;height:34px;margin:0 auto 14px;border:3px solid rgba(201,169,110,.25);border-top-color:#C9A96E;border-radius:50%;animation:gir 1s linear infinite}
+@keyframes gir{to{transform:rotate(360deg)}}
 
-/* Foto grande */
-.fcg-carousel{height:auto;aspect-ratio:4/3;background:#F6F1E7;}
-.fcg-carousel img{cursor:zoom-in;transition:transform .5s ease;}
-.fcg-item:hover .fcg-carousel img{transform:scale(1.03);}
-.fcg-carousel::after{content:'';position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(to top,rgba(22,23,29,.45),transparent);pointer-events:none;}
-.fcg-nav{width:46px;height:46px;font-size:26px;background:rgba(255,255,255,.94);color:var(--escuro);box-shadow:0 4px 14px rgba(0,0,0,.22);z-index:3;}
-.fcg-nav:hover{background:#fff;}
-.fcg-nav.p{left:14px;}.fcg-nav.n{right:14px;}
-.fcg-cnt{bottom:14px;right:14px;font-size:.78rem;padding:5px 12px;background:rgba(10,11,15,.7);z-index:3;}
-.fcg-sig{top:14px;left:14px;font-family:'Inter',sans-serif;font-size:.78rem;letter-spacing:.4px;padding:6px 13px;box-shadow:0 2px 8px rgba(0,0,0,.2);}
-.s-fcv{background:var(--ceu);}
-.s-fca{background:var(--escuro);}
-.s-fcl{background:#1F9D7A;}
-.s-fcp{background:#5B6E80;}
-.fcg-home-badge{top:14px;right:14px;background:#fff;color:var(--escuro);font-size:.74rem;font-weight:700;padding:6px 12px;border-radius:50px;box-shadow:0 2px 8px rgba(0,0,0,.2);}
-.fcg-dots{background:#fff;padding:12px 16px 2px;flex-wrap:wrap;gap:7px;}
-.fcg-dot{width:8px;height:8px;background:#EADFC8;}
-.fcg-dot.on{background:var(--ceu);transform:scale(1.35);}
+/* Foto ampliada */
+.gl-lb{position:fixed;inset:0;z-index:2147483600;background:#000;display:none;flex-direction:column}
+.gl-lb.on{display:flex}
+.gl-lb-top{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px 16px;color:#EDE8DF}
+.gl-lb-top span{flex:1;font-size:.92rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gl-lb-x{width:48px;height:48px;border-radius:50%;border:1px solid rgba(237,232,223,.25);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gl-lb .gl-tira{flex:1;height:auto}
+.gl-lb .gl-tira img{object-fit:contain;cursor:default;background:#000}
+.gl-lb .gl-seta{width:60px;height:60px}
+.gl-lb .gl-seta .ic{width:28px;height:28px}
+.gl-lb .gl-seta{opacity:1}
 
-/* Texto do cartão */
-.fcg-body{padding:20px 24px 24px;}
-.fcg-local{font-size:.86rem;color:var(--sec);margin-bottom:6px;}
-.fcg-titulo{font-family:var(--titulo);font-size:1.2rem;font-weight:700;color:var(--texto);line-height:1.35;margin-bottom:8px;}
-.fcg-preco{font-family:var(--titulo);font-size:1.6rem;font-weight:900;color:var(--escuro);margin-bottom:18px;letter-spacing:-.3px;}
-.fcg-btns{gap:10px;}
-.fcg-btns button{font-family:'Inter',sans-serif;font-size:.9rem;font-weight:600;padding:13px;border-radius:12px;}
-.fcg-det{background:var(--escuro);}
-.fcg-det:hover{background:var(--ceu);}
-.fcg-loading,.fcg-vazio{font-size:1rem;}
-.fcg-spinner{border-color:var(--borda);border-top-color:var(--ceu);}
-
-/* Rodapé */
-.gal-footer{background:var(--escuro);border-top:none;color:rgba(255,255,255,.65);font-size:.84rem;padding:28px 20px;line-height:1.8;}
-.gal-footer a{color:#EADFC8;}
-
-/* Foto ampliada (clique na foto) */
-.fcg-lb{display:none;position:fixed;inset:0;background:rgba(10,11,15,.97);z-index:9999;align-items:center;justify-content:center;flex-direction:column;padding:16px;}
-.fcg-lb.on{display:flex;}
-.fcg-lb img{max-width:min(96vw,1600px);max-height:86vh;object-fit:contain;border-radius:8px;transition:opacity .15s ease;}
-.fcg-lb-x,.fcg-lb-a{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
-.fcg-lb-x:hover,.fcg-lb-a:hover{background:rgba(167,131,64,.6);}
-.fcg-lb-x{top:16px;right:18px;width:44px;height:44px;font-size:1.2rem;}
-.fcg-lb-a{top:50%;transform:translateY(-50%);width:54px;height:54px;font-size:2rem;}
-.fcg-lb-a.p{left:22px;}.fcg-lb-a.n{right:22px;}
-.fcg-lb-info{color:rgba(255,255,255,.75);font-size:.86rem;margin-top:14px;text-align:center;}
-
-/* Celular e telas sem mouse: setas sempre visíveis */
-@media(hover:none){.fcg-nav{display:flex;}}
-@media(max-width:768px){
-  .fcg-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:24px;}
-  .gal-topo h1{font-size:clamp(1.9rem,7vw,2.4rem);}
-}
-@media(max-width:520px){
-  .gal-wrap{padding:28px 14px 56px;}
-  .fcg-btns{grid-template-columns:1fr 1fr;}
-  .fcg-body{padding:18px 18px 20px;}
-  .fcg-lb-a{width:44px;height:44px;font-size:1.6rem;}
-  .fcg-lb-a.p{left:8px;}.fcg-lb-a.n{right:8px;}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;}
-}
+.gl-rod{border-top:1px solid rgba(237,232,223,.10);text-align:center;padding:26px 16px 34px;color:#A39D91;font-size:.9rem;line-height:1.7}
+.gl-rod a{color:#C9A96E;text-decoration:none;font-weight:600}
+@media(max-width:380px){.gl-barra{padding-right:112px}.gl-barra b{font-size:.98rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
-<meta name="theme-color" content="#000000"/>
-<style id="tema-fcosta">
-/* ══ TEMA FCOSTA — PRETO + AMARELO (mesmo padrão do index) ══ */
-:root{--amarelo:#D6B266;--amarelo2:#F2DCA4;--titulo:'Fraunces',Georgia,serif;}
-:focus-visible{outline:2px solid #D6B266;outline-offset:3px;}
-:root{--escuro:#FFFFFF;--ceu:#D6B266;--ceu-claro:#141414;--fundo:#000;--texto:#fff;--sec:#A3A3A3;--borda:#262626;--titulo:'Fraunces',Georgia,serif;}
-html,body{background:#000;color:#fff;}
-.gal-topo{background:radial-gradient(ellipse at 88% 0%,rgba(214,178,102,.16) 0%,transparent 55%),#000;border-bottom:1px solid #1a1a1a;}
-.gal-topo-logo img{border:2px solid #D6B266;}
-.gal-topo-logo span,.gal-topo h1{font-family:var(--titulo);font-weight:400;text-transform:uppercase;letter-spacing:.8px;}
-.gal-topo h1 em{color:#D6B266;}
-.gal-topo p{color:#bdbdbd;}
-.gal-voltar{background:transparent;color:#fff;border:1px solid #333;text-transform:uppercase;letter-spacing:.8px;font-weight:700;}
-.gal-voltar:hover{background:#D6B266;color:#000;border-color:#D6B266;}
-.fcg-secao-header{border-bottom:1px solid #262626;}
-.fcg-secao-titulo{font-family:var(--titulo);font-weight:400;text-transform:uppercase;letter-spacing:.6px;color:#fff;}
-.fcg-secao-sub{color:#8a8a8a;}
-.fcg-secao-count{background:#141414;color:#D6B266;border:1px solid #262626;}
-.icon-fcv,.icon-fca,.icon-fcl,.icon-fcp{background:#141414;border:1px solid #262626;}
-.fcg-item{background:#0b0b0b;border:1px solid #262626;box-shadow:none;}
-.fcg-item:hover{border-color:#D6B266;box-shadow:0 18px 40px rgba(214,178,102,.08);}
-.fcg-carousel{background:#141414;}
-.fcg-nav{background:rgba(0,0,0,.7);color:#fff;box-shadow:none;}
-.fcg-nav:hover{background:#D6B266;color:#000;}
-.fcg-cnt{background:rgba(0,0,0,.72);}
-.s-fcv{background:#D6B266;color:#000;}
-.s-fca{background:#fff;color:#000;}
-.s-fcl{background:#000;color:#D6B266;border:1px solid #D6B266;}
-.s-fcp{background:#444;color:#fff;}
-.fcg-home-badge{background:#D6B266;color:#000;}
-.fcg-dots{background:#0b0b0b;}
-.fcg-dot{background:#2b2b2b;}
-.fcg-dot.on{background:#D6B266;}
-.fcg-local{color:#a3a3a3;}
-.fcg-titulo{font-family:var(--titulo);font-weight:400;text-transform:uppercase;letter-spacing:.4px;color:#fff;}
-.fcg-preco{font-family:var(--titulo);font-weight:400;color:#D6B266;letter-spacing:.5px;}
-.fcg-btns button{border-radius:8px;text-transform:uppercase;letter-spacing:.6px;font-weight:800;}
-.fcg-wpp{background:#D6B266;color:#000;}
-.fcg-wpp:hover{background:#F2DCA4;}
-.fcg-det{background:transparent;color:#fff;border:1px solid #3a3a3a;}
-.fcg-det:hover{background:#1a1a1a;border-color:#D6B266;}
-.fcg-loading,.fcg-vazio{color:#8a8a8a;}
-.fcg-spinner{border-color:#262626;border-top-color:#D6B266;}
-.gal-footer{background:#000;border-top:1px solid #262626;color:rgba(255,255,255,.55);}
-.gal-footer a{color:#D6B266;}
-.fcg-lb-x:hover,.fcg-lb-a:hover{background:#D6B266;color:#000;}
-
-
-/* ============ FORMATO 9:16 (tela de celular / reels) — fotos, galerias e vídeos ============ */
-.fcg-carousel,.fcg-lb{--bg:none}
-.fcg-carousel::before{content:"";position:absolute;inset:-24px;z-index:0;background:var(--bg) center/cover no-repeat;filter:blur(24px) brightness(.55) saturate(1.2);transform:scale(1.1);pointer-events:none}
-.fcg-lb::before{content:"";position:absolute;inset:0;z-index:0;background:var(--bg) center/cover no-repeat;filter:blur(28px) brightness(.45) saturate(1.2);transform:scale(1.2);pointer-events:none}
-.fcg-lb{overflow:hidden}
-.fcg-carousel{height:auto;aspect-ratio:9/16;background:#000}
-.fcg-carousel img{position:relative;z-index:1;object-fit:contain}
-.fcg-carousel::after{z-index:2}
-.fcg-sig,.fcg-home-badge,.fcg-cnt,.fcg-nav{z-index:3}
-.fcg-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:26px}
-@media(hover:none){.fcg-nav{display:flex}}
-/* foto ampliada */
-.fcg-lb img{position:relative;z-index:1;width:min(96vw,calc((100vh - 90px)*.5625),560px);aspect-ratio:9/16;height:auto;max-width:none;max-height:none;object-fit:contain;border-radius:14px}
-@supports(height:100dvh){.fcg-lb img{width:min(96vw,calc((100dvh - 90px)*.5625),560px)}}
-.fcg-lb-x,.fcg-lb-a{z-index:3}
-.fcg-lb-info{position:relative;z-index:3}
-</style>
-<link rel="stylesheet" href="/tema-ouro.css"/>
 <script src="/fotos-reserva.js"></script>
-<link rel="stylesheet" href="/estilo-noir-geral.css?v=4"><script src="/icones.js?v=1" defer></script></head>
+<script src="/icones.js?v=1" defer></script>
+</head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-e" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="g-d" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="g-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="g-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="g-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0113 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="g-wpp" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z"/><path d="M9 9.5c.3 2 2.5 4.3 4.6 4.7l1-1.1 1.6.8"/></symbol>
+  <symbol id="g-casa" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5M6 9.5V20h12V9.5"/></symbol>
+  <symbol id="g-volta" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
 
-<!-- Topo -->
-<div class="gal-topo">
-  <div class="gal-topo-logo">
-    <img src="https://i.postimg.cc/xTQzc3RV/495379823-122128221800669140-5238985291153506093-n-photoaidcom-cropped.png" alt="FCosta">
-    <span>FCosta Corretor</span>
+<header class="gl-barra">
+  <a href="/" aria-label="FCosta Corretor, página inicial">
+    <img src="https://i.postimg.cc/xTQzc3RV/495379823-122128221800669140-5238985291153506093-n-photoaidcom-cropped.png" alt="">
+    <b>FCosta Corretor</b>
+  </a>
+</header>
+
+<section class="gl-hero" id="gl-hero">
+  <h1 class="pf">Galeria de <span>Imóveis</span></h1>
+  <p>Todas as fotos dos nossos imóveis em um só lugar. Deslize para ver mais e toque na foto para ampliar.</p>
+  <div class="gl-tot" id="gl-tot" hidden></div><br>
+  <a class="gl-voltar" href="/"><svg class="ic"><use href="#g-volta"/></svg>Voltar para o início</a>
+</section>
+
+<nav class="gl-filtros" id="gl-filtros" hidden aria-label="Filtrar imóveis"><div id="gl-fbt"></div></nav>
+
+<main class="gl-wrap">
+  <div id="gl-conteudo"><div class="gl-msg"><div class="gl-spin"></div>Carregando imóveis…</div></div>
+</main>
+
+<footer class="gl-rod">
+  FCosta Corretor · CRECI-SP 294791-F · CNAI 52708<br>
+  <a href="/">fcostacorretor.com</a>
+</footer>
+
+<div class="gl-lb" id="gl-lb" role="dialog" aria-modal="true" aria-label="Fotos ampliadas">
+  <div class="gl-lb-top"><span id="gl-lb-t"></span><button class="gl-lb-x" onclick="glFechar()" aria-label="Fechar"><svg class="ic"><use href="#g-x"/></svg></button></div>
+  <div style="position:relative;flex:1;display:flex;min-height:0">
+    <div class="gl-tira" id="gl-lb-tira"></div>
+    <button class="gl-seta p" onclick="glPassa('gl-lb-tira',-1)" aria-label="Foto anterior"><svg class="ic"><use href="#g-e"/></svg></button>
+    <button class="gl-seta n" onclick="glPassa('gl-lb-tira',1)" aria-label="Próxima foto"><svg class="ic"><use href="#g-d"/></svg></button>
   </div>
-  <h1>Galeria de <em>Imóveis</em></h1>
-  <p>Navegue pelas fotos e encontre o imóvel ideal para você</p>
-  <button class="gal-voltar" onclick="window.location.href='https://fcostacorretor.com'">&#8592; Voltar para a Home</button>
 </div>
 
-<!-- Conteúdo -->
-<div class="gal-wrap">
-  <div id="fcg-conteudo">
-    <div class="fcg-loading">
-      <div class="fcg-spinner"></div>
-      <p>Carregando imóveis...</p>
-    </div>
-  </div>
-</div>
-
-<!-- Rodapé -->
-<div class="gal-footer">
-  <p>FCosta Corretor · CRECI-SP 294791-F · CNAI 52708</p>
-  <p style="margin-top:4px;"><a href="/">fcostacorretor.com</a></p>
-</div>
-
-<!-- Foto ampliada -->
-<div class="fcg-lb" id="fcg-lb" onclick="fcgLbFechar()">
-  <button class="fcg-lb-x" onclick="fcgLbFechar()" aria-label="Fechar">&#10005;</button>
-  <button class="fcg-lb-a p" onclick="event.stopPropagation();fcgLbNav(-1)" aria-label="Foto anterior">&#8249;</button>
-  <img id="fcg-lb-img" src="" alt="" onclick="event.stopPropagation()">
-  <button class="fcg-lb-a n" onclick="event.stopPropagation();fcgLbNav(1)" aria-label="Próxima foto">&#8250;</button>
-  <div class="fcg-lb-info" id="fcg-lb-info"></div>
-</div>
-
-<script type="module">
-import { initializeApp }         from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
-import { getDatabase, ref, get } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
-
-const firebaseConfig = {
-  apiKey:            "AIzaSyBo3zQ-yUNJ2Zk9d6jkEpslF-bsrFcRu8I",
-  authDomain:        "fcosta2026-847c3.firebaseapp.com",
-  databaseURL:       "https://fcosta2026-847c3-default-rtdb.firebaseio.com",
-  projectId:         "fcosta2026-847c3",
-  storageBucket:     "fcosta2026-847c3.firebasestorage.app",
-  messagingSenderId: "131225040087",
-  appId:             "1:131225040087:web:d468aad3d80bd26aaa2c92"
-};
-
-const WPP     = '5511993509109';
-const BASE_URL = 'https://fcostacorretor.com/index.html';
-const CATEGORIAS = [
-  { sigla:'FCV', label:'Imóveis à Venda',     sub:'Compra e venda de imóveis',       emoji:'🏷️', cls:'icon-fcv' },
-  { sigla:'FCA', label:'Imóveis para Alugar', sub:'Locação residencial e comercial',  emoji:'🔑', cls:'icon-fca' },
-  { sigla:'FCL', label:'Lançamentos',          sub:'Novos empreendimentos na planta',  emoji:'🏗️', cls:'icon-fcl' },
-  { sigla:'FCP', label:'Catálogo',             sub:'Folhetos e materiais informativos',emoji:'📋', cls:'icon-fcp' },
-];
-
-const estados = {};
-
-async function carregarImoveis() {
-  try {
-    const snap = await get(ref(getDatabase(initializeApp(firebaseConfig, 'galeria')), 'fcosta_imoveis'));
-    if (!snap.exists()) return [];
-    const val = snap.val();
-    return (Array.isArray(val) ? val : Object.values(val)).filter(Boolean);
-  } catch(e) {
-    console.error('Firebase:', e);
-    return [];
-  }
-}
-
-function cldUrl(u,w) {
-  if (!u || typeof u !== 'string') return '';
-  if (u.indexOf('res.cloudinary.com') === -1) return u;
-  if (u.indexOf('/upload/') === -1) return u;
-  const transform = 'f_auto,q_auto' + (w ? ',w_' + w : '');
-  return u.replace('/upload/', '/upload/' + transform + '/');
-}
-
-function cardHTML(it) {
-  const fotos = (it.fotos || []).filter(f => typeof f === 'string' && f.startsWith('http'));
-  const fIdx  = (it.destaquePhoto >= 0 && fotos[it.destaquePhoto]) ? it.destaquePhoto : 0;
-  estados[it.id] = { fotos, idx: fIdx };
-  const src   = fotos[fIdx] || '';
-  const uid   = it._uid || it.id || '';
-  const msg   = encodeURIComponent('Olá! Vi o imóvel ' + it.id + ' na galeria e tenho interesse!');
-  const dots  = (fotos.length > 1 && fotos.length <= 12)
-    ? fotos.map((_, i) => `<button class="fcg-dot${i===fIdx?' on':''}" onclick="fcgGoFoto('${it.id}',${i})"></button>`).join('')
-    : '';
-
-  return `<div class="fcg-item" id="fcg-${it.id}">
-    <div class="fcg-carousel">
-      ${src
-        ? `<img id="fcg-img-${it.id}" src="${cldUrl(src,1000)}" alt="${it.titulo||''}" loading="lazy" decoding="async" onclick="fcgLbAbrir('${it.id}')">`
-        : `<div style="display:flex;align-items:center;justify-content:center;height:100%;font-size:48px;color:#EADFC8">🏠</div>`}
-      ${fotos.length > 1 ? `
-        <button class="fcg-nav p" onclick="fcgNav('${it.id}',-1)">&#8249;</button>
-        <button class="fcg-nav n" onclick="fcgNav('${it.id}',1)">&#8250;</button>
-        <div class="fcg-cnt" id="fcg-cnt-${it.id}">${fIdx+1}/${fotos.length}</div>` : ''}
-      <span class="fcg-sig s-${it.sigla.toLowerCase()}">${it.id}</span>
-      ${it.exibirHome ? `<div class="fcg-home-badge">⭐ Destaque</div>` : ''}
-    </div>
-    ${dots ? `<div class="fcg-dots" id="fcg-dots-${it.id}">${dots}</div>` : ''}
-    <div class="fcg-body">
-      ${it.local ? `<div class="fcg-local">📍 ${it.local}</div>` : ''}
-      <div class="fcg-titulo">${it.titulo || ''}</div>
-      ${it.preco ? `<div class="fcg-preco">R$ ${it.preco}</div>` : ''}
-      <div class="fcg-btns">
-        <button class="fcg-wpp" onclick="window.open('https://wa.me/${WPP}?text=${msg}','_blank')">💬 Interesse</button>
-        <button class="fcg-det" onclick="irParaImovel('${uid}')">🔍 Ver Detalhes</button>
-      </div>
-    </div>
-  </div>`;
-}
-
-function secaoHTML(cat, imoveis) {
-  const lista = imoveis.filter(i => i.sigla === cat.sigla && i.status !== 'rascunho');
-  if (!lista.length) return '';
-  return `<div class="fcg-secao">
-    <div class="fcg-secao-header">
-      <div class="fcg-secao-icon ${cat.cls}">${cat.emoji}</div>
-      <div>
-        <div class="fcg-secao-titulo">${cat.label}</div>
-        <div class="fcg-secao-sub">${cat.sub}</div>
-      </div>
-      <div class="fcg-secao-count">${lista.length} imóvel${lista.length !== 1 ? 'is' : ''}</div>
-    </div>
-    <div class="fcg-grid">${lista.map(it => cardHTML(it)).join('')}</div>
-  </div>`;
-}
-
-window.fcgNav = function(id, dir) {
-  const est = estados[id]; if (!est || !est.fotos.length) return;
-  est.idx = (est.idx + dir + est.fotos.length) % est.fotos.length;
-  fcgAtualizar(id);
-};
-window.fcgGoFoto = function(id, i) {
-  const est = estados[id]; if (!est) return;
-  est.idx = i; fcgAtualizar(id);
-};
-function fcgAtualizar(id) {
-  const est  = estados[id]; if (!est) return;
-  const img  = document.getElementById('fcg-img-' + id);
-  const cnt  = document.getElementById('fcg-cnt-' + id);
-  const dots = document.getElementById('fcg-dots-' + id);
-  if (img)  img.src = cldUrl(est.fotos[est.idx],1000);
-  if (cnt)  cnt.textContent = (est.idx+1) + '/' + est.fotos.length;
-  if (dots) dots.querySelectorAll('.fcg-dot').forEach((d,i) => d.className = 'fcg-dot'+(i===est.idx?' on':''));
-}
-
-// Foto ampliada
-let lbId = null;
-function lbRender() {
-  const est = estados[lbId]; if (!est) return;
-  const img = document.getElementById('fcg-lb-img');
-  img.style.opacity = '0';
-  img.onload = () => { img.style.opacity = '1'; };
-  img.src = cldUrl(est.fotos[est.idx], 1800);
-  document.getElementById('fcg-lb-info').textContent = lbId + '  ·  ' + (est.idx + 1) + ' / ' + est.fotos.length;
-}
-window.fcgLbAbrir = function(id) {
-  const est = estados[id]; if (!est || !est.fotos.length) return;
-  lbId = id; lbRender();
-  document.getElementById('fcg-lb').classList.add('on');
-  document.body.style.overflow = 'hidden';
-};
-window.fcgLbFechar = function() {
-  document.getElementById('fcg-lb').classList.remove('on');
-  document.body.style.overflow = '';
-  lbId = null;
-};
-window.fcgLbNav = function(dir) {
-  const est = estados[lbId]; if (!est) return;
-  est.idx = (est.idx + dir + est.fotos.length) % est.fotos.length;
-  fcgAtualizar(lbId); lbRender();
-};
-document.addEventListener('keydown', e => {
-  if (!lbId) return;
-  if (e.key === 'ArrowLeft') fcgLbNav(-1);
-  else if (e.key === 'ArrowRight') fcgLbNav(1);
-  else if (e.key === 'Escape') fcgLbFechar();
-});
-
-// Navega para o imóvel específico no index.html
-window.irParaImovel = function(uid) {
-  window.location.href = BASE_URL + '?imovel=' + encodeURIComponent(uid);
-};
-
-// Inicia
-carregarImoveis().then(imoveis => {
-  const el = document.getElementById('fcg-conteudo');
-  if (!imoveis.length) {
-    el.innerHTML = '<div class="fcg-loading"><p>Nenhum imóvel cadastrado ainda.</p></div>';
-    return;
-  }
-  const html = CATEGORIAS.map(cat => secaoHTML(cat, imoveis)).join('');
-  el.innerHTML = html || '<div class="fcg-loading"><p>Nenhum imóvel disponível no momento.</p></div>';
-});
-</script>
 <script>
-/* FORMATO 9:16: foto/vídeo vertical preenche o quadro; paisagem aparece inteira sobre fundo desfocado */
 (function(){
-  var SEL='.im-foto,.modal-gal,.modal-galeria,.lb-wrap,.fcg-carousel,.fcg-lb,.galeria-wrap,#fs';
-  document.addEventListener('load',function(e){
-    var t=e.target;if(!t||t.tagName!=='IMG'||!t.closest)return;
-    var c=t.closest(SEL);
-    if(!c||t.parentNode!==c)return;
-    c.style.setProperty('--bg','url("'+String(t.currentSrc||t.src).replace(/"/g,'%22')+'")');
-    if(t.naturalWidth&&t.naturalHeight)t.style.objectFit=(t.naturalWidth/t.naturalHeight<=0.65)?'cover':'contain';
-  },true);
-  document.addEventListener('loadedmetadata',function(e){
-    var v=e.target;if(!v||v.tagName!=='VIDEO')return;
-    if(v.videoWidth&&v.videoHeight){v.style.objectFit=(v.videoWidth/v.videoHeight>0.8)?'contain':'cover';v.style.background='#000';}
-  },true);
+'use strict';
+var DB='https://fcosta2026-847c3-default-rtdb.firebaseio.com/fcosta_imoveis.json';
+var WPP='5511993509109';
+var SG={venda:'FCV',aluguel:'FCA',lancamento:'FCL',vendido:'FCV'};
+var CATS=[
+  {k:'todos',l:'Todos'},
+  {k:'venda',l:'À venda'},
+  {k:'lancamento',l:'Lançamentos'},
+  {k:'aluguel',l:'Para alugar'},
+  {k:'vendido',l:'Vendidos'}
+];
+var ORDEM={venda:1,lancamento:2,aluguel:3,vendido:4};
+var lista=[],filtro='todos';
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function limpa(s){return String(s||'').replace(/\*\*/g,'').replace(/\s*[–—|-]?\s*(Ref\.?:?\s*)?FC[A-Z]\s?-?\d{2,4}\s*$/i,'').replace(/\s*\|\s*C[óo]digo\s*$/i,'').replace(/^[\u{1F300}-\u{1FAFF}\u2600-\u27BF\uFE0F\s]+/u,'').replace(/[\s:;,.–—-]+$/,'').trim();}
+function cld(u,w){if(!u||typeof u!=='string')return'';if(u.indexOf('res.cloudinary.com')<0||u.indexOf('/upload/')<0)return u;return u.replace('/upload/','/upload/f_auto,q_auto,w_'+w+'/');}
+function fotos(i){var f=i.fotos;if(!f)return[];if(!Array.isArray(f))f=Object.values(f);f=f.filter(function(x){return typeof x==='string'&&/^https?:/.test(x);});
+  if(i.fotoDestaque&&f.indexOf(i.fotoDestaque)>0){f.splice(f.indexOf(i.fotoDestaque),1);f.unshift(i.fotoDestaque);}return f;}
+function cod(i){if(i.codigo)return i.codigo;var n=String(i.numeroCodigo||'').padStart(3,'0');return (SG[i.status]||'FCV')+n;}
+function num(c){return parseInt(String(c).replace(/\D/g,''),10)||0;}
+function preco(i){var v=i.preco;if(v==null||v==='')return'';var s=String(v).trim(),n;
+  if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))n=parseFloat(s.replace(/\./g,'').replace(',','.'));
+  else n=parseFloat(s.replace(',','.').replace(/[^\d.]/g,''));
+  if(!n||isNaN(n))return esc(s);
+  return n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})+(i.status==='aluguel'?'/mês':'');}
+function plural(n,a,b){n=parseInt(n,10);return n?n+' '+(n===1?a:b):'';}
+function link(i){var s=String(i.slug||'').replace(/^\/+|\/+$/g,'');if(/^[a-z0-9-]+$/.test(s))return'/'+s+'/';
+  return i.status==='aluguel'?'/alugar':i.status==='lancamento'?'/lancamentos':'/comprar';}
+
+function card(i,ix){
+  var f=fotos(i),c=cod(i),tit=limpa(i.titulo)||((i.tipo||'Imóvel')+(i.bairro?' em '+i.bairro:''));
+  var info=[plural(i.quartos,'quarto','quartos'),plural(i.banheiros,'banheiro','banheiros'),plural(i.vagas,'vaga','vagas'),i.area?esc(i.area)+' m²':''].filter(Boolean).join(' | ');
+  var local=[i.bairro,i.cidade].filter(Boolean).join(', ');
+  var msg=encodeURIComponent('Olá! Vi o imóvel '+c+' na galeria do site e tenho interesse.');
+  var imgs=f.length?f.map(function(u,k){return '<img src="'+esc(cld(u,900))+'" alt="'+esc(tit)+' — foto '+(k+1)+'" loading="lazy" decoding="async" onclick="glAbrir('+ix+','+k+')">';}).join('')
+    :'<div class="gl-sem">Fotos em breve</div>';
+  return '<article class="gl-card">'
+    +'<div class="gl-fotos"><div class="gl-tira" id="gl-t'+ix+'">'+imgs+'</div>'
+    +'<span class="gl-selo">'+esc(c)+'</span>'
+    +(i.status==='vendido'?'<span class="gl-selo vend">Vendido</span>':i.status==='lancamento'?'<span class="gl-selo vend">Lançamento</span>':'')
+    +(f.length>1?'<button class="gl-seta p" onclick="glPassa(\'gl-t'+ix+'\',-1)" aria-label="Foto anterior"><svg class="ic"><use href="#g-e"/></svg></button>'
+      +'<button class="gl-seta n" onclick="glPassa(\'gl-t'+ix+'\',1)" aria-label="Próxima foto"><svg class="ic"><use href="#g-d"/></svg></button>':'')
+    +(f.length?'<span class="gl-cnt"><svg class="ic"><use href="#g-cam"/></svg>'+f.length+' foto'+(f.length>1?'s':'')+'</span>':'')
+    +'</div><div class="gl-corpo">'
+    +(preco(i)?'<div class="gl-preco pf">'+preco(i)+'</div>':'')
+    +'<div class="gl-tit">'+esc(tit)+'</div>'
+    +(info?'<div class="gl-info">'+info+'</div>':'')
+    +(local?'<div class="gl-local"><svg class="ic"><use href="#g-pin"/></svg>'+esc(local)+'</div>':'')
+    +'<div class="gl-btns"><a class="gl-ver" href="'+esc(link(i))+'"><svg class="ic"><use href="#g-casa"/></svg>Ver imóvel</a>'
+    +(i.status!=='vendido'?'<a class="gl-wpp" href="https://wa.me/'+WPP+'?text='+msg+'" target="_blank" rel="noopener"><svg class="ic"><use href="#g-wpp"/></svg>WhatsApp</a>':'')
+    +'</div></div></article>';
+}
+
+function desenha(){
+  var el=document.getElementById('gl-conteudo');
+  var v=lista.map(function(i,ix){return{i:i,ix:ix};}).filter(function(o){return filtro==='todos'||o.i.status===filtro;});
+  el.innerHTML=v.length?'<div class="gl-grid">'+v.map(function(o){return card(o.i,o.ix);}).join('')+'</div>'
+    :'<div class="gl-msg">Nenhum imóvel nesta categoria no momento.</div>';
+  var b=document.querySelectorAll('#gl-fbt button');for(var k=0;k<b.length;k++)b[k].className=b[k].getAttribute('data-k')===filtro?'on':'';
+}
+
+function filtros(){
+  var cont={todos:lista.length};lista.forEach(function(i){cont[i.status]=(cont[i.status]||0)+1;});
+  document.getElementById('gl-fbt').innerHTML=CATS.filter(function(c){return cont[c.k];}).map(function(c){
+    return '<button type="button" data-k="'+c.k+'">'+c.l+' ('+cont[c.k]+')</button>';}).join('');
+  document.getElementById('gl-fbt').onclick=function(e){var t=e.target.closest('button');if(!t)return;filtro=t.getAttribute('data-k');desenha();};
+  document.getElementById('gl-filtros').hidden=false;
+}
+
+window.glPassa=function(id,d){var t=document.getElementById(id);if(!t)return;var w=t.clientWidth,n=t.children.length;
+  var at=Math.round(t.scrollLeft/w),nv=at+d;if(nv<0)nv=n-1;if(nv>=n)nv=0;t.scrollTo({left:nv*w,behavior:'smooth'});};
+
+var lbAberto=false;
+window.glAbrir=function(ix,k){var i=lista[ix];if(!i)return;var f=fotos(i);
+  var t=document.getElementById('gl-lb-tira');
+  t.innerHTML=f.map(function(u,n){return '<img src="'+esc(cld(u,1800))+'" alt="Foto '+(n+1)+'" '+(Math.abs(n-k)>1?'loading="lazy" ':'')+'decoding="async">';}).join('');
+  document.getElementById('gl-lb').classList.add('on');document.body.style.overflow='hidden';
+  t.scrollLeft=k*t.clientWidth;
+  var tt=document.getElementById('gl-lb-t'),c=cod(i);
+  function conta(){tt.textContent=c+' · '+(Math.round(t.scrollLeft/(t.clientWidth||1))+1)+' de '+f.length;}
+  t.onscroll=conta;conta();lbAberto=true;
+};
+window.glFechar=function(){document.getElementById('gl-lb').classList.remove('on');document.body.style.overflow='';
+  document.getElementById('gl-lb-tira').innerHTML='';lbAberto=false;};
+document.addEventListener('keydown',function(e){if(!lbAberto)return;
+  if(e.key==='Escape')glFechar();else if(e.key==='ArrowLeft')glPassa('gl-lb-tira',-1);else if(e.key==='ArrowRight')glPassa('gl-lb-tira',1);});
+
+function erro(){document.getElementById('gl-conteudo').innerHTML='<div class="gl-msg">Não foi possível carregar os imóveis agora.<br>Tente de novo em instantes ou fale no <a style="color:#25D366" href="https://wa.me/'+WPP+'">WhatsApp</a>.</div>';}
+
+function carrega(d){
+  lista=Object.keys(d||{}).map(function(k){var o=Object.assign({},d[k]);o._k=k;return o;})
+    .filter(function(i){return i&&i.publicado!==false&&i._del!==true&&i._excluido!==true&&ORDEM[i.status];})
+    .sort(function(a,b){return (ORDEM[a.status]-ORDEM[b.status])||(num(cod(a))-num(cod(b)));});
+  if(!lista.length){document.getElementById('gl-conteudo').innerHTML='<div class="gl-msg">Nenhum imóvel disponível no momento.</div>';return;}
+  var n=lista.reduce(function(s,i){return s+fotos(i).length;},0);
+  var tot=document.getElementById('gl-tot');tot.textContent=lista.length+' imóveis · '+n+' fotos';tot.hidden=false;
+  var capa=lista[0]&&fotos(lista[0])[0];if(capa)document.getElementById('gl-hero').style.setProperty('--capa','url("'+cld(capa,1400).replace(/"/g,'%22')+'")');
+  filtros();desenha();
+}
+
+if(window.__GL_DADOS){carrega(window.__GL_DADOS);return;}
+fetch(DB).then(function(r){if(!r.ok)throw 0;return r.json();}).then(carrega).catch(erro);
 })();
 </script>
 </body>

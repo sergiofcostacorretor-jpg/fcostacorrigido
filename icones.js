@@ -92,7 +92,7 @@ function sair(){
  if(logado){location.href='/painel_adm?sair=1';return;}
  try{window.close();}catch(e){}
  setTimeout(function(){FCSairFixo.desligar();encerra();},300);}
-var s=document.createElement('script');s.src='/sair-fixo.js?v=4';
+var s=document.createElement('script');s.src='/sair-fixo.js?v=5';
 s.onload=function(){if(window.__arMostra)return;FCSairFixo.ligar(sair,'pub');};
 document.head.appendChild(s);
 if(!logado){try{var novo=false,r=indexedDB.open('firebaseLocalStorageDb');
