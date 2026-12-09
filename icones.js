@@ -56,7 +56,7 @@ sparkle:'<path d="M12 3l1.9 5.8L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.2z"/>',
 wave:'<path d="M18 11V6a2 2 0 0 0-4 0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15"/>',
 dot:'<circle cx="12" cy="12" r="5" fill="currentColor"/>'
 };
-var M={'🏠':'home','🏡':'home','🏘':'home','⚠':'warn','✅':'ok','✔':'ok','📄':'file','📜':'file','🗒':'file','💡':'idea','📍':'pin','📌':'pin','💬':'chat','📋':'clip','🔍':'search','⭐':'star','📐':'area','🖼':'img','📊':'chart','📈':'chart','📉':'chart','⏱':'clock','💰':'money','⚖':'scale','📲':'mobile','📱':'mobile','🔑':'key','🏦':'bank','🏛':'bank','🛏':'bed','🚿':'bath','🛁':'bath','🚗':'car','ℹ':'info','🏢':'build','🏙':'build','🏗':'build','🌆':'build','📰':'news','⛔':'stop','💼':'case','📘':'book','📖':'book','📞':'phone','👤':'user','👨':'user','👥':'users','⚡':'bolt','🔗':'link','🔇':'mute','🔊':'sound','🎓':'grad','🔒':'lock','🛡':'shield','🏅':'award','📤':'send','📡':'send','🔧':'tool','❓':'help','✏':'pen','✍':'pen','🗺':'map','🖥':'monitor','🧮':'calc','🌾':'leaf','✈':'globe','✨':'sparkle','🎉':'sparkle','👋':'wave','🔖':'tag','🟢':'dot','🟡':'dot','🔴':'dot','📅':'cal','📆':'cal'};
+var M={'🏠':'home','🏡':'home','🏘':'home','⚠':'warn','✅':'ok','✔':'ok','📄':'file','📜':'file','🗒':'file','💡':'idea','📍':'pin','📌':'pin','💬':'chat','📋':'clip','🔍':'search','⭐':'star','📐':'area','🖼':'img','📊':'chart','📈':'chart','📉':'chart','⏱':'clock','💰':'money','⚖':'scale','📲':'mobile','📱':'mobile','🔑':'key','🏦':'bank','🏛':'bank','🛏':'bed','🚿':'bath','🛁':'bath','🚗':'car','ℹ':'info','🏢':'build','🏙':'build','🏗':'build','🌆':'build','📰':'news','⛔':'stop','💼':'case','📘':'book','📖':'book','📞':'phone','👤':'user','👨':'user','👥':'users','⚡':'bolt','🔗':'link','🔇':'mute','🔊':'sound','🎓':'grad','🔒':'lock','🛡':'shield','🏅':'award','📤':'send','📡':'send','🔧':'tool','❓':'help','✏':'pen','✍':'pen','🗺':'map','🖥':'monitor','🧮':'calc','🌾':'leaf','✈':'globe','✨':'sparkle','🎉':'sparkle','👋':'wave','🔖':'tag','🟢':'dot','🟡':'dot','🔴':'dot','📅':'cal','📆':'cal','🔢':'calc','🔄':'chart','👫':'users','👪':'users','👩':'user','👧':'user','👦':'user','👴':'user','👵':'user','❌':'stop','🚫':'stop','✖':'stop','⏳':'clock','⌛':'clock','🌐':'globe','🏖':'leaf','📷':'img','📸':'img','📝':'pen','🧾':'file','📁':'file','📂':'file','💵':'money','💲':'money','📃':'file','🗓':'cal'};
 var RE=new RegExp('('+Object.keys(M).join('|')+')\\uFE0F?','g');
 var PULA={SCRIPT:1,STYLE:1,TEXTAREA:1,SELECT:1,OPTION:1,INPUT:1,TITLE:1,NOSCRIPT:1,svg:1,SVG:1,CODE:1,PRE:1};
 var cor={'🟢':'#25D366','🟡':'#E3C04A','🔴':'#E25555'};
@@ -92,7 +92,7 @@ function sair(){
  if(logado){location.href='/painel_adm?sair=1';return;}
  try{window.close();}catch(e){}
  setTimeout(function(){FCSairFixo.desligar();encerra();},300);}
-var s=document.createElement('script');s.src='/sair-fixo.js?v=4';
+var s=document.createElement('script');s.src='/sair-fixo.js?v=5';
 s.onload=function(){if(window.__arMostra)return;FCSairFixo.ligar(sair,'pub');};
 document.head.appendChild(s);
 if(!logado){try{var novo=false,r=indexedDB.open('firebaseLocalStorageDb');

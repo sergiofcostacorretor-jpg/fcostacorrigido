@@ -21,3 +21,20 @@ html body :where(button,.btn,a[class*="btn"]){font-weight:700!important;letter-s
 html body :where(h1,h2,h3),html body :where(h1,h2,h3) :not(i):not([class*="fa"]):not(svg):not(svg *){font-family:'Playfair Display',Georgia,serif!important;font-weight:700!important;letter-spacing:-.01em!important;word-spacing:0}
 html body,html body *{font-variant-numeric:lining-nums}
 html body :where(h1,h2,h3){font-weight:600!important;letter-spacing:-.005em!important}
+
+/* ═══════════ Acabamento dez/2026 (revisão geral de design) ═══════════
+   Mesmo padrão da página inicial: abertura preta com brilho champanhe (sem degradê oliva),
+   e nada de letra em caixa alta espaçada (pedido do Sérgio). Somente aparência. */
+html body .hero:has(.hero-tag),html body .hero:has(.hero-ring),html body .hero:has(.hero-badges),html body .wh{
+ background:radial-gradient(ellipse 90% 70% at 50% 0%,rgba(201,169,110,.20) 0%,rgba(201,169,110,0) 65%),#0C0C0C!important;
+ border-bottom:1px solid rgba(237,232,223,.10)}
+html body .hero-ring{border-color:rgba(201,169,110,.14)!important}
+html body .hero:has(.hero-tag) h1,html body .hero:has(.hero-ring) h1,html body .hero:has(.hero-badges) h1{color:#fff!important}
+html body .hero :where(h1) :where(em,span,.gold,.destaque){color:#E3CFA4!important}
+html body *:not(svg):not(svg *){text-transform:none!important}
+html body :where(*:not(h1):not(h2):not(h3):not(svg):not(svg *)){letter-spacing:.01em!important}
+/* botões e etiquetas: cantos suaves como na home */
+html body :where(button,.btn,a[class*="btn"]){letter-spacing:0!important}
+/* títulos de seção das páginas de conteúdo: mesma letra dos títulos da home */
+html body :where(.sec-title,.section-title,.secao-titulo,.titulo-secao){font-family:'Playfair Display',Georgia,serif!important;font-weight:600!important;letter-spacing:-.005em!important;line-height:1.2!important}
+html body *::before,html body *::after{text-transform:none!important}

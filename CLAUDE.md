@@ -43,6 +43,7 @@ O visual vem de camadas CSS carregadas por último (só aparência, sem mexer na
 - Ao mudar um CSS, aumentar o `?v=` nos links para limpar o cache.
 - Cuidado: arquivos HTML usam CRLF; ao editar por script, preservar as quebras de linha. Em comentário CSS nunca escrever `*/` dentro do texto.
 - `tema-ouro.css` (tema antigo Preto & Ouro) continua carregado por baixo; as camadas novas vêm depois.
+- Dez/2026: blocos "Acabamento dez/2026" no fim de `estilo-portal.css`, `estilo-portal-paginas.css` e `estilo-noir-geral.css` (sem caixa alta espaçada, aberturas pretas, preço em Playfair). O botão Sair público (`sair-fixo.js`) se encaixa sozinho na faixa do cabeçalho; se a página não tem cabeçalho, desce a abertura para não cobrir o título.
 
 ## Regras de trabalho
 - Celular primeiro: nenhuma página pode ter rolagem horizontal em 375px.

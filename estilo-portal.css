@@ -111,3 +111,50 @@ h2{font-size:clamp(28px,3.6vw,46px);line-height:1.08}
 @media(max-width:700px){.hero .lead{font-size:16px}}
 /* logo do topo: F na mesma cor champanhe de Costa */
 .logo b,.logo b span{color:var(--gold)}
+
+/* ═══════════ Acabamento dez/2026 (revisão geral de design) ═══════════
+   Ajustes finos de leitura e consistência. Somente aparência. */
+/* menu do computador e rótulos: texto normal, sem caixa alta espaçada */
+#menuLista>li>a,.mais summary{font:600 14px/1 var(--sans);letter-spacing:0;text-transform:none;color:#E6E0D5}
+#menuLista>li>a:hover,.mais summary:hover{color:var(--gold)}
+.logo small{letter-spacing:.04em;text-transform:none;font-size:12px}
+.hero-card small,.price small,footer h4{letter-spacing:.02em;text-transform:none;font-size:13px}
+/* faixa de confiança da abertura: espaço normal entre as palavras */
+.hero-trust span{display:inline-block;white-space:nowrap}
+.hero-trust span .ic{vertical-align:-3px;margin-right:6px}
+/* espaço para o botão Sair dentro do cabeçalho */
+.hdr.fc-sair-lugar{padding-right:0!important}
+.hdr.fc-sair-lugar>.wrap{padding-right:var(--fc-sair-w,104px)}
+/* busca: as 4 abas cabem na tela do celular */
+@media(max-width:520px){
+ .bx-tabs{gap:0;padding:6px 6px 0;overflow:visible}
+ .bx-tabs button{flex:1 1 auto;padding:12px 6px 13px;font-size:13.5px;white-space:nowrap}
+}
+/* preço no padrão da marca (Playfair) e título do imóvel mais claro */
+.price b{font:600 27px/1.1 'Playfair Display',Georgia,serif;letter-spacing:-.005em;font-variant-numeric:lining-nums}
+.card h3{color:#E6E0D5}
+/* respiro entre seções um pouco menor no celular (menos rolagem vazia) */
+@media(max-width:700px){.sec{padding:52px 0}.sec-hd{margin-bottom:20px}}
+/* serviços: no celular, 2 colunas com cartões compactos */
+@media(max-width:700px){
+ .svc{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+ .svc .item,.svc .item:not(:nth-child(3n+1)){padding:16px 14px!important;flex-direction:column;align-items:flex-start;gap:10px}
+ .svc .item h3{font-size:17px!important;line-height:1.2!important}
+ .svc .item h3 .ic{display:none}
+ .svc .item p{font-size:13px;line-height:1.45}
+ .svc .item .si{width:40px;height:40px}
+ .svc>:not(.item){grid-column:1/-1}
+}
+/* galeria da home: no celular vira mosaico de 2 colunas, mostrando 6 fotos */
+@media(max-width:700px){
+ #gFotos.mos{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;columns:auto}
+ #gFotos.mos>*{margin:0!important;aspect-ratio:1/1;overflow:hidden}
+ #gFotos.mos>*:first-child{grid-column:span 2;aspect-ratio:16/10}
+ #gFotos.mos>*:nth-child(n+8){display:none}
+ #gFotos.mos img{width:100%;height:100%;object-fit:cover}
+}
+/* no celular o WhatsApp já fica em destaque na barra de baixo: o topo fica só com logo, menu e Sair */
+@media(max-width:520px){.hdr.fc-sair-lugar .hdr-cta .btn-gold{display:none}}
+/* rótulos de formulário e selos: texto normal, legível */
+.fld label{font:700 12.5px/1.2 var(--sans);letter-spacing:.01em;text-transform:none}
+.creds span{text-transform:none;letter-spacing:.01em;font:600 13px/1 var(--sans)}

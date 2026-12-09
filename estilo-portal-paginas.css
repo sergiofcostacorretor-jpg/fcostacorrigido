@@ -76,3 +76,34 @@ body:has(>header>a.lg) .lb .x{width:56px!important;height:56px!important;font-si
 .seta-esq{left:10px!important}.seta-dir{right:10px!important}
 .im-fn{width:52px!important;height:52px!important;font-size:1.7rem!important;opacity:1!important;background:rgba(12,12,12,.7)!important;color:#fff!important;border:2px solid rgba(255,255,255,.5)!important}
 .im-fp{left:8px!important}.im-fx{right:8px!important}
+
+/* ═══════════ Acabamento dez/2026 (revisão geral de design) ═══════════ */
+/* topo das listas (Comprar, Alugar, Lançamentos): mesma marca da página inicial */
+#nav .logo img{width:44px!important;height:44px!important;border-radius:50%;object-fit:cover}
+#nav .logo-txt span:first-child{font-family:'Playfair Display',Georgia,serif!important;font-weight:600!important;font-size:19px!important;letter-spacing:-.005em!important;color:#C9A96E!important;line-height:1.1}
+#nav .logo-txt span+span{font:600 11.5px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;color:#A39D91!important}
+@media(max-width:600px){
+ #nav .logo-txt{display:block!important}
+ #nav .btn-home{display:none!important}
+ #nav .nav-wa{font-size:0!important;width:44px;height:44px;padding:0!important;justify-content:center;border-radius:10px!important}
+ #nav .nav-wa svg{width:22px!important;height:22px!important}
+}
+/* selo "Destaque" na foto do cartão (antes aparecia um pingo dourado vazio) */
+.im-dest{display:inline-flex!important;align-items:center;gap:5px;background:#0C0C0C!important;color:#E3CFA4!important;font:700 12px/1 Inter,system-ui,sans-serif!important;padding:7px 10px!important;border:1px solid rgba(201,169,110,.55);border-radius:999px!important}
+.im-dest svg{width:13px;height:13px;fill:currentColor;stroke:none}
+.im-dest::after{content:"Destaque"}
+/* faixa "sem imóveis para locação": letra normal, sem caixa alta espaçada */
+.faixa-loc p{font-family:'Playfair Display',Georgia,serif!important;font-weight:600!important;text-transform:none!important;letter-spacing:0!important;font-size:clamp(1.15rem,3vw,1.5rem)!important}
+.faixa-loc-wa{text-transform:none!important;letter-spacing:0!important;font-size:.95rem!important}
+/* página do imóvel: rótulos sem caixa alta e botões do quadro final do mesmo tamanho */
+body:has(>header>a.lg) .car small{text-transform:none!important;letter-spacing:.01em!important;font-size:13px!important;color:#A39D91!important}
+body:has(>header>a.lg) .car b{font-size:16px!important}
+body:has(>header>a.lg) main .cta .bts{display:flex!important;flex-direction:column;align-items:stretch;gap:10px!important;max-width:420px;margin-left:auto;margin-right:auto}
+body:has(>header>a.lg) main .cta .bts a{justify-content:center;min-height:52px;border-radius:10px!important;font-size:16px!important;width:auto!important;margin:0!important}
+@media(min-width:900px){body:has(>header>a.lg) main .cta .bts{flex-direction:row;max-width:none;justify-content:center}body:has(>header>a.lg) main .cta .bts a{padding:0 26px!important}}
+body:has(>header>a.lg) main .desc{line-height:1.75!important;font-size:16px!important}
+/* topo da página do imóvel: marca igual à da página inicial */
+body>header .lg b,body>header .lg b span{font-family:'Playfair Display',Georgia,serif!important;font-weight:600!important;font-size:21px!important;letter-spacing:-.005em!important;text-transform:none!important;color:#C9A96E!important}
+body>header .lg small{font:600 12px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.02em!important;text-transform:none!important;color:#A39D91!important;white-space:nowrap}
+body>header .vt{border-radius:10px!important;text-transform:none!important;letter-spacing:0!important}
+.faixa-loc-wa svg{fill:currentColor;color:var(--n-ch2,#E3CFA4)}
