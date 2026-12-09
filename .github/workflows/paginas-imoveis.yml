@@ -1,0 +1,34 @@
+name: Atualizar páginas dos imóveis
+# Refaz as páginas fixas dos imóveis a partir do Painel ADM (Firebase),
+# igual ao botão "Publicar". Só envia se algo mudou.
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # a cada 30 minutos (o GitHub às vezes atrasa)
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/robo/paginas-imoveis.mjs", ".github/workflows/paginas-imoveis.yml", "painel_adm.html"]
+concurrency: paginas-imoveis
+permissions:
+  contents: write
+jobs:
+  paginas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gerar páginas
+        run: node .github/robo/paginas-imoveis.mjs
+      - name: Enviar se mudou
+        run: |
+          git config user.name "robo-fcosta"
+          git config user.email "robo-fcosta@users.noreply.github.com"
+          git add -A -- . ':!.github'
+          if git diff --cached --quiet; then echo "Nada mudou."; exit 0; fi
+          git diff --cached --stat
+          git commit -m "Robô: atualiza páginas dos imóveis"
+          for n in 1 2 3; do git push origin HEAD:${GITHUB_REF_NAME} && exit 0; git pull --rebase origin ${GITHUB_REF_NAME}; done
+          exit 1
