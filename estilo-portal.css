@@ -204,3 +204,7 @@ h2 em.gold,.hero h1 em,.hero h1 .gold{font-style:italic;font-weight:600}
 .faixa.fc-foto .fc-wa .ic{width:20px;height:20px}
 /* serviços: ícone em círculo, como no portfólio */
 .svc .item .si{border-radius:50%!important}
+
+/* Nota do CNAI na seção Sobre (selo de confiança) */
+.sobre-txt .cred-nota{margin:16px 0 0;padding:14px 16px;border:1px solid rgba(201,169,110,.35);border-radius:10px;background:rgba(201,169,110,.12);font:400 15px/1.6 Inter,system-ui,sans-serif;color:#3A352C}
+.sobre-txt .cred-nota b{color:#0C0C0C}
