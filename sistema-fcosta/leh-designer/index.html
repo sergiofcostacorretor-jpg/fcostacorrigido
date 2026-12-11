@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leh Designer Agenda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Agende seu horário com Leh Designer e Micropigmentação pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: uma coluna de celular, passos em sequência, barra de confirmação fixa no rodapé */
+:root{
+  --bg:#FBF6F3; --surface:#FFFFFF; --nude:#F3E6E0; --rose:#D9A5A0; --rose-deep:#B9746F;
+  --gold:#B8956A; --ink:#4A3A38; --muted:#8C7a76; --line:rgba(74,58,56,.12);
+  --wa:#25D366; --on-accent:#FFFFFF;
+  --f-display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-text:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1E1617; --surface:#2A1F20; --nude:#33272A; --rose:#E3B2AD; --rose-deep:#E7A8A1;
+  --gold:#D8B98C; --ink:#F4E9E6; --muted:#BFAAA6; --line:rgba(244,233,230,.12); --on-accent:#1E1617; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1E1617; --surface:#2A1F20; --nude:#33272A; --rose:#E3B2AD; --rose-deep:#E7A8A1;
+  --gold:#D8B98C; --ink:#F4E9E6; --muted:#BFAAA6; --line:rgba(244,233,230,.12); --on-accent:#1E1617; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-text);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 120px}
+.wrap{max-width:560px;margin:0 auto}
+h1,h2{font-family:var(--f-display);font-weight:600;letter-spacing:-.005em;text-wrap:balance;margin:0}
+
+/* Abertura */
+.hero{text-align:center;padding-block:36px 22px;display:grid;gap:10px;justify-items:center}
+.brow{width:120px;height:26px;color:var(--gold)}
+.marca{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:46px;line-height:1;color:var(--rose-deep)}
+.sub{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.lead{color:var(--muted);max-width:34ch;margin:4px 0 0}
+.info{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);
+  border-radius:999px;padding:6px 12px;font-size:13px;color:var(--ink);text-decoration:none}
+.chip svg{width:15px;height:15px;color:var(--gold)}
+
+/* Passos */
+.step{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:14px}
+.step-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--nude);color:var(--rose-deep);
+  display:grid;place-items:center;font-weight:600;font-size:13px}
+.step h2{font-size:21px}
+.hint{color:var(--muted);font-size:13px;margin:-6px 0 12px 36px}
+
+/* Serviços */
+.servs{display:grid;gap:8px}
+.serv{display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;
+  background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);font:inherit}
+.serv:hover{border-color:var(--rose)}
+.serv[aria-pressed="true"]{border-color:var(--rose-deep);background:var(--nude)}
+.serv .t{flex:1;min-width:0}
+.serv b{display:block;font-weight:600}
+.serv small{color:var(--muted);font-size:13px}
+.serv .p{font-family:var(--f-display);font-weight:600;color:var(--rose-deep);white-space:nowrap;font-variant-numeric:lining-nums}
+.box{flex:none;width:22px;height:22px;border-radius:7px;border:1.5px solid var(--rose);display:grid;place-items:center}
+.box svg{width:14px;height:14px;opacity:0;color:var(--on-accent)}
+.serv[aria-pressed="true"] .box{background:var(--rose-deep);border-color:var(--rose-deep)}
+.serv[aria-pressed="true"] .box svg{opacity:1}
+
+/* Datas: lista que desliza */
+.dias{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;min-width:0}
+.dia{flex:none;scroll-snap-align:start;width:64px;padding:10px 0;border-radius:14px;border:1.5px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;display:grid;gap:2px;justify-items:center}
+.dia span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.dia b{font-family:var(--f-display);font-size:22px;font-weight:600;font-variant-numeric:lining-nums}
+.dia[aria-pressed="true"]{background:var(--rose-deep);border-color:var(--rose-deep);color:var(--on-accent)}
+.dia[aria-pressed="true"] span{color:var(--on-accent)}
+.mes{font-size:13px;color:var(--muted);margin:0 0 8px}
+
+/* Horários */
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.hora{padding:10px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);
+  font:inherit;font-weight:500;cursor:pointer;font-variant-numeric:tabular-nums}
+.hora[aria-pressed="true"]{background:var(--rose-deep);border-color:var(--rose-deep);color:var(--on-accent)}
+.vazio{color:var(--muted);font-size:14px;margin:0}
+
+/* Dados */
+label{display:block;font-weight:500;font-size:14px;margin:0 0 6px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);
+  border-radius:12px;padding:12px 14px}
+textarea{resize:vertical;min-height:70px}
+input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.campo{display:grid;gap:0;margin-bottom:12px}
+.lgpd{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);background:var(--nude);
+  border-radius:12px;padding:12px}
+.lgpd input{margin-top:3px;width:18px;height:18px;accent-color:var(--rose-deep);flex:none}
+
+/* Resumo */
+.resumo{margin-top:14px;border:1px dashed var(--rose);border-radius:18px;padding:16px;display:grid;gap:6px;font-size:14px}
+.resumo h2{font-size:19px;margin-bottom:4px}
+.lin{display:flex;justify-content:space-between;gap:12px}
+.lin span{color:var(--muted)}
+.lin b{text-align:right;font-weight:600;min-width:0}
+.aviso{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+/* Barra fixa */
+.barra{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
+.barra .wrap{display:flex;align-items:center;gap:12px}
+.falta{flex:1;min-width:0;font-size:13px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;
+  padding:14px 18px;font:inherit;font-weight:600;text-decoration:none;background:var(--wa);color:#0B2E17;white-space:nowrap}
+.btn svg{width:20px;height:20px}
+.btn[aria-disabled="true"]{background:var(--nude);color:var(--muted);pointer-events:none}
+
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px;display:grid;gap:4px}
+@media (prefers-reduced-motion:no-preference){.serv,.dia,.hora,.btn{transition:background .15s,border-color .15s}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <svg class="brow" viewBox="0 0 120 26" fill="none" aria-hidden="true"><path d="M4 22C30 4 72 0 116 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 21c24-10 52-13 80-6" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity=".5"/></svg>
+    <div class="marca" id="marca">Leh</div>
+    <div class="sub">Designer &amp; Micropigmentação</div>
+    <p class="lead">Escolha o serviço, o dia e o horário. A confirmação é feita pelo WhatsApp.</p>
+    <div class="info" id="info"></div>
+  </header>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-h"><span class="n">1</span><h2 id="s1">Serviço</h2></div>
+    <p class="hint">Pode escolher mais de um.</p>
+    <div class="servs" id="servs"></div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-h"><span class="n">2</span><h2 id="s2">Dia</h2></div>
+    <p class="mes" id="mes"></p>
+    <div class="dias" id="dias"></div>
+  </section>
+
+  <section class="step" aria-labelledby="s3">
+    <div class="step-h"><span class="n">3</span><h2 id="s3">Horário</h2></div>
+    <div class="horas" id="horas"></div>
+  </section>
+
+  <section class="step" aria-labelledby="s4">
+    <div class="step-h"><span class="n">4</span><h2 id="s4">Seus dados</h2></div>
+    <form id="form" autocomplete="on">
+      <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" placeholder="Ex.: Ana Paula" maxlength="60"></div>
+      <div class="campo"><label for="obs">Observação (opcional)</label><textarea id="obs" name="obs" maxlength="300" placeholder="Ex.: é a primeira vez, tenho alergia a..."></textarea></div>
+      <label class="lgpd" for="ok"><input type="checkbox" id="ok"> <span>Concordo em enviar meu nome e o pedido de horário pelo WhatsApp. <b>Este site não guarda nenhum dado</b>; as informações vão direto para a conversa com a Leh, só para confirmar o atendimento (LGPD).</span></label>
+    </form>
+  </section>
+
+  <section class="resumo" aria-live="polite">
+    <h2>Resumo</h2>
+    <div class="lin"><span>Serviço</span><b id="rS">—</b></div>
+    <div class="lin"><span>Dia</span><b id="rD">—</b></div>
+    <div class="lin"><span>Horário</span><b id="rH">—</b></div>
+    <div class="lin"><span>Duração</span><b id="rT">—</b></div>
+    <p class="aviso">O horário só fica garantido depois que a Leh responder confirmando.</p>
+  </section>
+
+  <footer>
+    <div id="rodape"></div>
+    <div>Site feito por Fcosta</div>
+  </footer>
+</div>
+
+<div class="barra"><div class="wrap">
+  <div class="falta" id="falta">Escolha o serviço</div>
+  <a class="btn" id="enviar" href="#" target="_blank" rel="noopener" aria-disabled="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></svg>
+    Agendar pelo WhatsApp
+  </a>
+</div></div>
+
+<script>
+/* ====== DADOS PARA EDITAR ======
+   whatsapp: número da Leh com 55 + DDD + número (só dígitos).
+   preco: deixe "" para não mostrar valor.
+   horarios: 0=domingo ... 6=sábado; [abre, fecha] em horas; null = fechado. */
+const CONFIG = {
+  whatsapp: "5511969524310",
+  instagram: "",
+  endereco: "",
+  intervalo: 30,
+  diasAFrente: 21,
+  horarios: {0:null, 1:[9,19], 2:[9,19], 3:[9,19], 4:[9,19], 5:[9,19], 6:[8,16]},
+  servicos: [
+    {nome:"Design de sobrancelhas", desc:"Limpeza e desenho no formato do seu rosto", min:30, preco:""},
+    {nome:"Design com henna", desc:"Desenho + henna para preencher falhas", min:45, preco:""},
+    {nome:"Brow lamination", desc:"Fios alinhados e penteados", min:60, preco:""},
+    {nome:"Micropigmentação fio a fio", desc:"Efeito natural, desenhado fio a fio", min:120, preco:""},
+    {nome:"Micropigmentação shadow", desc:"Efeito esfumado, tipo maquiagem", min:120, preco:""},
+    {nome:"Retoque de micropigmentação", desc:"De 30 a 60 dias após o procedimento", min:60, preco:""},
+    {nome:"Micropigmentação labial", desc:"Cor e contorno para os lábios", min:120, preco:""},
+    {nome:"Lash lifting", desc:"Curvatura natural dos cílios", min:60, preco:""},
+    {nome:"Depilação de buço", desc:"Com cera, rápida", min:15, preco:""}
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const DS = ["dom","seg","ter","qua","qui","sex","sáb"];
+const DSL = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+const MES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const st = {serv:new Set(), dia:null, hora:null};
+const icoCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+const pad = n => String(n).padStart(2,"0");
+const fmtMin = m => m < 60 ? m+" min" : Math.floor(m/60)+"h"+(m%60 ? pad(m%60) : "");
+const total = () => [...st.serv].reduce((s,i)=>s+CONFIG.servicos[i].min,0);
+
+function info(){
+  const el = $("info"), hs = CONFIG.horarios;
+  const abre = Object.values(hs).filter(Boolean);
+  el.innerHTML = '<span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'+
+    (hs[1]?`Seg a sex ${hs[1][0]}h–${hs[1][1]}h`:"")+(hs[6]?` · Sáb ${hs[6][0]}h–${hs[6][1]}h`:"")+'</span>';
+  if (CONFIG.endereco) el.innerHTML += '<a class="chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(CONFIG.endereco)+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Como chegar</a>';
+  if (CONFIG.instagram) el.innerHTML += '<a class="chip" target="_blank" rel="noopener" href="https://instagram.com/'+CONFIG.instagram.replace("@","")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/></svg>@'+CONFIG.instagram.replace("@","")+'</a>';
+  $("rodape").textContent = CONFIG.endereco || "";
+}
+
+function servicos(){
+  $("servs").innerHTML = CONFIG.servicos.map((s,i)=>
+    `<button type="button" class="serv" data-i="${i}" aria-pressed="false"><span class="box">${icoCheck}</span>
+     <span class="t"><b>${s.nome}</b><small>${s.desc} · ${fmtMin(s.min)}</small></span>${s.preco?`<span class="p">${s.preco}</span>`:""}</button>`).join("");
+  $("servs").onclick = e => {
+    const b = e.target.closest(".serv"); if(!b) return;
+    const i = +b.dataset.i;
+    st.serv.has(i) ? st.serv.delete(i) : st.serv.add(i);
+    b.setAttribute("aria-pressed", st.serv.has(i));
+    st.hora = null; horas(); atualiza();
+  };
+}
+
+function dias(){
+  const hoje = new Date(); hoje.setHours(0,0,0,0);
+  const lista = [];
+  for (let k=0; k<CONFIG.diasAFrente; k++){
+    const d = new Date(hoje); d.setDate(hoje.getDate()+k);
+    if (CONFIG.horarios[d.getDay()]) lista.push(d);
+  }
+  $("dias").innerHTML = lista.map(d=>`<button type="button" class="dia" data-t="${d.getTime()}" aria-pressed="false" aria-label="${DSL[d.getDay()]} ${d.getDate()} de ${MES[d.getMonth()]}"><span>${DS[d.getDay()]}</span><b>${d.getDate()}</b></button>`).join("");
+  $("mes").textContent = cap(MES[lista[0].getMonth()]) + (lista.at(-1).getMonth()!==lista[0].getMonth() ? " e "+MES[lista.at(-1).getMonth()] : "");
+  $("dias").onclick = e => {
+    const b = e.target.closest(".dia"); if(!b) return;
+    document.querySelectorAll(".dia").forEach(x=>x.setAttribute("aria-pressed", x===b));
+    st.dia = new Date(+b.dataset.t); st.hora = null; horas(); atualiza();
+  };
+}
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+
+function horas(){
+  const el = $("horas");
+  if (!st.dia){ el.innerHTML = '<p class="vazio">Escolha o dia para ver os horários.</p>'; return; }
+  const [abre, fecha] = CONFIG.horarios[st.dia.getDay()];
+  const dur = Math.max(total(), CONFIG.intervalo);
+  const agora = new Date(), limite = agora.getTime() + 60*60*1000;
+  const out = [];
+  for (let m = abre*60; m + dur <= fecha*60; m += CONFIG.intervalo){
+    const t = new Date(st.dia); t.setHours(0,m,0,0);
+    if (t.getTime() < limite) continue;
+    out.push(`${pad(Math.floor(m/60))}:${pad(m%60)}`);
+  }
+  el.innerHTML = out.length ? out.map(h=>`<button type="button" class="hora" aria-pressed="${h===st.hora}">${h}</button>`).join("")
+    : '<p class="vazio">Sem horários livres neste dia. Escolha outro.</p>';
+}
+$("horas").onclick = e => {
+  const b = e.target.closest(".hora"); if(!b) return;
+  document.querySelectorAll(".hora").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  st.hora = b.textContent; atualiza();
+};
+
+function atualiza(){
+  const nomes = [...st.serv].sort((a,b)=>a-b).map(i=>CONFIG.servicos[i].nome);
+  $("rS").textContent = nomes.join(", ") || "—";
+  $("rD").textContent = st.dia ? `${cap(DSL[st.dia.getDay()])}, ${pad(st.dia.getDate())}/${pad(st.dia.getMonth()+1)}` : "—";
+  $("rH").textContent = st.hora || "—";
+  $("rT").textContent = st.serv.size ? fmtMin(total()) : "—";
+  const nome = $("nome").value.trim(), ok = $("ok").checked;
+  const falta = !st.serv.size ? "Escolha o serviço" : !st.dia ? "Escolha o dia" : !st.hora ? "Escolha o horário"
+    : !nome ? "Escreva seu nome" : !ok ? "Marque a caixa de concordância" : "";
+  $("falta").textContent = falta || "Tudo pronto. Toque para enviar.";
+  const btn = $("enviar");
+  if (falta){ btn.setAttribute("aria-disabled","true"); btn.href = "#"; return; }
+  const obs = $("obs").value.trim();
+  const msg = `Olá, Leh! Gostaria de agendar:\n\n`+
+    `*Serviço:* ${nomes.join(", ")}\n*Dia:* ${$("rD").textContent}\n*Horário:* ${st.hora}\n*Nome:* ${nome}`+
+    (obs ? `\n*Observação:* ${obs}` : "") + `\n\nAguardo a confirmação. Obrigada!`;
+  btn.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  btn.setAttribute("aria-disabled","false");
+}
+$("enviar").addEventListener("click", e => { if ($("enviar").getAttribute("aria-disabled")==="true") e.preventDefault(); });
+$("form").addEventListener("submit", e => e.preventDefault());
+["nome","obs","ok"].forEach(id => $(id).addEventListener("input", atualiza));
+$("ok").addEventListener("change", atualiza);
+
+info(); servicos(); dias(); horas(); atualiza();
+</script>
+</body>
+</html>
