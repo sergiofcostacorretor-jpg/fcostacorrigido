@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0C0C0C">
+<title>Painel do corretor</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600&display=swap">
+<link rel="stylesheet" href="estilo.css?v=1">
+<script src="app.js?v=1" charset="utf-8"></script>
+</head>
+<body>
+<header class="topo" id="topo"></header>
+<main class="wrap secao">
+
+  <div id="tela-lista">
+    <div class="painel-topo">
+      <div><h2 style="margin:0" id="ola">Meus imóveis</h2><p class="sub" style="margin:4px 0 0" id="qtd"></p></div>
+      <button class="btn" id="novo">+ Colocar imóvel</button>
+    </div>
+    <p style="margin:0 0 6px;color:var(--txt2)">Link da sua vitrine (mande para os clientes):</p>
+    <div class="link-vitrine" id="meu-link"></div>
+    <p style="display:flex;gap:8px;flex-wrap:wrap;margin:-8px 0 24px">
+      <button class="btn linha peq" id="copiar">Copiar link</button>
+      <a class="btn linha peq" id="ver-vitrine" href="#">Ver minha vitrine</a>
+      <a class="btn zap peq" id="mandar-zap" target="_blank" rel="noopener">Mandar no WhatsApp</a>
+      <button class="btn peq" id="mandar-msg" style="background:#0084FF;border-color:#0084FF;color:#fff">Mandar no Messenger</button>
+    </p>
+    <div id="lista"></div>
+  </div>
+
+  <form class="caixa oculto" id="form" style="max-width:720px">
+    <h2 id="form-tit">Colocar imóvel</h2>
+    <div id="msg"></div>
+    <div class="duas">
+      <div class="campo"><label for="finalidade">É para</label>
+        <select id="finalidade"><option value="venda">Venda</option><option value="aluguel">Aluguel</option></select></div>
+      <div class="campo"><label for="tipo">Tipo</label>
+        <select id="tipo"><option>Casa</option><option>Sobrado</option><option>Apartamento</option><option>Terreno</option><option>Chácara</option><option>Comercial</option></select></div>
+    </div>
+    <div class="campo"><label for="titulo">Título curto</label><input id="titulo" required placeholder="Ex.: Sobrado com quintal"></div>
+    <div class="campo"><label for="preco">Preço (R$)</label><input id="preco" inputmode="numeric" required placeholder="Ex.: 350000"></div>
+    <div class="duas">
+      <div class="campo"><label for="bairro">Bairro</label><input id="bairro" required></div>
+      <div class="campo"><label for="cidade">Cidade</label><input id="cidade" value="São Paulo"></div>
+    </div>
+    <div class="tres">
+      <div class="campo"><label for="quartos">Quartos</label><input id="quartos" type="number" min="0" value="2"></div>
+      <div class="campo"><label for="banheiros">Banheiros</label><input id="banheiros" type="number" min="0" value="1"></div>
+      <div class="campo"><label for="vagas">Vagas</label><input id="vagas" type="number" min="0" value="1"></div>
+    </div>
+    <div class="campo"><label for="area">Área (m²)</label><input id="area" type="number" min="0"></div>
+    <div class="campo"><label for="descricao">Descrição</label><textarea id="descricao" placeholder="Conte o que o imóvel tem de bom"></textarea></div>
+    <div class="campo"><label for="fotos">Fotos (até 8, a primeira é a capa)</label>
+      <input id="fotos" type="file" accept="image/*" multiple>
+      <div class="fotos-prev" id="prev"></div></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn">Salvar imóvel</button>
+      <button type="button" class="btn linha" id="cancelar">Voltar</button>
+    </div>
+  </form>
+</main>
+<footer class="rodape" id="rodape"></footer>
+
+<script>
+const eu = BD.sessao();
+if(!eu || eu.tipo!=='corretor') { guardarVolta(); location.replace('entrar.html#cadastro-corretor'); }
+else {
+
+const link = new URL('corretor.html#' + eu.slug, location.href).href;
+document.getElementById('ola').textContent = 'Olá, ' + eu.nome.split(' ')[0];
+document.getElementById('meu-link').textContent = link;
+document.getElementById('ver-vitrine').href = link;
+document.getElementById('mandar-zap').href = 'https://wa.me/?text=' + encodeURIComponent('Veja meus imóveis: ' + link);
+document.getElementById('mandar-msg').onclick = async e=>{
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){ location.href = 'fb-messenger://share/?link=' + encodeURIComponent(link); return }
+  try{ await navigator.clipboard.writeText(link); recado('Link copiado. Cole no Messenger.') }catch(_){ recado('Copie o link acima e cole no Messenger.') }
+  window.open('https://www.messenger.com/','_blank','noopener');
+};
+document.getElementById('copiar').onclick = async e=>{
+  try{ await navigator.clipboard.writeText(link); e.target.textContent = 'Link copiado!' }catch(_){ const r = document.createRange(); r.selectNodeContents(document.getElementById('meu-link')); getSelection().removeAllRanges(); getSelection().addRange(r); e.target.textContent = 'Link selecionado: copie' }
+};
+
+let editando = null, fotos = [];
+const campos = ['finalidade','tipo','titulo','preco','bairro','cidade','quartos','banheiros','vagas','area','descricao'];
+
+function lista(){
+  const meus = BD.imoveis().filter(i=>i.corretorId===eu.id);
+  document.getElementById('qtd').textContent = meus.length + (meus.length==1?' imóvel no ar':' imóveis no ar');
+  document.getElementById('lista').innerHTML = meus.length ? meus.map(im=>`
+    <div class="linha-imovel">
+      <div class="mini" style="background-image:url('${esc((im.fotos||[])[0]||'')}')"></div>
+      <div class="txt"><b>${esc(im.titulo)}</b><span style="color:var(--ouro2)">${precoTexto(im)}</span><br><small style="color:var(--txt2)">${esc(im.bairro)}</small></div>
+      <div class="acoes">
+        <a class="btn linha peq" href="imovel.html#${encodeURIComponent(im.id)}">Ver</a>
+        <button class="btn linha peq" data-editar="${esc(im.id)}">Editar</button>
+        <button class="btn perigo peq" data-apagar="${esc(im.id)}">Tirar</button>
+      </div></div>`).join('')
+    : '<div class="vazio">Você ainda não colocou nenhum imóvel. Toque em <b>+ Colocar imóvel</b>.</div>';
+}
+function abrirForm(im){
+  editando = im || null; fotos = im ? [...(im.fotos||[])] : [];
+  document.getElementById('form-tit').textContent = im ? 'Editar imóvel' : 'Colocar imóvel';
+  document.getElementById('msg').innerHTML = '';
+  campos.forEach(c=>{ const el = document.getElementById(c); if(im) el.value = im[c] ?? ''; else if(el.tagName!=='SELECT' && !['cidade','quartos','banheiros','vagas'].includes(c)) el.value = '' });
+  desenharFotos();
+  document.getElementById('tela-lista').classList.add('oculto');
+  document.getElementById('form').classList.remove('oculto'); scrollTo(0,0);
+}
+function fecharForm(){ document.getElementById('form').classList.add('oculto'); document.getElementById('tela-lista').classList.remove('oculto'); lista() }
+function desenharFotos(){
+  document.getElementById('prev').innerHTML = fotos.map((f,i)=>`<div style="background-image:url('${esc(f)}')"><button type="button" data-tirafoto="${i}" aria-label="Tirar foto">×</button></div>`).join('');
+}
+/* diminui a foto para caber no aparelho (na versão final vai para o Cloudinary) */
+function reduzir(arq){
+  return new Promise((ok,erro)=>{
+    const img = new Image(), url = URL.createObjectURL(arq);
+    img.onload = ()=>{ const m = 1000, r = Math.min(1, m/Math.max(img.width,img.height));
+      const c = document.createElement('canvas'); c.width = img.width*r; c.height = img.height*r;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg',.7)) };
+    img.onerror = erro; img.src = url;
+  });
+}
+document.getElementById('fotos').onchange = async e=>{
+  for(const a of [...e.target.files].slice(0, 8-fotos.length)){ try{ fotos.push(await reduzir(a)) }catch(_){} }
+  e.target.value = ''; desenharFotos();
+};
+document.addEventListener('click', e=>{
+  const t = e.target;
+  if(t.dataset.tirafoto!==undefined){ fotos.splice(+t.dataset.tirafoto,1); desenharFotos() }
+  if(t.dataset.editar) abrirForm(BD.imoveis().find(i=>i.id===t.dataset.editar));
+  if(t.dataset.apagar){
+    if(t.dataset.certeza){ BD.apagarImovel(t.dataset.apagar); lista(); recado('Imóvel tirado da vitrine.') }
+    else { t.dataset.certeza = '1'; t.textContent = 'Confirmar?'; setTimeout(()=>{ if(t.isConnected){ delete t.dataset.certeza; t.textContent = 'Tirar' } }, 4000) }
+  }
+});
+document.getElementById('novo').onclick = ()=>abrirForm(null);
+document.getElementById('cancelar').onclick = fecharForm;
+document.getElementById('form').onsubmit = e=>{
+  e.preventDefault();
+  const im = { corretorId: eu.id, fotos };
+  if(editando) im.id = editando.id;
+  campos.forEach(c=>im[c] = document.getElementById(c).value.trim());
+  im.preco = Number(soNumeros(im.preco));
+  if(!im.preco){ document.getElementById('msg').innerHTML = '<div class="aviso erro">Coloque o preço só com números.</div>'; return }
+  if(!fotos.length){ document.getElementById('msg').innerHTML = '<div class="aviso erro">Coloque pelo menos uma foto.</div>'; return }
+  if(!BD.salvarImovel(im)){ document.getElementById('msg').innerHTML = '<div class="aviso erro">Não deu para salvar: a memória do aparelho encheu. Tire algumas fotos e tente de novo.</div>'; return }
+  fecharForm();
+};
+lista();
+}
+</script>
+</body>
+</html>
