@@ -611,7 +611,11 @@ function cfN(id,dir,e){
 function verImovel(id){
   var i=(typeof _todos!=='undefined'?_todos:[]).find(function(x){return x.id===id;})||{},sl=String(i.slug||'').replace(/^\/+|\/+$/g,'');
   var url=/^[a-z0-9-]+$/.test(sl)?'https://fcostacorretor.com/'+sl+'/':'https://fcostacorretor.com/imovel?id='+encodeURIComponent(id);
-  try{window.top.location.href=url;}catch(e){window.location.href=url;}
+  var ir=function(u){try{window.top.location.href=u;}catch(e){window.location.href=u;}};
+  /* página nova (slug) leva 1-2 min para entrar no ar depois de salvar: se ainda não existe, abre a página pelo ?id (já mostra fotos e vídeo) */
+  if(url.indexOf('/imovel?id=')>-1||!window.fetch)return ir(url);
+  var alt='https://fcostacorretor.com/imovel?id='+encodeURIComponent(id),feito=false,t=setTimeout(function(){if(!feito){feito=true;ir(url);}},2500);
+  fetch(url,{method:'HEAD',cache:'no-store'}).then(function(r){if(feito)return;feito=true;clearTimeout(t);ir(r.ok?url:alt);}).catch(function(){if(feito)return;feito=true;clearTimeout(t);ir(url);});
 }
 
 function abrirModal(id){
