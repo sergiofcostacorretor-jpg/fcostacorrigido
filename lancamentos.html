@@ -146,6 +146,7 @@ img{max-width:100%;display:block;}
 .lb-cnt{color:rgba(255,255,255,.5);font-size:.68rem;margin-top:7px;}
 .foot-mini{background:#0A0B0F;color:rgba(255,255,255,.5);text-align:center;padding:16px 20px;font-size:.68rem;}
 .foot-mini a{color:#A78340;}
+a.im-ver,a.modal-pag{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
 </style>
 <meta name="theme-color" content="#000000"/>
 <style id="tema-fcosta">
@@ -557,7 +558,7 @@ function render(lista){
         +'</div>'
         +'<div class="im-acoes">'
           +'<a class="im-wa" href="'+wa+'" target="_blank" onclick="event.stopPropagation()">💬 WhatsApp</a>'
-          +'<button class="im-ver" onclick="event.stopPropagation();verImovel(\''+i.id+'\')">Ver imóvel</button>'
+          +'<a class="im-ver" href="'+hrefImovel(i)+'" onclick="event.stopPropagation();event.preventDefault();verImovel(\''+i.id+'\')">Ver imóvel</a>'
         +'</div>'
       +'</div></article>';
   }).join('');
@@ -578,6 +579,8 @@ function cfN(id,dir,e){
    Passa o ID do Firebase na URL (?id=)
    O imovel.html lê o ?id= e exibe o imóvel certo
    ══════════════════════════════════════════════ */
+/* link de verdade (href) para o Google achar a página de cada imóvel */
+function hrefImovel(i){var sl=String((i&&i.slug)||'').replace(/^\/+|\/+$/g,'');return /^[a-z0-9-]+$/.test(sl)?'/'+sl+'/':'/imovel?id='+encodeURIComponent((i&&i.id)||'');}
 function verImovel(id){
   var i=(typeof _todos!=='undefined'?_todos:[]).find(function(x){return x.id===id;})||{},sl=String(i.slug||'').replace(/^\/+|\/+$/g,'');
   var url=/^[a-z0-9-]+$/.test(sl)?'https://fcostacorretor.com/'+sl+'/':'https://fcostacorretor.com/imovel?id='+encodeURIComponent(id);
@@ -617,7 +620,7 @@ function abrirModal(id){
       +(i.video?'<a href="'+esc(i.video)+'" target="_blank" style="display:inline-flex;align-items:center;gap:5px;color:#E53935;font-size:.72rem;font-weight:700;margin-bottom:9px;">▶️ Ver vídeo</a><br/>':'')
       +'<div class="modal-acoes">'
         +'<a class="modal-wa" href="'+wa+'" target="_blank">💬 Tenho interesse</a>'
-        +'<button class="modal-pag" onclick="verImovel(\''+i.id+'\')">📄 Ver imóvel completo</button>'
+        +'<a class="modal-pag" href="'+hrefImovel(i)+'" onclick="event.preventDefault();verImovel(\''+i.id+'\')">📄 Ver imóvel completo</a>'
         +(fs.length?'<button style="background:var(--escuro);color:#fff;font-weight:700;font-size:.74rem;padding:10px 12px;border-radius:10px;border:none;cursor:pointer;" onclick="lbAbrir(0)">🖼️ Galeria</button>':'')
       +'</div>'
     +'</div>';
