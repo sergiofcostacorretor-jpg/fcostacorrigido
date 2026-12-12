@@ -1374,6 +1374,32 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
   Object.keys(i).forEach(function(k){if(/^lanc(?!Autorizado)/.test(k))t.push(i[k]);});
   return t.filter(Boolean).join(' ');
  }
+ /* lê o texto de todas as páginas do site (sitemap + links da home), uma vez, quando a pessoa usa a busca */
+ var PAGS=[],lendo=false;
+ function caminho(u){try{var x=new URL(u,location.href);if(x.hostname.replace(/^www\./,'')!==location.hostname.replace(/^www\./,'')&&x.hostname.replace(/^www\./,'')!=='fcostacorretor.com')return '';var p=x.pathname;if(p==='/'||p==='/index.html'||/painel|contrato|secundario|certificado/i.test(p)||/\.(?!html$)[a-z0-9]{2,5}$/i.test(p))return '';return p+(p==='/imovel'?x.search:'');}catch(e){return '';}}
+ function lerPaginas(){
+  if(lendo)return;lendo=true;
+  fetch('/sitemap.xml').then(function(r){return r.ok?r.text():'';}).catch(function(){return '';}).then(function(x){
+   var fila=[],ja={};
+   function poeUrl(u){var p=caminho(u),k=norm(p);if(p&&!ja[k]&&fila.length<200){ja[k]=1;fila.push(p);}}
+   [].forEach.call(document.querySelectorAll('a[href]:not([rel~=nofollow])'),function(a){poeUrl(a.getAttribute('href'));});
+   (x.match(/<loc>[^<]+/g)||[]).forEach(function(l){poeUrl(l.slice(5).trim());});
+   function prox(){
+    var p=fila.shift();if(!p)return;
+    fetch(p).then(function(r){return r.ok?r.text():'';}).then(function(t){
+     if(!t)return;
+     var d=new DOMParser().parseFromString(t,'text/html');
+     [].forEach.call(d.querySelectorAll('script,style,noscript,nav,header,footer,.vend'),function(n){n.remove();});
+     var h=d.querySelector('h1'),m=d.querySelector('meta[name=description]');
+     PAGS.push({href:p,nome:((h&&h.textContent)||d.title||p).replace(/\s+/g,' ').trim(),texto:[d.title,m&&m.content,d.body&&d.body.textContent,p].join(' ')});
+     clearTimeout(lerPaginas.t);lerPaginas.t=setTimeout(atualiza,300);
+    }).catch(nulo).then(prox);
+   }
+   for(var n=0;n<5;n++)prox();
+  });
+ }
+ function atualiza(){var q=document.getElementById('bQ').value;if(!document.getElementById('bRes').hidden)mostraRes(document.getElementById('bRes'),q,true);if(EX.q)mostraRes(document.getElementById('exOutros'),EX.q,false);}
+
  function outros(q){
   var g={},ja={};
   function add(grupo,nome,texto,href,alvo){var k=grupo+'|'+(href||nome);if(!nome||ja[k]||!acha(nome+' '+texto,q))return;ja[k]=1;(g[grupo]=g[grupo]||[]).push({nome:nome,href:href,alvo:alvo});}
@@ -1388,6 +1414,10 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
   PANF.forEach(function(p){add('Panfletos',titulo(p.titulo),textoImovel(p)+' panfleto','/panfletos');});
   todos('#hcGrade .hc-c',function(n){var h=n.querySelector('h3');add('Novidades',h?h.textContent:'',n.textContent,null,n);});
   todos('#tvRow .tv-c',function(n){var h=n.querySelector('h3');add('Vídeos',h?h.textContent:'',n.textContent+' video tour',null,n);});
+  PAGS.forEach(function(p){
+   var k=norm(p.href),repetido=Object.keys(g).some(function(n){return g[n].some(function(r){return r.href&&norm(r.href)===k;});})||TODOS.some(function(i){return norm(linkImovel(i))===k;});
+   if(!repetido)add('Outras páginas do site',p.nome,p.texto,p.href);
+  });
   return g;
  }
  function mostraRes(box,q,comImoveis){
@@ -1401,7 +1431,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
   }
   Object.keys(g).forEach(function(n){
    box.appendChild(el('h4',null,n));
-   g[n].slice(0,6).forEach(function(r){
+   g[n].slice(0,n==='Outras páginas do site'?30:8).forEach(function(r){
     var a=el('a',null,r.nome);if(r.sub)a.appendChild(el('small',null,r.sub));
     if(r.href)a.href=r.href;else{a.tabIndex=0;a.onclick=function(){if(r.alvo.tagName==='DETAILS'){r.alvo.open=true;r.alvo.scrollIntoView({block:'center'});}else r.alvo.click();};a.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();a.click();}};}
     box.appendChild(a);
@@ -1459,10 +1489,16 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
  var bcat='todos';
  document.querySelector('.bx-tabs').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;bcat=x.getAttribute('data-bcat');this.querySelectorAll('button').forEach(function(y){y.classList.toggle('on',y===x);});precos(bcat);mostraRes(bres,bq.value,true);});
  var bq=document.getElementById('bQ'),bres=document.getElementById('bRes');
- bq.addEventListener('input',function(){mostraRes(bres,bq.value,true);});
+ var espera;
+ bq.addEventListener('focus',lerPaginas);
+ bq.addEventListener('input',function(){
+  lerPaginas();mostraRes(bres,bq.value,true);
+  /* o catálogo filtra enquanto digita */
+  clearTimeout(espera);espera=setTimeout(function(){EX.q=bq.value.trim();EX.cat=bcat;EX.lim=9;sinc();desenha();},300);
+ });
  bq.addEventListener('keydown',function(e){if(e.key==='Escape')bres.hidden=true;});
  document.getElementById('busca').addEventListener('submit',function(e){
-  e.preventDefault();
+  e.preventDefault();clearTimeout(espera);
   EX.q=bq.value.trim();bres.hidden=true;EX.cat=bcat;EX.tipo=document.getElementById('bTipo').value;EX.local=document.getElementById('bLocal').value;EX.max=+document.getElementById('bPreco').value||0;EX.lim=9;
   sinc();desenha();document.getElementById('imoveis').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  });
