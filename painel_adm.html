@@ -1774,7 +1774,7 @@ function publicarSite(auto){
 var n=0,t=setInterval(function(){n++;
  var app=document.getElementById('app');
  var pronto=app&&app.style.display==='block'&&((typeof _todos!=='undefined'&&_todos.length)||n>24);
- if(!pronto){if(n>240)clearInterval(t);return;}
+ if(!pronto){if(n>3600)clearInterval(t);return;}
  clearInterval(t);
  novoImovel();
  setTimeout(function(){
@@ -1782,6 +1782,11 @@ var n=0,t=setInterval(function(){n++;
   set('f-titulo',q.get('titulo'));
   var st=q.get('status');if(['venda','aluguel','lancamento'].indexOf(st)>-1){document.getElementById('f-status').value=st;onStatusChange();}
   set('f-preco',q.get('preco'));set('f-bairro',q.get('bairro'));set('f-cidade',q.get('cidade'));
+  set('f-area',q.get('area'));set('f-quartos',q.get('quartos'));set('f-vagas',q.get('vagas'));set('f-descricao',q.get('descricao'));
+  /* fotos já enviadas para a Cloudinary pelo Tour (separadas do ebook da construtora) */
+  var fs=(q.get('fotos')||'').split('|').filter(function(u){return /^https:\/\/res\.cloudinary\.com\//i.test(u);});
+  if(fs.length){_fotosEx=_fotosEx.concat(fs).slice(0,30);renderFotos();toast(fs.length+' foto(s) do Tour anexada(s). Confira os dados e toque em Salvar.');}
+  try{atuPrev();}catch(e){}
   var v=q.get('video')||'';
   if(/^https:\/\//i.test(v)){document.getElementById('f-tourmp4').value=v;mostrarTour(v);toast('Vídeo do tour anexado. Confira os dados e toque em Salvar.');}
  },350);
