@@ -842,18 +842,18 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
     <div class="ref-tl-wrap" id="ref-tl"></div>
   </div>
   <div class="seo-box fechado" id="seo-box">
-    <div class="seo-hdr" style="cursor:pointer" onclick="document.getElementById('seo-box').classList.toggle('fechado')" title="Abrir/fechar"><div class="seo-ic">🔍</div><span class="seo-tit">SEO - Previa Google</span><span class="seo-live">Ao vivo</span><span style="margin-left:auto;font-size:.7rem;opacity:.6">▾ abrir</span></div>
+    <div class="seo-hdr" style="cursor:pointer" onclick="document.getElementById('seo-box').classList.toggle('fechado')" title="Abrir/fechar"><div class="seo-ic">🔍</div><span class="seo-tit">Como pode aparecer no Google</span><span class="seo-live">Prévia</span><span style="margin-left:auto;font-size:.7rem;opacity:.6">▾ abrir</span></div>
     <div class="slug-row"><span class="slug-prefix">fcostacorretor.com/</span><span class="slug-val" id="seo-slug-disp">-</span><button class="slug-copy" onclick="copiarSeoUrl()">Copiar URL</button></div>
     <div class="gp-prev"><div class="gp-bar"><div class="gp-fav">F</div><span class="gp-url">fcostacorretor.com - <span id="gp-slug">-</span></span></div><div class="gp-title" id="gp-title">Titulo SEO...</div><div class="gp-desc" id="gp-desc">Descricao...</div><div class="gp-chars"><span class="gpc gwarn" id="gpc-t">Titulo: 0</span><span class="gpc gwarn" id="gpc-d">Desc: 0</span></div></div>
-    <div class="seo-fields"><div class="seo-field"><label>Titulo SEO (30-60 chars, termina com | FCosta Corretor)</label><input type="text" id="seo-t" maxlength="70" placeholder="Gerado automaticamente..." oninput="seoTManual()"/></div><div class="seo-field"><label>Meta Descricao (140-160 chars)</label><textarea id="seo-d" maxlength="160" placeholder="Gerada automaticamente..." oninput="seoDManual()"></textarea></div></div>
-    <div class="slug-btns" style="margin:0 0 12px;"><button type="button" class="slug-cbtn" onclick="seoRegerar()">↻ Regerar título e descrição</button></div><div class="hcopy-panel"><div class="hcopy-tit">Copiar dados de SEO</div><div class="hcopy-row"><span class="hcopy-lbl">Slug</span><div class="hcopy-val" id="hc-slug">-</div><button class="hcopy-btn" onclick="hcopy('hc-slug')">Copiar</button></div><div class="hcopy-row"><span class="hcopy-lbl">Titulo</span><div class="hcopy-val" id="hc-title">-</div><button class="hcopy-btn" onclick="hcopy('hc-title')">Copiar</button></div><div class="hcopy-row"><span class="hcopy-lbl">Descricao</span><div class="hcopy-val" id="hc-desc">-</div><button class="hcopy-btn" onclick="hcopy('hc-desc')">Copiar</button></div></div>
+    <div class="seo-fields"><div class="seo-field"><label>Título no Google (até 60 letras)</label><input type="text" id="seo-t" maxlength="60" placeholder="Gerado automaticamente..." oninput="seoTManual()"/></div><div class="seo-field"><label>Descrição no Google (140 a 160 letras)</label><textarea id="seo-d" maxlength="160" placeholder="Gerada automaticamente..." oninput="seoDManual()"></textarea></div></div>
+    <div class="slug-btns" style="margin:0 0 12px;"><button type="button" class="slug-cbtn" onclick="seoRegerar()">↻ Criar título e descrição automáticos</button></div><details class="hcopy-panel"><summary class="hcopy-tit" style="cursor:pointer">Copiar dados de SEO</summary><div class="hcopy-row"><span class="hcopy-lbl">Slug</span><div class="hcopy-val" id="hc-slug">-</div><button class="hcopy-btn" onclick="hcopy('hc-slug')">Copiar</button></div><div class="hcopy-row"><span class="hcopy-lbl">Titulo</span><div class="hcopy-val" id="hc-title">-</div><button class="hcopy-btn" onclick="hcopy('hc-title')">Copiar</button></div><div class="hcopy-row"><span class="hcopy-lbl">Descricao</span><div class="hcopy-val" id="hc-desc">-</div><button class="hcopy-btn" onclick="hcopy('hc-desc')">Copiar</button></div></details>
   </div>
   <div class="slug-box" id="slug-box">
     <div class="slug-box-lbl">Slug da pagina (editavel)</div>
     <div class="slug-inp-row"><span class="slug-dom">fcostacorretor.com</span><input type="text" id="slug-inp" oninput="onSlugManual()" placeholder="/comprar-apartamento-bairro-fcv001" autocomplete="off" spellcheck="false"/></div>
     <div class="slug-prev-url" id="slug-url"></div>
     <div class="slug-dup" id="slug-dup">Este slug ja esta em uso!</div>
-    <div class="slug-btns"><button class="slug-cbtn" onclick="regen()">Regenerar</button><button class="slug-cbtn" onclick="copiarSlug()">Copiar URL</button></div>
+    <div class="slug-btns"><button class="slug-cbtn" onclick="regen()">↻ Criar endereço automático</button><button class="slug-cbtn" onclick="copiarSlug()">Copiar URL</button></div>
   </div>
   <div class="fcard">
     <div class="fgrid">
@@ -1061,9 +1061,20 @@ var sb=supabase.createClient(SB_URL,SB_KEY);
 /* Endereço do Publicador (CONFIRMAR) */
 var PUB_URL='https://serfico21-arch.github.io/central_fcosta/publicacao.html';
 var CLD_NAME='dm0egn0ks',CLD_PRESET='fcosta_imoveis';
+/* Envio seguro: cole aqui o endereço do seu assinador (assinador-cloudinary.js publicado no Cloudflare).
+   Vazio = envio antigo, sem assinatura. */
+var ASSINADOR_URL='';
+function cldAssinatura(){
+  if(!ASSINADOR_URL)return Promise.resolve({upload_preset:CLD_PRESET});
+  if(!auth.currentUser)return Promise.reject(new Error('Faça login no painel novamente'));
+  return auth.currentUser.getIdToken().then(function(t){return fetch(ASSINADOR_URL,{method:'POST',headers:{Authorization:'Bearer '+t}});})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.erro||'assinador');return j;});});
+}
 function cldUp(blob){
-  var fd=new FormData();fd.append('file',blob);fd.append('upload_preset',CLD_PRESET);
-  return fetch('https://api.cloudinary.com/v1_1/'+CLD_NAME+'/image/upload',{method:'POST',body:fd}).then(function(r){return r.json();}).then(function(j){
+  return cldAssinatura().then(function(campos){
+    var fd=new FormData();fd.append('file',blob);Object.keys(campos).forEach(function(k){fd.append(k,campos[k]);});
+    return fetch('https://api.cloudinary.com/v1_1/'+CLD_NAME+'/image/upload',{method:'POST',body:fd});
+  }).then(function(r){return r.json();}).then(function(j){
     if(!j||!j.secure_url)throw new Error((j&&j.error&&j.error.message)||'cloudinary');
     return j.secure_url;
   });
@@ -1205,8 +1216,10 @@ function usarProximo(){var st=document.getElementById('f-status').value;if(!st)r
 function updateSlugUI(){var slugInp=document.getElementById('slug-inp').value||'';_slugAtual=slugInp?'https://fcostacorretor.com'+slugInp:'';var urlEl=document.getElementById('slug-url');urlEl.innerHTML=slugInp?'URL: <strong>https://fcostacorretor.com'+slugInp+'</strong>':'';document.getElementById('slug-dup').style.display=(slugInp&&slugDup(slugInp))?'block':'none';}
 function atuSlug(){var box=document.getElementById('slug-box'),inp=document.getElementById('slug-inp'),slug=gerarSlugAuto();if(_slugManual){var st=document.getElementById('f-status').value,nc=document.getElementById('f-numcod').value.trim();if(st&&nc){var _cod=(SG[st]||'FCV')+nc.padStart(3,'0');if((inp.value||'').toLowerCase().indexOf(_cod.toLowerCase())===-1)_slugManual=false;}}if(_slugManual){updateSlugUI();return;}if(slug){_slugAtual='https://fcostacorretor.com'+slug;box.style.display='block';inp.value=slug;}else{_slugAtual='';box.style.display='none';inp.value='';}updateSlugUI();}
 function onSlugManual(){_slugManual=true;document.getElementById('slug-box').style.display='block';updateSlugUI();seoAtualizar();}
-function regen(){_slugManual=false;var slug=gerarSlugAuto();document.getElementById('slug-inp').value=slug||'';_slugAtual=slug?'https://fcostacorretor.com'+slug:'';document.getElementById('slug-box').style.display='block';updateSlugUI();seoAtualizar();if(slug)toast('Slug: '+slug);else toast('Preencha Status e Bairro','warn');}
-function seoAtualizar(){var st=document.getElementById('f-status').value,seoBox=document.getElementById('seo-box');if(!st){seoBox.style.display='none';return;}seoBox.style.display='block';var titulo=document.getElementById('f-titulo').value.trim(),tipo=getTipoReal(),bairro=document.getElementById('f-bairro').value.trim(),preco=document.getElementById('f-preco').value.trim(),area=document.getElementById('f-area').value.trim(),quartos=document.getElementById('f-quartos').value;var slug=document.getElementById('slug-inp').value||gerarSlugAuto()||'',slugClean=slug.replace(/^\//,'');document.getElementById('seo-slug-disp').textContent=slugClean||'-';document.getElementById('gp-slug').textContent=slugClean||'-';document.getElementById('hc-slug').textContent=slugClean;var isNovo=!document.getElementById('f-id').value,numcod=document.getElementById('f-numcod').value.trim()||(st&&isNovo?proxNum(st):'001'),sigla=SG[st]||'FCV',codAtual=sigla+numcod;var _sd=seoDados();_sd.cod=codAtual;if(!_seoTM){var seoT=seoGerarT(_sd);document.getElementById('seo-t').value=seoT;document.getElementById('gp-title').textContent=seoT;document.getElementById('hc-title').textContent=seoT;gpcLbl('gpc-t',seoT.length,30,60,'Titulo');}if(!_seoDM){var seoD=seoGerarD(_sd);document.getElementById('seo-d').value=seoD;document.getElementById('gp-desc').textContent=seoD;document.getElementById('hc-desc').textContent=seoD;gpcLbl('gpc-d',seoD.length,140,160,'Desc');}}
+function regen(){var slug=gerarSlugAuto(),id=document.getElementById('f-id').value,atual=(_todos.find(function(x){return x.id===id;})||{}).slug;if(atual&&slug&&slug!==atual&&!confirm('Este imóvel já tem um endereço salvo. Se trocar, links já divulgados podem parar de funcionar. Trocar mesmo assim?'))return;_slugManual=false;document.getElementById('slug-inp').value=slug||'';_slugAtual=slug?'https://fcostacorretor.com'+slug:'';document.getElementById('slug-box').style.display='block';updateSlugUI();seoAtualizar();if(slug)toast('Slug: '+slug);else toast('Preencha Status e Bairro','warn');}
+function seoAtualizar(){var st=document.getElementById('f-status').value,seoBox=document.getElementById('seo-box');if(!st){seoBox.style.display='none';return;}seoBox.style.display='block';var titulo=document.getElementById('f-titulo').value.trim(),tipo=getTipoReal(),bairro=document.getElementById('f-bairro').value.trim(),preco=document.getElementById('f-preco').value.trim(),area=document.getElementById('f-area').value.trim(),quartos=document.getElementById('f-quartos').value;var slug=document.getElementById('slug-inp').value||gerarSlugAuto()||'',slugClean=slug.replace(/^\//,'');document.getElementById('seo-slug-disp').textContent=slugClean||'-';document.getElementById('gp-slug').textContent=slugClean||'-';document.getElementById('hc-slug').textContent=slugClean;var isNovo=!document.getElementById('f-id').value,numcod=document.getElementById('f-numcod').value.trim()||(st&&isNovo?proxNum(st):'001'),sigla=SG[st]||'FCV',codAtual=sigla+numcod;var _sd=seoDados();_sd.cod=codAtual;if(!_seoTM)document.getElementById('seo-t').value=seoGerarT(_sd);if(!_seoDM)document.getElementById('seo-d').value=seoGerarD(_sd);seoPrevia();}
+/* a prévia e o quadro "Copiar dados de SEO" mostram sempre o que está nos campos, que é o que será salvo */
+function seoPrevia(){var t=document.getElementById('seo-t').value,d=document.getElementById('seo-d').value;document.getElementById('gp-title').textContent=t||'-';document.getElementById('hc-title').textContent=t;gpcLbl('gpc-t',t.length,30,60,'Titulo');document.getElementById('gp-desc').textContent=d||'-';document.getElementById('hc-desc').textContent=d;gpcLbl('gpc-d',d.length,140,160,'Desc');}
 function seoTManual(){_seoTM=true;var v=document.getElementById('seo-t').value;document.getElementById('gp-title').textContent=v||'-';document.getElementById('hc-title').textContent=v;gpcLbl('gpc-t',v.length,30,60,'Titulo');}
 function seoDManual(){_seoDM=true;var v=document.getElementById('seo-d').value;document.getElementById('gp-desc').textContent=v||'-';document.getElementById('hc-desc').textContent=v;gpcLbl('gpc-d',v.length,140,160,'Desc');}
 function gpcLbl(id,n,min,max,lbl){var el=document.getElementById(id);if(!el)return;el.textContent=lbl+': '+n+'/'+max;el.className='gpc '+(n>max?'gerr':n>=min?'gok':'gwarn');}
@@ -1297,7 +1310,7 @@ function seoGerarD(d){
   extras.forEach(function(x){if(t.length+x.length<=SEO_MAX_D)t+=x;});
   return t;
 }
-function seoRegerar(){_seoTM=false;_seoDM=false;seoAtualizar();toast('Título e descrição regerados. Clique em Salvar Imovel para gravar.');}
+function seoRegerar(){if((_seoTM||_seoDM)&&!confirm('Trocar o título e a descrição atuais pelos automáticos?'))return;_seoTM=false;_seoDM=false;seoAtualizar();toast('Pronto. Clique em Salvar Imovel para gravar.');}
 
 function setSalvando(sim){_salvando=sim;var btn=document.getElementById('btn-salvar'),txt=document.getElementById('btn-s-txt');if(!btn)return;if(sim){btn.classList.add('saving');btn.disabled=true;if(txt)txt.textContent='Salvando...';}else{btn.classList.remove('saving');btn.disabled=false;if(txt)txt.textContent='Salvar Imovel';}}
 function mostrarErrSalv(msg){var b=document.getElementById('salv-err');document.getElementById('salv-err-msg').textContent=msg;b.classList.add('on');b.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(function(){b.classList.remove('on');},8000);}
