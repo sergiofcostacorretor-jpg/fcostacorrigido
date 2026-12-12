@@ -1254,10 +1254,11 @@ function seoCidade(c){c=String(c||'').replace(/\s*[-–—\/]\s*[A-Za-z]{2}\.?\s
 function seoCorta(u,max){if(u.length<=max)return u;var c=u.slice(0,max+1),sp=c.lastIndexOf(' ');c=(sp>max*0.5)?c.slice(0,sp):c.slice(0,max);return c.replace(/[\s,;:–—-]+$/,'');}
 function seoAjusta(ops,max){var l=ops.filter(Boolean);for(var k=0;k<l.length;k++){if(l[k].length<=max)return l[k];}return l.length?seoCorta(l[l.length-1],max):'';}
 function seoTipo(t){return({Chacara:'Chácara',Galpao:'Galpão',Sitio:'Sítio'})[t]||t;}
+function seoBairro(b){b=String(b||'').trim();if(!b||b!==b.toUpperCase()||b===b.toLowerCase())return b;var peq={de:1,da:1,do:1,das:1,dos:1,e:1};return b.toLowerCase().split(/\s+/).map(function(w,k){return(k&&peq[w])?w:w.charAt(0).toUpperCase()+w.slice(1);}).join(' ');}
 function seoNomeLimpo(t){return String(t||'').replace(/\*+/g,'').replace(/\s*[–—-]\s*(Ref\.?:?\s*)?FC[VALP]\s*\d+\s*$/i,'').replace(/\s+/g,' ').trim();}
 function seoDados(){
   var st=document.getElementById('f-status').value;
-  var d={st:st,titulo:document.getElementById('f-titulo').value.trim(),tipo:seoTipo(getTipoReal()),bairro:document.getElementById('f-bairro').value.trim(),cidade:seoCidade(document.getElementById('f-cidade').value),preco:document.getElementById('f-preco').value.trim(),area:document.getElementById('f-area').value.trim(),quartos:parseInt(document.getElementById('f-quartos').value)||0,cod:''};
+  var d={st:st,titulo:document.getElementById('f-titulo').value.trim(),tipo:seoTipo(getTipoReal()),bairro:seoBairro(document.getElementById('f-bairro').value),cidade:seoCidade(document.getElementById('f-cidade').value),preco:document.getElementById('f-preco').value.trim(),area:document.getElementById('f-area').value.trim(),quartos:parseInt(document.getElementById('f-quartos').value)||0,banheiros:parseInt(document.getElementById('f-banheiros').value)||0,vagas:parseInt(document.getElementById('f-vagas').value)||0,cod:''};
   if(st==='lancamento'){var f=fclColetar('lancamento');d.fcl={nome:f.lancNome||'',construtora:f.lancConstrutora||'',estagio:f.lancEstagio||'',entrega:f.lancEntrega||'',apartir:f.lancAPartir||''};}
   return d;
 }
@@ -1298,11 +1299,14 @@ function seoGerarD(d){
     var chave=(d.bairro||d.cidade||'').toLowerCase(),jaTem=!d.tipo&&nl&&chave&&nl.toLowerCase().indexOf(chave)>-1;
     base=(d.tipo?d.tipo+' '+stTxt:(nl||'Imóvel '+stTxt))+((local&&!jaTem)?' em '+local:'');
     if(d.quartos)opts.push(', '+d.quartos+(d.quartos>1?' quartos':' quarto'));
+    if(d.banheiros)opts.push(', '+d.banheiros+(d.banheiros>1?' banheiros':' banheiro'));
+    if(d.vagas)opts.push(', '+d.vagas+(d.vagas>1?' vagas':' vaga'));
     if(d.area)opts.push(', '+(/^\d+([.,]\d+)?$/.test(d.area)?d.area+' m²':d.area));
     if(preco)opts.push(', R$ '+preco);
   }
   var cta='Fale com o corretor no WhatsApp.',extras=[];
   if(d.st==='venda'||d.st==='lancamento')extras.push(' Simule o financiamento.');
+  if(d.cod)extras.push(' Cód. '+d.cod+'.');
   extras.push(' CRECI-SP 294791-F.');
   var t='';
   for(var n=opts.length;n>=0;n--){t=base+opts.slice(0,n).join('')+'. '+cta;if(t.length<=SEO_MAX_D)break;}
