@@ -474,6 +474,22 @@ img{max-width:100%;display:block;}
 .fcp-prog{font-size:.7rem;color:#CE93D8;margin-top:8px;display:none;}
 .fcp-info-box{background:rgba(123,31,162,.12);border:1.5px solid rgba(171,71,188,.35);border-radius:10px;padding:12px 15px;margin-bottom:14px;font-size:.72rem;color:#E1BEE7;line-height:1.7;display:none;}
 .fcp-info-box.on{display:block;}
+/* Lançamento (FCL): caixa de dados, alerta amarelo e selos */
+#fcl-box{grid-column:1/-1;display:none;border:1.5px solid rgba(214,178,102,.45);background:rgba(214,178,102,.06);border-radius:14px;padding:16px;margin-bottom:6px;}
+#fcl-box.on{display:block;}
+.fcl-alerta{background:#FFF3CD;border:2px solid #E0A800;border-left-width:7px;border-radius:10px;padding:13px 15px;margin-bottom:14px;font-size:.78rem;line-height:1.6;color:#4A3500;font-weight:500;}
+.fcl-alerta strong{color:#2B1D00;}
+.fcl-tit{font-size:.82rem;font-weight:700;color:#F2DCA4;margin-bottom:12px;}
+.fcl-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.fcl-grid .full{grid-column:1/-1;}
+.fcl-sinal{display:none;margin-top:12px;font-size:.74rem;line-height:1.6;border-radius:8px;padding:9px 12px;}
+.fcl-sinal.ok{display:block;background:rgba(36,163,84,.15);border:1px solid rgba(36,163,84,.45);color:#CAFCE0;}
+.fcl-sinal.pend{display:block;background:rgba(224,168,0,.14);border:1px solid rgba(224,168,0,.55);color:#FFE49A;}
+.fcl-info{font-size:.68rem;color:var(--sec);margin:3px 0 4px;line-height:1.6;}
+.fcl-chip{display:inline-block;margin-top:3px;font-size:.58rem;font-weight:700;padding:2px 8px;border-radius:999px;}
+.fcl-chip.ok{background:rgba(36,163,84,.18);color:#CAFCE0;border:1px solid rgba(36,163,84,.4);}
+.fcl-chip.pend{background:rgba(224,168,0,.16);color:#FFE49A;border:1px solid rgba(224,168,0,.5);}
+@media(max-width:600px){.fcl-grid{grid-template-columns:1fr;}}
 .fcp-empty{text-align:center;padding:30px;color:rgba(206,147,216,.35);font-size:.78rem;}
 .fcp-empty span{font-size:2.5rem;display:block;margin-bottom:8px;opacity:.3;}
 @media(max-width:860px){.stats{grid-template-columns:repeat(3,1fr);}.ref-thead,.ref-linha{grid-template-columns:80px 1fr 100px 80px 50px 70px;}.fixas-grid{grid-template-columns:repeat(2,1fr);}.pag-fgrid{grid-template-columns:1fr;}}
@@ -829,8 +845,8 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
     <div class="seo-hdr" style="cursor:pointer" onclick="document.getElementById('seo-box').classList.toggle('fechado')" title="Abrir/fechar"><div class="seo-ic">🔍</div><span class="seo-tit">SEO - Previa Google</span><span class="seo-live">Ao vivo</span><span style="margin-left:auto;font-size:.7rem;opacity:.6">▾ abrir</span></div>
     <div class="slug-row"><span class="slug-prefix">fcostacorretor.com/</span><span class="slug-val" id="seo-slug-disp">-</span><button class="slug-copy" onclick="copiarSeoUrl()">Copiar URL</button></div>
     <div class="gp-prev"><div class="gp-bar"><div class="gp-fav">F</div><span class="gp-url">fcostacorretor.com - <span id="gp-slug">-</span></span></div><div class="gp-title" id="gp-title">Titulo SEO...</div><div class="gp-desc" id="gp-desc">Descricao...</div><div class="gp-chars"><span class="gpc gwarn" id="gpc-t">Titulo: 0</span><span class="gpc gwarn" id="gpc-d">Desc: 0</span></div></div>
-    <div class="seo-fields"><div class="seo-field"><label>Titulo SEO (50-70 chars)</label><input type="text" id="seo-t" maxlength="70" placeholder="Gerado automaticamente..." oninput="seoTManual()"/></div><div class="seo-field"><label>Meta Descricao (120-160 chars)</label><textarea id="seo-d" maxlength="160" placeholder="Gerada automaticamente..." oninput="seoDManual()"></textarea></div></div>
-    <div class="hcopy-panel"><div class="hcopy-tit">Copiar dados de SEO</div><div class="hcopy-row"><span class="hcopy-lbl">Slug</span><div class="hcopy-val" id="hc-slug">-</div><button class="hcopy-btn" onclick="hcopy('hc-slug')">Copiar</button></div><div class="hcopy-row"><span class="hcopy-lbl">Titulo</span><div class="hcopy-val" id="hc-title">-</div><button class="hcopy-btn" onclick="hcopy('hc-title')">Copiar</button></div><div class="hcopy-row"><span class="hcopy-lbl">Descricao</span><div class="hcopy-val" id="hc-desc">-</div><button class="hcopy-btn" onclick="hcopy('hc-desc')">Copiar</button></div></div>
+    <div class="seo-fields"><div class="seo-field"><label>Titulo SEO (30-60 chars, termina com | FCosta Corretor)</label><input type="text" id="seo-t" maxlength="70" placeholder="Gerado automaticamente..." oninput="seoTManual()"/></div><div class="seo-field"><label>Meta Descricao (140-160 chars)</label><textarea id="seo-d" maxlength="160" placeholder="Gerada automaticamente..." oninput="seoDManual()"></textarea></div></div>
+    <div class="slug-btns" style="margin:0 0 12px;"><button type="button" class="slug-cbtn" onclick="seoRegerar()">↻ Regerar título e descrição</button></div><div class="hcopy-panel"><div class="hcopy-tit">Copiar dados de SEO</div><div class="hcopy-row"><span class="hcopy-lbl">Slug</span><div class="hcopy-val" id="hc-slug">-</div><button class="hcopy-btn" onclick="hcopy('hc-slug')">Copiar</button></div><div class="hcopy-row"><span class="hcopy-lbl">Titulo</span><div class="hcopy-val" id="hc-title">-</div><button class="hcopy-btn" onclick="hcopy('hc-title')">Copiar</button></div><div class="hcopy-row"><span class="hcopy-lbl">Descricao</span><div class="hcopy-val" id="hc-desc">-</div><button class="hcopy-btn" onclick="hcopy('hc-desc')">Copiar</button></div></div>
   </div>
   <div class="slug-box" id="slug-box">
     <div class="slug-box-lbl">Slug da pagina (editavel)</div>
@@ -854,6 +870,23 @@ body{background:radial-gradient(1200px 600px at 100% -10%,rgba(214,178,102,.07),
       <div class="fg"><label>Bairro</label><input type="text" id="f-bairro" placeholder="Ex: Itaim Paulista" oninput="atuPrev()"/></div>
       <div class="fg"><label>Cidade / UF</label><input type="text" id="f-cidade" value="Sao Paulo - SP"/></div>
       <div class="fg full"><label>Endereco Completo</label><input type="text" id="f-endereco" placeholder="Ex: Rua das Flores, 123"/></div>
+      <div class="fg full" id="fcl-box">
+        <div class="fcl-alerta" role="alert">⚠️ <strong>Atenção: propaganda de lançamento.</strong> Pela Lei de Incorporações (Lei 4.591/64), a propaganda de empreendimento em construção costuma exigir o <strong>número do registro de incorporação</strong> (com cartório e data), e o material usado (fotos, plantas, textos e valores) precisa estar <strong>autorizado pela construtora</strong>. Peça esses dados à construtora antes de publicar. Este aviso é um lembrete e não substitui orientação jurídica: confirme com a construtora ou com um advogado.</div>
+        <div class="fcl-tit">🏗️ Dados do lançamento (FCL)</div>
+        <div class="fcl-grid">
+          <div class="fg"><label>Nome do empreendimento *</label><input type="text" id="fl-nome" placeholder="Ex: Metrôcasa Guaianazes" oninput="atuPrev()"/></div>
+          <div class="fg"><label>Construtora / incorporadora *</label><input type="text" id="fl-construtora" placeholder="Ex: Metrôcasa" oninput="atuPrev()"/></div>
+          <div class="fg"><label>Região *</label><select id="fl-regiao"><option value="">Selecione...</option><option>Zona Leste</option><option>Centro</option><option>Zona Norte</option><option>Zona Sul</option><option>Zona Oeste</option><option>Grande São Paulo</option><option>Alto Tietê</option><option>Litoral</option><option>Outra</option></select></div>
+          <div class="fg"><label>Fase da obra</label><select id="fl-estagio" onchange="atuPrev();fclSinal()"><option value="">Selecione...</option><option value="lancamento">Lançamento</option><option value="em_obras">Em obras</option><option value="pronto">Pronto para morar</option></select></div>
+          <div class="fg"><label>Previsão de entrega</label><input type="text" id="fl-entrega" placeholder="Ex: 12/2028" oninput="atuPrev()"/></div>
+          <div class="fg"><label>Valor a partir de (R$)</label><input type="text" id="fl-apartir" placeholder="Ex: 189.000" oninput="atuPrev()"/></div>
+          <div class="fg full"><label>Metragens e tipologias</label><textarea id="fl-tipologias" placeholder="Ex: Apartamentos de 24 a 25 m², 1 dormitório, com e sem vaga"></textarea></div>
+          <div class="fg full"><label>Condições de entrada e parcelas</label><textarea id="fl-condicoes" placeholder="Ex: Entrada facilitada em parcelas, financiamento bancário..."></textarea></div>
+          <div class="fg full"><label>Nº do registro de incorporação (com cartório e data)</label><input type="text" id="fl-registro" placeholder="Copie exatamente como está no material da construtora" oninput="fclSinal()"/></div>
+          <div class="fg"><label>Material autorizado pela construtora?</label><select id="fl-autorizado" onchange="fclSinal()"><option value="">Selecione...</option><option value="sim">Sim, autorizado</option><option value="nao">Ainda não</option></select></div>
+        </div>
+        <div class="fcl-sinal" id="fl-sinal"></div>
+      </div>
       <div class="fg full"><label>Descricao</label><textarea id="f-descricao" placeholder="Descreva o imovel..." oninput="atuPrev()"></textarea></div>
       <div class="fg full"><label>🎬 Vídeo do imóvel (MP4 do gerador de tour)</label><input type="hidden" id="f-tourmp4"/><div id="tour-area" class="upload-area" onclick="document.getElementById('inp-tour').click()"><input type="file" id="inp-tour" accept="video/mp4,video/*" onchange="onTourMp4(event)"/><div style="font-size:1.8rem;">🧭</div><p>Clique para subir o MP4 do tour</p><p style="font-size:.6rem;margin-top:3px;opacity:.55;">Único vídeo do imóvel no site. Máximo 50 MB</p></div><div class="prog" id="tour-prog">Enviando tour...</div><div id="tour-prev" style="display:none;margin-top:10px;border-radius:10px;overflow:hidden;border:2px solid rgba(214,178,102,.4);position:relative;background:#000;"><video id="tour-player" controls playsinline preload="metadata" style="width:100%;max-height:360px;display:block;"></video><button type="button" onclick="limparTourMp4()" style="position:absolute;top:6px;right:6px;background:rgba(160,21,21,.85);border:none;color:#fff;border-radius:6px;padding:4px 9px;font-size:.65rem;cursor:pointer;z-index:2;">Remover</button></div></div>
       <div class="fcp-info-box full" id="fcp-info-box">Modo Panfleto (FCP) - Preencha titulo, bairro e publicacao. Faca upload do arquivo abaixo.</div>
@@ -1122,7 +1155,7 @@ document.getElementById('cdel-bg').addEventListener('click',function(e){if(e.tar
 function closeDel(){document.getElementById('cdel-bg').classList.remove('on');}
 function pedirDel(id,nome,cb){document.getElementById('cdel-nome').textContent=nome;document.getElementById('cdel-bg').classList.add('on');var btn=document.getElementById('cdel-ok'),novo=btn.cloneNode(true);btn.parentNode.replaceChild(novo,btn);novo.onclick=function(){closeDel();if(cb)cb(id);};}
 function filtrar(){avisoFotosLista();var b=(document.getElementById('busca').value||'').toLowerCase(),s=document.getElementById('filtro-s').value;var validos=_todos.filter(function(i){return i._del!==true&&i._excluido!==true;});var filtrado=validos.filter(function(i){var txt=[i.titulo,i.bairro,i.tipo,getCod(i)].filter(Boolean).join(' ').toLowerCase();return(!b||txt.includes(b))&&(!s||i.status===s);});renderFcp();var semFcp=filtrado.filter(function(i){return i.status!=='panfleto';});render(semFcp);var sep=document.getElementById('lista-sep');if(sep){var temFcp=validos.some(function(i){return i.status==='panfleto';});sep.style.display=(temFcp&&semFcp.length&&!s)?'':'none';}}
-function render(lista){var g=document.getElementById('lista');if(!lista.length){g.innerHTML='<div class="loading"><p>Nenhum imovel encontrado.</p></div>';return;}var ord=lista.slice().sort(function(a,b){var ordem={'FCV':1,'FCA':2,'FCL':3,'FCP':4};var sa=SG[a.status]||'FCV',sb=SG[b.status]||'FCV';if(sa!==sb)return(ordem[sa]||9)-(ordem[sb]||9);var na=parseInt((a.codigo||'').replace(/[^0-9]/g,''))||parseInt(a.numeroCodigo)||0;var nb=parseInt((b.codigo||'').replace(/[^0-9]/g,''))||parseInt(b.numeroCodigo)||0;return na-nb;});g.innerHTML=ord.map(function(i){var fs=getFotos(i),f0=i.fotoDestaque||fs[0]||'';var c=getCod(i);var nomeA=(i.titulo||c).replace(/"/g,'&quot;').replace(/'/g,'&#39;');var urlInd='https://fcostacorretor.com/imovel?id='+i.id;var urlCat=PAG_LINKS[i.status]||'https://fcostacorretor.com/comprar';var lblCat=PAG_LABELS[i.status]||'Ver listagem';var urlSlug=i.slug?'https://fcostacorretor.com'+i.slug:'';return'<div class="icard"><div class="icard-img"><div class="icard-rbadge"><span class="icard-cod '+codCls(i.status)+'">'+esc(c)+'</span><div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;"><span class="icard-sbadge '+stCls(i.status)+'">'+esc(ST_LABEL[i.status]||i.status)+'</span>'+(i.destaque?'<span style="font-size:.44rem;color:var(--ouro);font-weight:800;">DESTAQUE</span>':'')+'</div></div>'+(f0?'<img src="'+esc(f0)+'" loading="lazy"/>':'<div class="ph">🏠</div>')+(i.status==='vendido'?'<span class="icard-vendido">Vendido</span>':'')+'<span class="icard-sbadge '+(i.publicado===false?'pub-nao':'pub-sim')+'" style="position:absolute;bottom:6px;right:6px;font-size:.5rem;padding:3px 8px;border-radius:6px;">'+(i.publicado===false?'Oculto':'Pub.')+'</span></div><div class="icard-body"><div class="icard-nome">'+esc(i.titulo||'Sem titulo')+'</div><div class="icard-local">'+esc([i.bairro,i.cidade].filter(Boolean).join(' - '))+'</div>'+(i.preco?'<div class="icard-preco">R$ '+esc(i.preco)+'</div>':'')+'<div class="icard-meta">'+(i.tipo?'<span class="icard-meta-item">'+esc(i.tipo)+'</span>':'')+(i.area?'<span class="icard-meta-item">'+esc(i.area)+'m2</span>':'')+(i.quartos?'<span class="icard-meta-item">'+esc(i.quartos)+' qts</span>':'')+(i.vagas?'<span class="icard-meta-item">'+esc(i.vagas)+' vaga'+(i.vagas>1?'s':'')+'</span>':'')+'</div><div class="icard-fotos"><span>'+fs.length+'</span> foto'+(fs.length!==1?'s':'')+'</div><div class="icard-links"><a class="icard-link" href="'+urlCat+'" target="_blank" rel="noopener"><span class="icard-link-lbl">LISTA</span>'+esc(lblCat)+' →</a>'+(urlSlug?'<a class="icard-link" href="'+urlSlug+'" target="_blank" rel="noopener"><span class="icard-link-lbl">SLUG</span>Pagina '+esc(c)+' (slug) →</a>':'')+'<a class="icard-link" href="'+urlInd+'" target="_blank" rel="noopener"><span class="icard-link-lbl">ID</span>Pagina '+esc(c)+' (?id) →</a></div><div class="icard-acts"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="'+PUB_URL+'?id='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">📣 Publicar</a><button class="btn bwarn" data-action="editar" data-id="'+i.id+'">Editar</button><button class="btn bdel" data-action="excluir" data-id="'+i.id+'" data-nome="'+nomeA+'">Excluir</button></div></div></div>';}).join('');}
+function render(lista){var g=document.getElementById('lista');if(!lista.length){g.innerHTML='<div class="loading"><p>Nenhum imovel encontrado.</p></div>';return;}var ord=lista.slice().sort(function(a,b){var ordem={'FCV':1,'FCA':2,'FCL':3,'FCP':4};var sa=SG[a.status]||'FCV',sb=SG[b.status]||'FCV';if(sa!==sb)return(ordem[sa]||9)-(ordem[sb]||9);var na=parseInt((a.codigo||'').replace(/[^0-9]/g,''))||parseInt(a.numeroCodigo)||0;var nb=parseInt((b.codigo||'').replace(/[^0-9]/g,''))||parseInt(b.numeroCodigo)||0;return na-nb;});g.innerHTML=ord.map(function(i){var fs=getFotos(i),f0=i.fotoDestaque||fs[0]||'';var c=getCod(i);var nomeA=(i.titulo||c).replace(/"/g,'&quot;').replace(/'/g,'&#39;');var urlInd='https://fcostacorretor.com/imovel?id='+i.id;var urlCat=PAG_LINKS[i.status]||'https://fcostacorretor.com/comprar';var lblCat=PAG_LABELS[i.status]||'Ver listagem';var urlSlug=i.slug?'https://fcostacorretor.com'+i.slug:'';return'<div class="icard"><div class="icard-img"><div class="icard-rbadge"><span class="icard-cod '+codCls(i.status)+'">'+esc(c)+'</span><div style="display:flex;flex-direction:column;align-items:flex-end;gap:3px;"><span class="icard-sbadge '+stCls(i.status)+'">'+esc(ST_LABEL[i.status]||i.status)+'</span>'+(i.destaque?'<span style="font-size:.44rem;color:var(--ouro);font-weight:800;">DESTAQUE</span>':'')+'</div></div>'+(f0?'<img src="'+esc(f0)+'" loading="lazy"/>':'<div class="ph">🏠</div>')+(i.status==='vendido'?'<span class="icard-vendido">Vendido</span>':'')+'<span class="icard-sbadge '+(i.publicado===false?'pub-nao':'pub-sim')+'" style="position:absolute;bottom:6px;right:6px;font-size:.5rem;padding:3px 8px;border-radius:6px;">'+(i.publicado===false?'Oculto':'Pub.')+'</span></div><div class="icard-body"><div class="icard-nome">'+esc(i.titulo||'Sem titulo')+'</div><div class="icard-local">'+esc([i.bairro,i.cidade].filter(Boolean).join(' - '))+'</div>'+fclCardInfo(i)+(i.preco?'<div class="icard-preco">R$ '+esc(i.preco)+'</div>':'')+'<div class="icard-meta">'+(i.tipo?'<span class="icard-meta-item">'+esc(i.tipo)+'</span>':'')+(i.area?'<span class="icard-meta-item">'+esc(i.area)+'m2</span>':'')+(i.quartos?'<span class="icard-meta-item">'+esc(i.quartos)+' qts</span>':'')+(i.vagas?'<span class="icard-meta-item">'+esc(i.vagas)+' vaga'+(i.vagas>1?'s':'')+'</span>':'')+'</div><div class="icard-fotos"><span>'+fs.length+'</span> foto'+(fs.length!==1?'s':'')+'</div><div class="icard-links"><a class="icard-link" href="'+urlCat+'" target="_blank" rel="noopener"><span class="icard-link-lbl">LISTA</span>'+esc(lblCat)+' →</a>'+(urlSlug?'<a class="icard-link" href="'+urlSlug+'" target="_blank" rel="noopener"><span class="icard-link-lbl">SLUG</span>Pagina '+esc(c)+' (slug) →</a>':'')+'<a class="icard-link" href="'+urlInd+'" target="_blank" rel="noopener"><span class="icard-link-lbl">ID</span>Pagina '+esc(c)+' (?id) →</a></div><div class="icard-acts"><a class="btn" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center" href="'+PUB_URL+'?id='+encodeURIComponent(i.id)+'" target="_blank" rel="noopener">📣 Publicar</a><button class="btn bwarn" data-action="editar" data-id="'+i.id+'">Editar</button><button class="btn bdel" data-action="excluir" data-id="'+i.id+'" data-nome="'+nomeA+'">Excluir</button></div></div></div>';}).join('');}
 document.getElementById('lista').addEventListener('click',function(e){var btn=e.target.closest('[data-action]');if(!btn)return;e.stopPropagation();var action=btn.dataset.action,id=btn.dataset.id,nome=btn.dataset.nome||id;if(action==='editar')editarImovel(id);else if(action==='excluir')pedirDelImovel(id,nome);});
 </script>
 <script>
@@ -1171,16 +1204,99 @@ function updateSlugUI(){var slugInp=document.getElementById('slug-inp').value||'
 function atuSlug(){var box=document.getElementById('slug-box'),inp=document.getElementById('slug-inp'),slug=gerarSlugAuto();if(_slugManual){var st=document.getElementById('f-status').value,nc=document.getElementById('f-numcod').value.trim();if(st&&nc){var _cod=(SG[st]||'FCV')+nc.padStart(3,'0');if((inp.value||'').toLowerCase().indexOf(_cod.toLowerCase())===-1)_slugManual=false;}}if(_slugManual){updateSlugUI();return;}if(slug){_slugAtual='https://fcostacorretor.com'+slug;box.style.display='block';inp.value=slug;}else{_slugAtual='';box.style.display='none';inp.value='';}updateSlugUI();}
 function onSlugManual(){_slugManual=true;document.getElementById('slug-box').style.display='block';updateSlugUI();seoAtualizar();}
 function regen(){_slugManual=false;var slug=gerarSlugAuto();document.getElementById('slug-inp').value=slug||'';_slugAtual=slug?'https://fcostacorretor.com'+slug:'';document.getElementById('slug-box').style.display='block';updateSlugUI();seoAtualizar();if(slug)toast('Slug: '+slug);else toast('Preencha Status e Bairro','warn');}
-function seoAtualizar(){var st=document.getElementById('f-status').value,seoBox=document.getElementById('seo-box');if(!st){seoBox.style.display='none';return;}seoBox.style.display='block';var titulo=document.getElementById('f-titulo').value.trim(),tipo=getTipoReal(),bairro=document.getElementById('f-bairro').value.trim(),preco=document.getElementById('f-preco').value.trim(),area=document.getElementById('f-area').value.trim(),quartos=document.getElementById('f-quartos').value;var slug=document.getElementById('slug-inp').value||gerarSlugAuto()||'',slugClean=slug.replace(/^\//,'');document.getElementById('seo-slug-disp').textContent=slugClean||'-';document.getElementById('gp-slug').textContent=slugClean||'-';document.getElementById('hc-slug').textContent=slugClean;var isNovo=!document.getElementById('f-id').value,numcod=document.getElementById('f-numcod').value.trim()||(st&&isNovo?proxNum(st):'001'),sigla=SG[st]||'FCV',codAtual=sigla+numcod;if(!_seoTM){var stLbl={venda:'à Venda',aluguel:'para Alugar',lancamento:'Lançamento',panfleto:'Panfleto',vendido:'Vendido'}[st]||'',seoT='';if(tipo&&bairro)seoT=tipo+' '+stLbl+' em '+bairro+(preco?' R$ '+preco:'')+(area?' '+area+'m²':'')+' | '+codAtual+' FCosta SP';else if(titulo)seoT=titulo+' | '+codAtual+' FCosta - Zona Leste SP';else seoT=codAtual+' - Imovel na Zona Leste SP | FCosta Corretor';if(seoT.length>70)seoT=seoT.slice(0,67)+'...';document.getElementById('seo-t').value=seoT;document.getElementById('gp-title').textContent=seoT;document.getElementById('hc-title').textContent=seoT;gpcLbl('gpc-t',seoT.length,50,70,'Titulo');}if(!_seoDM){var stTxt={venda:'à venda',aluguel:'para alugar',lancamento:'em lançamento',panfleto:'disponivel',vendido:'vendido'}[st]||'disponivel',seoD='';if(tipo&&bairro)seoD=codAtual+' '+tipo+' '+stTxt+' em '+bairro+(quartos?' com '+quartos+' quarto'+(quartos>1?'s':''):'')+(area?', '+area+'m²':'')+(preco?', R$ '+preco:'')+'. Corretor Sérgio Costa CRECI-SP 294791-F, Zona Leste SP.';else if(titulo)seoD=codAtual+' '+titulo+' - Zona Leste SP. FCosta Corretor, CRECI-SP 294791-F.';else seoD=codAtual+' - Imovel na Zona Leste SP. FCosta Corretor - CRECI-SP 294791-F.';if(seoD.length>160)seoD=seoD.slice(0,157)+'...';document.getElementById('seo-d').value=seoD;document.getElementById('gp-desc').textContent=seoD;document.getElementById('hc-desc').textContent=seoD;gpcLbl('gpc-d',seoD.length,120,160,'Desc');}}
-function seoTManual(){_seoTM=true;var v=document.getElementById('seo-t').value;document.getElementById('gp-title').textContent=v||'-';document.getElementById('hc-title').textContent=v;gpcLbl('gpc-t',v.length,50,70,'Titulo');}
-function seoDManual(){_seoDM=true;var v=document.getElementById('seo-d').value;document.getElementById('gp-desc').textContent=v||'-';document.getElementById('hc-desc').textContent=v;gpcLbl('gpc-d',v.length,120,160,'Desc');}
+function seoAtualizar(){var st=document.getElementById('f-status').value,seoBox=document.getElementById('seo-box');if(!st){seoBox.style.display='none';return;}seoBox.style.display='block';var titulo=document.getElementById('f-titulo').value.trim(),tipo=getTipoReal(),bairro=document.getElementById('f-bairro').value.trim(),preco=document.getElementById('f-preco').value.trim(),area=document.getElementById('f-area').value.trim(),quartos=document.getElementById('f-quartos').value;var slug=document.getElementById('slug-inp').value||gerarSlugAuto()||'',slugClean=slug.replace(/^\//,'');document.getElementById('seo-slug-disp').textContent=slugClean||'-';document.getElementById('gp-slug').textContent=slugClean||'-';document.getElementById('hc-slug').textContent=slugClean;var isNovo=!document.getElementById('f-id').value,numcod=document.getElementById('f-numcod').value.trim()||(st&&isNovo?proxNum(st):'001'),sigla=SG[st]||'FCV',codAtual=sigla+numcod;var _sd=seoDados();_sd.cod=codAtual;if(!_seoTM){var seoT=seoGerarT(_sd);document.getElementById('seo-t').value=seoT;document.getElementById('gp-title').textContent=seoT;document.getElementById('hc-title').textContent=seoT;gpcLbl('gpc-t',seoT.length,30,60,'Titulo');}if(!_seoDM){var seoD=seoGerarD(_sd);document.getElementById('seo-d').value=seoD;document.getElementById('gp-desc').textContent=seoD;document.getElementById('hc-desc').textContent=seoD;gpcLbl('gpc-d',seoD.length,140,160,'Desc');}}
+function seoTManual(){_seoTM=true;var v=document.getElementById('seo-t').value;document.getElementById('gp-title').textContent=v||'-';document.getElementById('hc-title').textContent=v;gpcLbl('gpc-t',v.length,30,60,'Titulo');}
+function seoDManual(){_seoDM=true;var v=document.getElementById('seo-d').value;document.getElementById('gp-desc').textContent=v||'-';document.getElementById('hc-desc').textContent=v;gpcLbl('gpc-d',v.length,140,160,'Desc');}
 function gpcLbl(id,n,min,max,lbl){var el=document.getElementById(id);if(!el)return;el.textContent=lbl+': '+n+'/'+max;el.className='gpc '+(n>max?'gerr':n>=min?'gok':'gwarn');}
-function onStatusChange(){var s=document.getElementById('f-status').value,id=document.getElementById('f-id').value;if(!id){var nc0=document.getElementById('f-numcod');if(s){nc0.value=proxNum(s);_numAuto=true;var nh0=document.getElementById('numcod-hint');if(nh0)nh0.textContent='Automatico: proximo numero livre de '+(SG[s]||'FCV')+'. Se trocar, o painel avisa se ja existe.';}else{nc0.value='';_numAuto=false;}}esconderDup();atuRefPainel(s,id);atuPrev();renderDestino();var isFcp=(s==='panfleto');var ib=document.getElementById('fcp-info-box');if(ib)ib.classList.toggle('on',isFcp);var ub=document.getElementById('fcp-upload-bloco');if(ub)ub.style.display=isFcp?'flex':'none';var fb=document.getElementById('fotos-bloco');if(fb)fb.style.display=isFcp?'none':'';['f-area','f-quartos','f-banheiros','f-vagas','f-endereco','f-tipo','f-preco','f-tourmp4'].forEach(function(fid){var field=document.getElementById(fid);if(!field)return;var wrap=field.closest('.fg');if(wrap)wrap.style.display=isFcp?'none':'';});var ow=document.getElementById('outro-wrap');if(ow&&isFcp)ow.style.display='none';}
+function onStatusChange(){var s=document.getElementById('f-status').value,id=document.getElementById('f-id').value;if(!id){var nc0=document.getElementById('f-numcod');if(s){nc0.value=proxNum(s);_numAuto=true;var nh0=document.getElementById('numcod-hint');if(nh0)nh0.textContent='Automatico: proximo numero livre de '+(SG[s]||'FCV')+'. Se trocar, o painel avisa se ja existe.';}else{nc0.value='';_numAuto=false;}}esconderDup();atuRefPainel(s,id);atuPrev();renderDestino();fclAtualizar();var isFcp=(s==='panfleto');var ib=document.getElementById('fcp-info-box');if(ib)ib.classList.toggle('on',isFcp);var ub=document.getElementById('fcp-upload-bloco');if(ub)ub.style.display=isFcp?'flex':'none';var fb=document.getElementById('fotos-bloco');if(fb)fb.style.display=isFcp?'none':'';['f-area','f-quartos','f-banheiros','f-vagas','f-endereco','f-tipo','f-preco','f-tourmp4'].forEach(function(fid){var field=document.getElementById(fid);if(!field)return;var wrap=field.closest('.fg');if(wrap)wrap.style.display=isFcp?'none':'';});var ow=document.getElementById('outro-wrap');if(ow&&isFcp)ow.style.display='none';}
 function onNumCod(){_numAuto=false;var id=document.getElementById('f-id').value;esconderDup();_slugManual=false;atuPrev();var st=document.getElementById('f-status').value,nc=document.getElementById('f-numcod').value.trim();if(!st||!nc)return;var np=nc.padStart(3,'0'),conf=verDup(st,np,id);if(conf){var sig=SG[st]||'FCV';mostrarDup(sig+np,conf.titulo||'Sem titulo',sig+proxNum(st));document.getElementById('f-numcod').style.borderColor='rgba(255,50,50,.8)';}else{document.getElementById('f-numcod').style.borderColor='rgba(105,240,174,.5)';setTimeout(function(){document.getElementById('f-numcod').style.borderColor='';},2000);}atuRefPainel(st,id);}
 function atuPrev(){atuRefPainel(document.getElementById('f-status').value,document.getElementById('f-id').value);atuSlug();seoAtualizar();}
 function limpar(){['f-titulo','f-status','f-numcod','f-tipo','f-tipo-outro','f-preco','f-area','f-quartos','f-banheiros','f-vagas','f-bairro','f-endereco','f-descricao','f-id','slug-inp','seo-t','seo-d'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});document.getElementById('f-cidade').value='Sao Paulo - SP';document.getElementById('f-publicado').value='true';document.getElementById('f-destaque').value='false';document.getElementById('f-tipo').value='';document.getElementById('outro-wrap').style.display='none';_fotosEx=[];_bookEx=[];_bookMod=false;renderBook();_slugManual=false;_seoTM=false;_seoDM=false;document.getElementById('fotos-prev').innerHTML='';document.getElementById('drag-hint').style.display='none';document.getElementById('slug-box').style.display='none';document.getElementById('seo-box').style.display='none';document.getElementById('ref-master').style.display='none';document.getElementById('salv-err').classList.remove('on');esconderDup();document.getElementById('form-h').textContent='Adicionar Novo Imovel';document.getElementById('f-numcod').style.borderColor='';document.getElementById('f-numcod').readOnly=false;document.getElementById('f-numcod').style.opacity='';document.getElementById('f-numcod').style.cursor='';var nh=document.getElementById('numcod-hint');if(nh)nh.textContent='Deixe em branco = proximo disponivel';var ok=document.getElementById('salv-ok');if(ok)ok.style.display='none';var _t=document.getElementById('f-tourmp4');if(_t){_t.value='';mostrarTour('');}var fu=document.getElementById('fcp-url');if(fu)fu.value='';var ft=document.getElementById('fcp-tipo-arq');if(ft)ft.value='';var fp=document.getElementById('fcp-arq-prev');if(fp)fp.classList.remove('on');var fprog=document.getElementById('fcp-prog');if(fprog)fprog.style.display='none';var fib=document.getElementById('fcp-info-box');if(fib)fib.classList.remove('on');var fub=document.getElementById('fcp-upload-bloco');if(fub)fub.style.display='none';var fb=document.getElementById('fotos-bloco');if(fb)fb.style.display='';['f-area','f-quartos','f-banheiros','f-vagas','f-endereco','f-tipo','f-preco','f-tourmp4'].forEach(function(fid){var field=document.getElementById(fid);if(!field)return;var wrap=field.closest('.fg');if(wrap)wrap.style.display='';});}
 function novoImovel(){limpar();goTab('adicionar',document.querySelector('[data-p=adicionar]'));setTimeout(function(){var el=document.getElementById('f-titulo');if(el)el.focus();},150);window.scrollTo({top:0,behavior:'smooth'});}
-function editarImovel(id){var im=_todos.find(function(x){return x.id===id;});if(!im){toast('Imovel nao encontrado!',true);return;}limpar();document.getElementById('form-h').textContent='Editando: '+(im.titulo||id);document.getElementById('f-id').value=id;document.getElementById('f-titulo').value=im.titulo||'';document.getElementById('f-status').value=im.status||'';onStatusChange();document.getElementById('f-numcod').value=im.numeroCodigo||'';document.getElementById('f-numcod').readOnly=false;document.getElementById('f-numcod').style.opacity='1';document.getElementById('f-numcod').style.cursor='';var nh=document.getElementById('numcod-hint');if(nh)nh.textContent='Pode alterar - duplicidade verificada ao salvar';carregarTipo(im.tipo||'');['preco','area','quartos','banheiros','vagas','bairro','cidade','endereco','descricao'].forEach(function(k){var el=document.getElementById('f-'+k);if(el)el.value=im[k]||'';});document.getElementById('f-destaque').value=im.destaque?'true':'false';document.getElementById('f-publicado').value=im.publicado===false?'false':'true';var _codEsp=(SG[im.status]||'FCV')+String(im.numeroCodigo||'').padStart(3,'0');var _slugOk=im.slug&&im.slug.toLowerCase().indexOf(_codEsp.toLowerCase())!==-1;if(_slugOk){document.getElementById('slug-inp').value=im.slug;_slugManual=true;}else{document.getElementById('slug-inp').value='';_slugManual=false;}if(im.seoTitle){document.getElementById('seo-t').value=im.seoTitle;_seoTM=true;}if(im.seoDesc){document.getElementById('seo-d').value=im.seoDesc;_seoDM=true;}_fotosEx=getFotos(im);renderFotos();_bookEx=bookDe(im);_bookMod=false;renderBook();atuPrev();if(im.status==='panfleto'&&im.panfletoUrl){var fu=document.getElementById('fcp-url');if(fu)fu.value=im.panfletoUrl;var ft=document.getElementById('fcp-tipo-arq');if(ft)ft.value=im.panfletoTipo||'imagem';var isPdf=(im.panfletoTipo||'')==='pdf';var fic=document.getElementById('fcp-arq-ic');if(fic)fic.textContent=isPdf?'📄':'🖼️';var fn=document.getElementById('fcp-arq-nome');if(fn)fn.textContent=isPdf?'Panfleto PDF':'Imagem do panfleto';var fp=document.getElementById('fcp-arq-prev');if(fp)fp.classList.add('on');}var _vid=im.tourMp4||im.videoMp4||'';if(_vid){document.getElementById('f-tourmp4').value=_vid;mostrarTour(_vid);}goTab('adicionar',document.querySelector('[data-p=adicionar]'));window.scrollTo({top:0,behavior:'smooth'});}
+function editarImovel(id){var im=_todos.find(function(x){return x.id===id;});if(!im){toast('Imovel nao encontrado!',true);return;}limpar();document.getElementById('form-h').textContent='Editando: '+(im.titulo||id);document.getElementById('f-id').value=id;document.getElementById('f-titulo').value=im.titulo||'';document.getElementById('f-status').value=im.status||'';onStatusChange();document.getElementById('f-numcod').value=im.numeroCodigo||'';document.getElementById('f-numcod').readOnly=false;document.getElementById('f-numcod').style.opacity='1';document.getElementById('f-numcod').style.cursor='';var nh=document.getElementById('numcod-hint');if(nh)nh.textContent='Pode alterar - duplicidade verificada ao salvar';carregarTipo(im.tipo||'');['preco','area','quartos','banheiros','vagas','bairro','cidade','endereco','descricao'].forEach(function(k){var el=document.getElementById('f-'+k);if(el)el.value=im[k]||'';});document.getElementById('f-destaque').value=im.destaque?'true':'false';fclPreencher(im);document.getElementById('f-publicado').value=im.publicado===false?'false':'true';var _codEsp=(SG[im.status]||'FCV')+String(im.numeroCodigo||'').padStart(3,'0');var _slugOk=im.slug&&im.slug.toLowerCase().indexOf(_codEsp.toLowerCase())!==-1;if(_slugOk){document.getElementById('slug-inp').value=im.slug;_slugManual=true;}else{document.getElementById('slug-inp').value='';_slugManual=false;}var _seT=im.seoTitle||im.seoTitulo,_seD=im.seoDesc||im.seoDescricao;if(_seT){document.getElementById('seo-t').value=_seT;_seoTM=true;}if(_seD){document.getElementById('seo-d').value=_seD;_seoDM=true;}_fotosEx=getFotos(im);renderFotos();_bookEx=bookDe(im);_bookMod=false;renderBook();atuPrev();if(im.status==='panfleto'&&im.panfletoUrl){var fu=document.getElementById('fcp-url');if(fu)fu.value=im.panfletoUrl;var ft=document.getElementById('fcp-tipo-arq');if(ft)ft.value=im.panfletoTipo||'imagem';var isPdf=(im.panfletoTipo||'')==='pdf';var fic=document.getElementById('fcp-arq-ic');if(fic)fic.textContent=isPdf?'📄':'🖼️';var fn=document.getElementById('fcp-arq-nome');if(fn)fn.textContent=isPdf?'Panfleto PDF':'Imagem do panfleto';var fp=document.getElementById('fcp-arq-prev');if(fp)fp.classList.add('on');}var _vid=im.tourMp4||im.videoMp4||'';if(_vid){document.getElementById('f-tourmp4').value=_vid;mostrarTour(_vid);}goTab('adicionar',document.querySelector('[data-p=adicionar]'));window.scrollTo({top:0,behavior:'smooth'});}
+/* ===== Lançamento (FCL): campos, alerta da Lei 4.591/64 e trava ao publicar ===== */
+var FCL_CAMPOS={lancNome:'fl-nome',lancConstrutora:'fl-construtora',lancRegiao:'fl-regiao',lancEstagio:'fl-estagio',lancEntrega:'fl-entrega',lancAPartir:'fl-apartir',lancTipologias:'fl-tipologias',lancCondicoes:'fl-condicoes',lancRegistro:'fl-registro',lancAutorizado:'fl-autorizado'};
+var FCL_ESTAGIO={lancamento:'Lançamento',em_obras:'Em obras',pronto:'Pronto para morar'};
+function fclVal(id){var el=document.getElementById(id);return el?String(el.value||'').trim():'';}
+function fclPendencias(){var p=[];if(fclVal('fl-estagio')!=='pronto'&&!fclVal('fl-registro'))p.push('Falta o nº do registro de incorporação (com cartório e data).');if(fclVal('fl-autorizado')!=='sim')p.push('Material ainda não marcado como autorizado pela construtora.');return p;}
+function fclSinal(){var el=document.getElementById('fl-sinal');if(!el)return;var p=fclPendencias();if(!p.length){el.className='fcl-sinal ok';el.textContent='✅ Registro de incorporação e autorização da construtora informados.';}else{el.className='fcl-sinal pend';el.innerHTML='⚠️ '+p.map(esc).join('<br>⚠️ ');}}
+function fclAtualizar(){var box=document.getElementById('fcl-box');if(!box)return;var on=document.getElementById('f-status').value==='lancamento';box.classList.toggle('on',on);if(on)fclSinal();}
+function fclLimpar(){Object.keys(FCL_CAMPOS).forEach(function(k){var el=document.getElementById(FCL_CAMPOS[k]);if(el)el.value='';});fclAtualizar();}
+function fclPreencher(im){Object.keys(FCL_CAMPOS).forEach(function(k){var el=document.getElementById(FCL_CAMPOS[k]);if(el)el.value=im[k]||'';});fclAtualizar();}
+function fclColetar(status){var o={};Object.keys(FCL_CAMPOS).forEach(function(k){var v=(status==='lancamento')?fclVal(FCL_CAMPOS[k]):'';o[k]=v||null;});return o;}
+function fclCardInfo(i){
+  if(i.status!=='lancamento')return'';
+  var par=[];if(i.lancConstrutora)par.push(i.lancConstrutora);if(i.lancRegiao)par.push(i.lancRegiao);if(FCL_ESTAGIO[i.lancEstagio])par.push(FCL_ESTAGIO[i.lancEstagio]);
+  var okReg=!!i.lancRegistro||i.lancEstagio==='pronto',okAut=i.lancAutorizado==='sim',chip;
+  if(okReg&&okAut)chip='<span class="fcl-chip ok">Registro e autorização informados</span>';
+  else chip='<span class="fcl-chip pend">'+(!okReg?'Sem nº de registro':'')+((!okReg&&!okAut)?' · ':'')+(!okAut?'Autorização da construtora não marcada':'')+'</span>';
+  return'<div class="fcl-info">'+(par.length?esc(par.join(' · ')):'<em>Dados do lançamento não preenchidos</em>')+'<br>'+chip+'</div>';
+}
+
+/* ===== SEO automático: título até 60 caracteres terminando em "| FCosta Corretor"; descrição de 140 a 160 com chamada para o WhatsApp ===== */
+var SEO_SUF=' | FCosta Corretor',SEO_MAX_T=60,SEO_MAX_D=160;
+function seoCidade(c){c=String(c||'').replace(/\s*[-–—\/]\s*[A-Za-z]{2}\.?\s*$/,'').trim();if(/^sao paulo$/i.test(c))c='São Paulo';return c;}
+function seoCorta(u,max){if(u.length<=max)return u;var c=u.slice(0,max+1),sp=c.lastIndexOf(' ');c=(sp>max*0.5)?c.slice(0,sp):c.slice(0,max);return c.replace(/[\s,;:–—-]+$/,'');}
+function seoAjusta(ops,max){var l=ops.filter(Boolean);for(var k=0;k<l.length;k++){if(l[k].length<=max)return l[k];}return l.length?seoCorta(l[l.length-1],max):'';}
+function seoTipo(t){return({Chacara:'Chácara',Galpao:'Galpão',Sitio:'Sítio'})[t]||t;}
+function seoNomeLimpo(t){return String(t||'').replace(/\*+/g,'').replace(/\s*[–—-]\s*(Ref\.?:?\s*)?FC[VALP]\s*\d+\s*$/i,'').replace(/\s+/g,' ').trim();}
+function seoDados(){
+  var st=document.getElementById('f-status').value;
+  var d={st:st,titulo:document.getElementById('f-titulo').value.trim(),tipo:seoTipo(getTipoReal()),bairro:document.getElementById('f-bairro').value.trim(),cidade:seoCidade(document.getElementById('f-cidade').value),preco:document.getElementById('f-preco').value.trim(),area:document.getElementById('f-area').value.trim(),quartos:parseInt(document.getElementById('f-quartos').value)||0,cod:''};
+  if(st==='lancamento'){var f=fclColetar('lancamento');d.fcl={nome:f.lancNome||'',construtora:f.lancConstrutora||'',estagio:f.lancEstagio||'',entrega:f.lancEntrega||'',apartir:f.lancAPartir||''};}
+  return d;
+}
+function seoGerarT(d){
+  var head=SEO_MAX_T-SEO_SUF.length,ops=[],nl=seoNomeLimpo(d.titulo);
+  if(d.fcl){
+    var f=d.fcl,nome=f.nome||nl,pre=FCL_ESTAGIO[f.estagio]||'Lançamento';
+    if(nome){
+      if(f.construtora&&d.bairro)ops.push(pre+' '+nome+' – '+f.construtora+', '+d.bairro);
+      if(f.construtora&&d.bairro)ops.push(nome+' – '+f.construtora+', '+d.bairro);
+      if(f.construtora)ops.push(nome+' – '+f.construtora);
+      if(d.bairro)ops.push(nome+', '+d.bairro);
+      ops.push(nome);
+    }
+  }else{
+    var stLbl={venda:'à Venda',aluguel:'para Alugar',vendido:'Vendido'}[d.st]||'';
+    if(d.tipo&&d.bairro){
+      if(stLbl)ops.push(d.tipo+' '+stLbl+' em '+d.bairro);
+      ops.push(d.tipo+' em '+d.bairro);
+      if(d.cidade&&d.cidade!==d.bairro)ops.push(d.tipo+' em '+d.cidade);
+      ops.push(d.tipo+' '+d.bairro);
+    }else if(nl)ops.push(nl);
+  }
+  if(!ops.length)ops.push((d.cod||'Imóvel')+' – Imóvel');
+  return seoAjusta(ops,head)+SEO_SUF;
+}
+function seoGerarD(d){
+  var local=d.bairro?(d.bairro+((d.cidade&&d.cidade!==d.bairro)?', '+d.cidade:'')):(d.cidade||''),nl=seoNomeLimpo(d.titulo),base,opts=[];
+  var preco=String(d.preco||'').replace(/^\s*R\$\s*/i,'').trim();
+  if(d.fcl){
+    var f=d.fcl,nome=f.nome||nl,est=(FCL_ESTAGIO[f.estagio]||'Lançamento').toLowerCase();
+    base=(nome?nome+': '+est:est.charAt(0).toUpperCase()+est.slice(1))+(f.construtora?' da '+f.construtora:'')+(local?' em '+local:'');
+    var ap=String(f.apartir||preco).replace(/^\s*R\$\s*/i,'').trim();
+    if(ap)opts.push(', a partir de R$ '+ap);
+    if(f.entrega)opts.push(', entrega '+f.entrega);
+  }else{
+    var stTxt={venda:'à venda',aluguel:'para alugar',vendido:'vendido'}[d.st]||'disponível';
+    var chave=(d.bairro||d.cidade||'').toLowerCase(),jaTem=!d.tipo&&nl&&chave&&nl.toLowerCase().indexOf(chave)>-1;
+    base=(d.tipo?d.tipo+' '+stTxt:(nl||'Imóvel '+stTxt))+((local&&!jaTem)?' em '+local:'');
+    if(d.quartos)opts.push(', '+d.quartos+(d.quartos>1?' quartos':' quarto'));
+    if(d.area)opts.push(', '+(/^\d+([.,]\d+)?$/.test(d.area)?d.area+' m²':d.area));
+    if(preco)opts.push(', R$ '+preco);
+  }
+  var cta='Fale com o corretor no WhatsApp.',extras=[];
+  if(d.st==='venda'||d.st==='lancamento')extras.push(' Simule o financiamento.');
+  extras.push(' CRECI-SP 294791-F.');
+  var t='';
+  for(var n=opts.length;n>=0;n--){t=base+opts.slice(0,n).join('')+'. '+cta;if(t.length<=SEO_MAX_D)break;}
+  if(t.length>SEO_MAX_D)return seoCorta(t,SEO_MAX_D);
+  extras.forEach(function(x){if(t.length+x.length<=SEO_MAX_D)t+=x;});
+  return t;
+}
+function seoRegerar(){_seoTM=false;_seoDM=false;seoAtualizar();toast('Título e descrição regerados. Clique em Salvar Imovel para gravar.');}
+
 function setSalvando(sim){_salvando=sim;var btn=document.getElementById('btn-salvar'),txt=document.getElementById('btn-s-txt');if(!btn)return;if(sim){btn.classList.add('saving');btn.disabled=true;if(txt)txt.textContent='Salvando...';}else{btn.classList.remove('saving');btn.disabled=false;if(txt)txt.textContent='Salvar Imovel';}}
 function mostrarErrSalv(msg){var b=document.getElementById('salv-err');document.getElementById('salv-err-msg').textContent=msg;b.classList.add('on');b.scrollIntoView({behavior:'smooth',block:'nearest'});setTimeout(function(){b.classList.remove('on');},8000);}
 function salvar(){
@@ -1195,8 +1311,14 @@ function salvar(){
   if(conf){mostrarDup(sigla+numFinal,conf.titulo||'Sem titulo',sigla+proxNum(status));mostrarErrSalv('Codigo '+sigla+numFinal+' ja existe!');return;}
   var slugVal=document.getElementById('slug-inp').value.trim();
   if(slugVal&&slugDup(slugVal)){mostrarErrSalv('Este slug ja esta em uso por outro imovel.');return;}
+  if(status==='lancamento'){
+    var _fe=[];if(!fclVal('fl-nome'))_fe.push('nome do empreendimento');if(!fclVal('fl-construtora'))_fe.push('construtora');if(!fclVal('fl-regiao'))_fe.push('região');if(!document.getElementById('f-bairro').value.trim())_fe.push('bairro');
+    if(_fe.length){mostrarErrSalv('Lançamento (FCL): preencha '+_fe.join(', ')+'. O catálogo e o título do site usam esses dados.');return;}
+    if(document.getElementById('f-publicado').value!=='false'){var _pd=fclPendencias();if(_pd.length&&!confirm('ATENÇÃO: este lançamento vai para o site com pendências:\n\n- '+_pd.join('\n- ')+'\n\nPela Lei 4.591/64, a propaganda de empreendimento em construção costuma exigir o número do registro de incorporação, e o material precisa estar autorizado pela construtora. Confirme com a construtora.\n\nSalvar e publicar mesmo assim?'))return;}
+  }
   setSalvando(true);
-  var dados={titulo:titulo,status:status,numeroCodigo:numFinal,codigo:sigla+numFinal,tipo:getTipoReal(),preco:document.getElementById('f-preco').value.trim(),area:document.getElementById('f-area').value.trim(),quartos:parseInt(document.getElementById('f-quartos').value)||0,banheiros:parseInt(document.getElementById('f-banheiros').value)||0,vagas:parseInt(document.getElementById('f-vagas').value)||0,bairro:document.getElementById('f-bairro').value.trim(),cidade:document.getElementById('f-cidade').value.trim(),endereco:document.getElementById('f-endereco').value.trim(),descricao:document.getElementById('f-descricao').value.trim(),video:null,videoMp4:null,tourMp4:document.getElementById('f-tourmp4').value.trim(),destaque:document.getElementById('f-destaque').value==='true',publicado:document.getElementById('f-publicado').value!=='false',slug:slugVal||gerarSlugAuto()||'',seoTitle:document.getElementById('seo-t').value.trim(),seoDesc:document.getElementById('seo-d').value.trim(),fotos:_fotosEx,fotoDestaque:_fotosEx[0]||(_bookEx&&_bookEx[0])||'',atualizado:new Date().toISOString()};
+  var dados={titulo:titulo,status:status,numeroCodigo:numFinal,codigo:sigla+numFinal,tipo:getTipoReal(),preco:document.getElementById('f-preco').value.trim(),area:document.getElementById('f-area').value.trim(),quartos:parseInt(document.getElementById('f-quartos').value)||0,banheiros:parseInt(document.getElementById('f-banheiros').value)||0,vagas:parseInt(document.getElementById('f-vagas').value)||0,bairro:document.getElementById('f-bairro').value.trim(),cidade:document.getElementById('f-cidade').value.trim(),endereco:document.getElementById('f-endereco').value.trim(),descricao:document.getElementById('f-descricao').value.trim(),video:null,videoMp4:null,tourMp4:document.getElementById('f-tourmp4').value.trim(),destaque:document.getElementById('f-destaque').value==='true',publicado:document.getElementById('f-publicado').value!=='false',slug:slugVal||gerarSlugAuto()||'',seoTitle:document.getElementById('seo-t').value.trim(),seoDesc:document.getElementById('seo-d').value.trim(),seoTitulo:document.getElementById('seo-t').value.trim(),seoDescricao:document.getElementById('seo-d').value.trim(),fotos:_fotosEx,fotoDestaque:_fotosEx[0]||(_bookEx&&_bookEx[0])||'',atualizado:new Date().toISOString()};
+  var _fc=fclColetar(status);Object.keys(_fc).forEach(function(k){dados[k]=_fc[k];});
   if(_bookMod)dados.bookFotos=_bookEx;
   if(isNovo)dados.criado=new Date().toISOString();
   if(status==='panfleto'){var fcpUrl=document.getElementById('fcp-url').value;var fcpTipo=document.getElementById('fcp-tipo-arq').value||'imagem';dados.panfletoUrl=fcpUrl;dados.panfletoTipo=fcpTipo;dados.fotos=[];dados.fotoDestaque=(fcpUrl&&fcpTipo!=='pdf')?fcpUrl:'';}
@@ -1471,7 +1593,7 @@ function escolherDestino(st){
   if(id){_numAuto=true;document.getElementById('f-numcod').value=proxNum(st);}
   onStatusChange();
 }
-var _limparOrig=limpar;limpar=function(){_limparOrig();_numAuto=false;renderDestino();};
+var _limparOrig=limpar;limpar=function(){_limparOrig();_numAuto=false;renderDestino();fclLimpar();};
 try{renderDestino();}catch(e){}
 function _pubFim(){_pub=false;if(_pubPend){_pubPend=false;setTimeout(function(){publicarSite(true);},600);}}
 var ST_ACENTO={venda:'À venda',aluguel:'Para alugar',lancamento:'Lançamento',vendido:'Vendido'};
@@ -1602,26 +1724,36 @@ function ghApi(c,path,opt){
   opt=opt||{};opt.headers={'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json'};opt.cache='no-store';
   return fetch('https://api.github.com/repos/'+c.repo+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e;}return j;});});
 }
+var AGENTE_LD={'@type':'RealEstateAgent','@id':'https://fcostacorretor.com/#corretor','name':'FCosta Corretor de Imóveis','url':'https://fcostacorretor.com/','telephone':'+55-11-99350-9109','image':'https://fcostacorretor.com/og-fcosta.jpg','logo':'https://fcostacorretor.com/sen_fundo_logo.png','areaServed':['Itaim Paulista','Cidade Kemel','Encosta Norte','Jardim Silva Teles','Guaianases','São Miguel Paulista','Itaquera','São Mateus','Zona Leste de São Paulo','Ferraz de Vasconcelos','Suzano','Itaquaquecetuba','Mogi das Cruzes','Guararema','Alto Tietê','Praia Grande'],'address':{'@type':'PostalAddress','addressLocality':'São Paulo','addressRegion':'SP','addressCountry':'BR'},'sameAs':['https://instagram.com/f.costa_corretor','https://youtube.com/@fcostacorretor','https://tiktok.com/@fcosta.corretor','https://facebook.com/SergioCostaRCM','https://linkedin.com/in/sergio-costa-corretor-b6a984371']};
 function paginaImovel(i,slug,todas){
   /* fotos do serviço antigo (fora do ar) não entram na página */
   var viva=function(u){return /^https:\/\//i.test(String(u||''))&&!/supabase\.co\//i.test(String(u));};
   var cod=getCod(i),fotos=getFotos(i).filter(viva),url=SITE+slug+'/',img=viva(i.fotoDestaque)?i.fotoDestaque:(fotos[0]||'');
   if(img&&fotos.indexOf(img)<0)fotos.unshift(img);
-  var tit=String(i.seoTitle||((i.titulo||'Imóvel')+' | '+cod+' FCosta')).replace(/R\$\s*R\$/g,'R$');
-  var desc=String(i.seoDesc||String(i.descricao||i.titulo||'')).replace(/R\$\s*R\$/g,'R$').replace(/\*+/g,'').replace(/\s+/g,' ').slice(0,157);
+  var tit=String(i.seoTitle||i.seoTitulo||((i.titulo||'Imóvel')+' | '+cod+' FCosta')).replace(/R\$\s*R\$/g,'R$');
+  var desc=String(i.seoDesc||i.seoDescricao||String(i.descricao||i.titulo||'')).replace(/R\$\s*R\$/g,'R$').replace(/\*+/g,'').replace(/\s+/g,' ').slice(0,160);
   var nome=String(i.titulo||'Imóvel').replace(/\*+/g,'').replace(/\s*[–—-]\s*(Ref\.?:?\s*)?FC[VALP]\s*\d+\s*$/i,'').replace(/\s+/g,' ').trim()||'Imóvel';
-  var pn=Number(String(i.preco||'').replace(/[^\d,]/g,'').replace(',','.'));
+  var pn=Number(String(i.preco||i.lancAPartir||'').replace(/[^\d,]/g,'').replace(',','.'));
   var indexar=i.status!=='vendido';
-  var ld={'@context':'https://schema.org','@type':'RealEstateListing','name':tit,'description':desc,'url':url};
+  var ld={'@type':'RealEstateListing','@id':url+'#anuncio','name':tit,'description':desc,'url':url,'inLanguage':'pt-BR','provider':{'@id':'https://fcostacorretor.com/#corretor'}};
+  if(i.criado)ld.datePosted=String(i.criado).slice(0,10);if(i.atualizado)ld.dateModified=String(i.atualizado).slice(0,10);
   if(fotos.length)ld.image=fotos.slice(0,6);
   if(pn>0)ld.offers={'@type':'Offer','price':pn,'priceCurrency':'BRL'};
-  var ldJson=JSON.stringify(ld).replace(/</g,'\\u003c');
+  var cidLd=String(i.cidade||'').replace(/\s*[-–—\/]\s*[A-Za-z]{2}\.?\s*$/,'').replace(/^sao paulo$/i,'São Paulo').trim()||'São Paulo';
+  var tpn=String(i.tipo||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  var tpLd=/apart|kitnet|studio|flat|cobertura/.test(tpn)?'Apartment':/casa|sobrado/.test(tpn)?'House':'Place';
+  var sobre={'@type':tpLd,'name':nome,'address':{'@type':'PostalAddress','addressLocality':cidLd,'addressRegion':'SP','addressCountry':'BR'}};
+  if(i.bairro)sobre.containedInPlace={'@type':'Place','name':i.bairro};
+  if(tpLd!=='Place'){var ar=Number(String(i.area||'').replace(/[^\d,]/g,'').replace(',','.'));if(ar>0)sobre.floorSize={'@type':'QuantitativeValue','value':ar,'unitCode':'MTK'};if(+i.quartos>0)sobre.numberOfBedrooms=+i.quartos;if(+i.banheiros>0)sobre.numberOfBathroomsTotal=+i.banheiros;}
+  ld.about=sobre;
+  var ldG={'@context':'https://schema.org','@graph':[ld,AGENTE_LD,{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Início','item':SITE+'/'},{'@type':'ListItem','position':2,'name':(i.status==='aluguel'?'Alugar':i.status==='lancamento'?'Lançamentos':'Comprar'),'item':PAG_LINKS[i.status]||(SITE+'/comprar')},{'@type':'ListItem','position':3,'name':nome,'item':url}]}]};
+  var ldJson=JSON.stringify(ldG).replace(/</g,'\\u003c');
   var wa='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent('Olá! Tenho interesse no imóvel '+cod+' - '+nome+' '+url);
   var cld=function(u,w){u=String(u||'');return /res\.cloudinary\.com\/[^\/]+\/image\/upload\/(?![^\/]*,)/.test(u)?u.replace('/image/upload/','/image/upload/f_auto,q_auto,w_'+w+'/'):u;};
   var num=function(v){return +v>0?+v:0;};
   var areaTx=i.area?(/^\d+([.,]\d+)?$/.test(String(i.area).trim())?i.area+' m²':String(i.area)):'';
   var chips=[];
-  if(i.tipo)chips.push(i.tipo);
+  if(i.tipo)chips.push(seoTipo(i.tipo));
   if(areaTx)chips.push(areaTx);
   if(num(i.quartos))chips.push(i.quartos+(i.quartos>1?' quartos':' quarto'));
   if(num(i.banheiros))chips.push(i.banheiros+(i.banheiros>1?' banheiros':' banheiro'));
@@ -1630,7 +1762,7 @@ function paginaImovel(i,slug,todas){
   /* características em quadros */
   var car=[];
   function c(ic,rot,v){if(v)car.push('<div class="ca"><span class="ci">'+ic+'</span><small>'+rot+'</small><b>'+esc(String(v))+'</b></div>');}
-  c('🏠','Tipo',i.tipo);c('📐','Área',areaTx);
+  c('🏠','Tipo',seoTipo(i.tipo));c('📐','Área',areaTx);
   c('🛏️','Quartos',num(i.quartos));c('🚿','Banheiros',num(i.banheiros));c('🚗','Vagas',num(i.vagas));
   c('📍','Bairro',i.bairro);c('🏙️','Cidade',String(i.cidade||'').replace(/\s*[—–-]\s*SP\.?\s*$/i,'').replace(/\/SP\.?$/i,''));c('🔖','Código',cod);
   /* vídeo: arquivo mp4 do site ou YouTube */
@@ -1648,7 +1780,7 @@ function paginaImovel(i,slug,todas){
   outros=outros.filter(function(p){return capa(p.i);}).concat(outros.filter(function(p){return !capa(p.i);})).slice(0,3);
   var outrosH=outros.map(function(p){var o=p.i,f=capa(o),n=String(o.titulo||'Imóvel').replace(/\*+/g,'').replace(/\s*[–—-]\s*(Ref\.?:?\s*)?FC[VALP]\s*\d+\s*$/i,'').trim();
     return '<a class="ou" href="/'+esc(p.s)+'/"><span class="ouf">'+(f?'<img src="'+esc(cld(f,600))+'" alt="'+esc(n)+'" loading="lazy">':'<img class="semf" src="/sen_fundo_logo.png" alt="" loading="lazy">')+'<em>'+esc(getCod(o))+'</em></span><span class="oub"><small>'+esc([o.bairro,String(o.cidade||'').replace(/\s*[—–-]\s*SP\.?\s*$/i,'')].filter(Boolean).join(', '))+'</small><b>'+esc(n)+'</b>'+(o.preco?'<i>R$ '+esc(String(o.preco).replace(/^\s*R\$\s*/i,'').replace(/,00$/,''))+'</i>':'')+'</span></a>';}).join('');
-  var galeria=fotos.map(function(f,n){return '<img src="'+esc(cld(f,1280))+'" alt="'+esc(nome+' - foto '+(n+1))+'" data-n="'+n+'"'+(n?' loading="lazy"':' fetchpriority="high"')+'>';}).join('');
+  var galeria=fotos.map(function(f,n){return '<img src="'+esc(cld(f,1280))+'" alt="'+esc(nome+' - foto '+(n+1)+(i.bairro?' - '+i.bairro:''))+'" data-n="'+n+'"'+(n?' loading="lazy"':' fetchpriority="high"')+'>';}).join('');
   /* miniaturas: até 8; a última mostra "+N" e abre todas em tela cheia */
   var mini=fotos.length>1?fotos.slice(0,8).map(function(f,n){var mais=(n===7&&fotos.length>8)?fotos.length-7:0;return '<button type="button" data-n="'+n+'"'+(mais?' class="mais" data-mais="+'+mais+'"':'')+' aria-label="'+(mais?'Ver todas as '+fotos.length+' fotos':'Ver foto '+(n+1))+'"><img src="'+esc(cld(f,320))+'" alt="" loading="lazy"></button>';}).join(''):'';
   var tel='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
@@ -1695,6 +1827,16 @@ function paginaImovel(i,slug,todas){
   +'document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")fecha();if(e.key==="ArrowRight")lbv(la+1);if(e.key==="ArrowLeft")lbv(la-1);});'
   +'var x0=null;lb.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;},{passive:true});lb.addEventListener("touchend",function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)lbv(la+(d<0?1:-1));x0=null;});'
   +'mostra(0);})();';
+  var lan='';
+  if(i.status==='lancamento'&&(i.lancConstrutora||i.lancEstagio||i.lancEntrega||i.lancAPartir||i.lancTipologias||i.lancCondicoes||i.lancRegistro)){
+    var lc=[],lq=function(ic,rot,v){if(v)lc.push('<div class="ca"><span class="ci">'+ic+'</span><small>'+rot+'</small><b>'+esc(String(v))+'</b></div>');};
+    lq('🏗️','Construtora',i.lancConstrutora);lq('📌','Fase',FCL_ESTAGIO[i.lancEstagio]||'');lq('📅','Previsão de entrega',i.lancEntrega);lq('💰','A partir de',i.lancAPartir?'R$ '+String(i.lancAPartir).replace(/^\s*R\$\s*/i,''):'');lq('🗺️','Região',i.lancRegiao);
+    var lh3=function(t){return '<h3 style="font:600 1.05rem Inter,sans-serif;color:#F4F1EA;margin:22px 0 8px">'+t+'</h3>';},ltx=function(t){return '<div class="desc">'+esc(String(t))+'</div>';};
+    lan='<h2>Dados do <span>lançamento</span></h2>'+(lc.length?'<div class="car">'+lc.join('')+'</div>':'')
+      +(i.lancTipologias?lh3('Metragens e tipologias')+ltx(i.lancTipologias):'')
+      +(i.lancCondicoes?lh3('Condições de entrada e parcelas')+ltx(i.lancCondicoes):'')
+      +'<p style="margin-top:14px;font-size:.82rem;color:#8A877F">'+(i.lancRegistro?'Incorporação registrada: '+esc(i.lancRegistro)+'. ':'')+(i.lancAutorizado==='sim'?'Material divulgado com autorização da construtora. ':'')+'Imagens ilustrativas. Valores e condições sujeitos a alteração e à disponibilidade das unidades.</p>';
+  }
   var financia=(i.status==='venda'||i.status==='lancamento');
   return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
   +'<title>'+esc(tit)+'</title><meta name="description" content="'+esc(desc)+'"><link rel="canonical" href="'+esc(url)+'">'
@@ -1714,7 +1856,7 @@ function paginaImovel(i,slug,todas){
     +(mini?'<div class="mini">'+mini+'</div>':'')+'<button type="button" class="todas">🔍 Ver '+(fotos.length>1?'todas as '+fotos.length+' fotos em tela cheia':'a foto em tela cheia')+'</button>':'<div class="semfotos"><b>Fotos em atualização</b>Peça as fotos deste imóvel pelo WhatsApp (11) 99350-9109.</div>')
   +(video?'<h2>Vídeo do <span>imóvel</span></h2>'+video:'')
   +(car.length?'<h2>Características</h2><div class="car">'+car.join('')+'</div>':'')
-  +(dsc?'<h2>Sobre o <span>imóvel</span></h2><div class="desc">'+dsc+'</div>':'')
+  +lan+(dsc?'<h2>Sobre o <span>imóvel</span></h2><div class="desc">'+dsc+'</div>':'')
   +'<div class="cta"><h2>Gostou deste imóvel?</h2><p>Fale com o corretor Sérgio Costa e agende sua visita. Atendimento rápido pelo WhatsApp.</p><div class="bts"><a class="wa" href="'+esc(wa)+'">'+waIc+'Falar no WhatsApp</a><a class="sec" href="tel:+'+WA_NUM+'">'+tel+'Ligar</a>'+(financia?'<a class="sec" href="https://fcostacorretor.com/financiamento">🏦 Simular financiamento</a>':'')+'</div></div>'
   +(outrosH?'<h2>Outros <span>imóveis</span></h2><div class="ous">'+outrosH+'</div>':'')
   +'</main>'
@@ -1723,13 +1865,20 @@ function paginaImovel(i,slug,todas){
   +(galeria?'<div class="lb" role="dialog" aria-label="Fotos do imóvel"><button type="button" class="x" aria-label="Fechar">✕</button><button type="button" class="nav p" aria-label="Foto anterior">‹</button><img alt=""><button type="button" class="nav n" aria-label="Próxima foto">›</button><span class="cnt"></span></div><script>'+js+'<\/script>':'')
   +'</body></html>';
 }
-function sitemapXml(paginas){
-  var urls=[SITE+'/'],vistos={};
-  ['comprar','alugar','lancamentos','panfletos','portal-do-investidor/','financiamento','avaliacao-fcosta/','ptam','judicial','pericia','inquilinato/','galeria','blog','legislacaoimobiliaria/','documentacao-imobiliaria/','videos-imobiliarios/','politica-de-privacidade/','condicoes-de-uso/','calculadora-reajuste'].forEach(function(p){var u=SITE+'/'+p;vistos[u]=1;urls.push(u);});
-  Object.keys(PAG_LINKS).forEach(function(k){var u=PAG_LINKS[k];if(!vistos[u]){vistos[u]=1;urls.push(u);}});
-  var x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
-  urls.forEach(function(u){x+='<url><loc>'+u+'</loc></url>\n';});
-  paginas.forEach(function(p){if(p.i.status==='vendido')return;x+='<url><loc>'+SITE+'/'+p.s+'/</loc>'+(p.i.atualizado?'<lastmod>'+String(p.i.atualizado).slice(0,10)+'</lastmod>':'')+'</url>\n';});
+function sitemapXml(paginas,atual,manifest){
+  /* Mantém o sitemap.xml que já está no repositório (home, páginas de região, prioridades) e troca só as páginas de imóvel. */
+  var drop={},locs={},x='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n',mantidos=0;
+  paginas.forEach(function(p){drop[SITE+'/'+p.s+'/']=1;});
+  (manifest||[]).forEach(function(sl){drop[SITE+'/'+sl+'/']=1;});
+  (String(atual||'').match(/<url>[\s\S]*?<\/url>/g)||[]).forEach(function(b){var m=b.match(/<loc>\s*([^<\s]+)\s*<\/loc>/);if(!m)return;var u=m[1];if(drop[u]||locs[u])return;locs[u]=1;mantidos++;x+=b+'\n';});
+  if(!mantidos){
+    /* sem sitemap anterior no repositório: monta a lista básica */
+    var urls=[SITE+'/'],vistos={};
+    ['comprar','alugar','lancamentos','panfletos','portal-do-investidor/','financiamento','avaliacao-fcosta/','ptam','judicial','pericia','inquilinato/','galeria','blog','legislacaoimobiliaria/','documentacao-imobiliaria/','videos-imobiliarios/','politica-de-privacidade/','condicoes-de-uso/','calculadora-reajuste'].forEach(function(pg){var u=SITE+'/'+pg;vistos[u]=1;urls.push(u);});
+    Object.keys(PAG_LINKS).forEach(function(k){var u=PAG_LINKS[k];if(!vistos[u]){vistos[u]=1;urls.push(u);}});
+    urls.forEach(function(u){x+='<url><loc>'+u+'</loc>'+(u===SITE+'/'?'<priority>1.0</priority>':'')+'</url>\n';});
+  }
+  paginas.forEach(function(p){if(p.i.status==='vendido')return;x+='<url><loc>'+SITE+'/'+p.s+'/</loc>'+(p.i.atualizado?'<lastmod>'+String(p.i.atualizado).slice(0,10)+'</lastmod>':'')+'<priority>0.8</priority></url>\n';});
   return x+'</urlset>\n';
 }
 function publicarSite(auto){
@@ -1746,15 +1895,17 @@ function publicarSite(auto){
   if(!paginas.length){toast('❌ Nenhum imóvel carregado para publicar. Aguarde a lista carregar e tente de novo (nada foi apagado do site).',true);return;}
   _pub=true;toast('Publicando '+paginas.length+' página(s) no site...','warn');
   function tentar(n){
-  var base,manifest=[];
+  var base,manifest=[],smAtual='';
   return ghApi(c,'/git/ref/heads/'+encodeURIComponent(c.branch)+'?t='+Date.now()).then(function(r){return ghApi(c,'/git/commits/'+r.object.sha);}).then(function(cm){
     base=cm;
     return ghApi(c,'/contents/.fcosta-slugs.json?ref='+base.sha).then(function(f){try{manifest=JSON.parse(atob(f.content.replace(/\n/g,'')));}catch(e){}}).catch(function(e){if(e.status!==404)throw e;});
   }).then(function(){
+    return ghApi(c,'/contents/sitemap.xml?ref='+base.sha).then(function(f){try{var b64=String(f.content||'').replace(/\n/g,'');try{smAtual=decodeURIComponent(escape(atob(b64)));}catch(e2){smAtual=atob(b64);}}catch(e){smAtual='';}}).catch(function(e){if(e.status!==404)throw e;});
+  }).then(function(){
     var tree=[];
     paginas.forEach(function(p){tree.push({path:p.s+'/index.html',mode:'100644',type:'blob',content:paginaImovel(p.i,'/'+p.s,paginas)});});
     manifest.forEach(function(s){if(!vistos[s]&&/^[a-z0-9-]+$/.test(s))tree.push({path:s+'/index.html',mode:'100644',type:'blob',sha:null});});
-    tree.push({path:'sitemap.xml',mode:'100644',type:'blob',content:sitemapXml(paginas)});
+    tree.push({path:'sitemap.xml',mode:'100644',type:'blob',content:sitemapXml(paginas,smAtual,manifest)});
     tree.push({path:'.fcosta-slugs.json',mode:'100644',type:'blob',content:JSON.stringify(Object.keys(vistos))});
     return ghApi(c,'/git/trees',{method:'POST',body:JSON.stringify({base_tree:base.tree.sha,tree:tree})});
   }).then(function(t){return ghApi(c,'/git/commits',{method:'POST',body:JSON.stringify({message:'Painel ADM: publica '+paginas.length+' imóveis',tree:t.sha,parents:[base.sha]})});
