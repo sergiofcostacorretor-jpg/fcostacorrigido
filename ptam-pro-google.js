@@ -13,7 +13,12 @@
   function chave() {
     return new Promise(function (ok, no) {
       var k = PP.ls.get('gkey', '');
+      if (!k && window.FCC && window.FCC.chave('gemini') !== chave.ruim) k = window.FCC.chave('gemini'); /* dez/2026: chave do Cofre da Central (chaves-central.js) */
       if (k) return ok(k);
+      if (window.FCC && !chave.tentou) { /* 1ª vez neste aparelho: tenta trazer da Central; se não der, pede para colar */
+        chave.tentou = true;
+        return window.FCC.trazer().then(ok, function () { chave().then(ok, no); });
+      }
       PP.janela({ titulo: 'Chave do Google', texto: 'Cole a chave do Google Cloud (começa com AIza). É só uma vez: fica guardada neste aparelho. Na Central: Chaves Google › copiar a chave.', campo: '', ok: 'Guardar',
         sim: function (v) { v = String(v || '').trim(); if (!/^AIza/.test(v)) { PP.aviso('A chave precisa começar com AIza.'); return no(); } PP.ls.set('gkey', v); ok(v); } });
       setTimeout(function () { var b = document.querySelector('.modal [data-x="0"]'); if (b) b.addEventListener('click', function () { no(); }); }, 0);
@@ -31,7 +36,7 @@
       }).then(function (r) { return r.json(); }).then(function (j) {
         if (j.error) {
           if ((j.error.code === 503 || j.error.code === 429 || j.error.code === 404) && i + 1 < MODELOS.length) return PP.gemini(texto, o, i + 1);
-          if (/key|API_KEY/i.test(j.error.message || '')) { PP.ls.del('gkey'); throw new Error('A chave do Google não funcionou. Toque de novo e cole a chave certa.'); }
+          if (/key|API_KEY/i.test(j.error.message || '')) { PP.ls.del('gkey'); chave.ruim = k; throw new Error('A chave do Google não funcionou. Toque de novo e cole a chave certa.'); }
           throw new Error(j.error.code === 503 || j.error.code === 429 ? 'O Google está ocupado. Tente de novo em 1 minuto.' : 'O Google respondeu: ' + j.error.message);
         }
         var t = ((((j.candidates || [])[0] || {}).content || {}).parts || []).filter(function (p) { return !p.thought; }).map(function (p) { return p.text || ''; }).join('');
