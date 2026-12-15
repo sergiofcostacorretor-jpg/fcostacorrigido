@@ -56,6 +56,9 @@ const cld = (u, w) => { u = String(u || ""); return /res\.cloudinary\.com\/[^\/]
 const capa = o => (viva(o.fotoDestaque) ? o.fotoDestaque : (ctx.getFotos(o).filter(viva)[0] || ""));
 const nomeDe = o => String(o.titulo || "Imóvel").replace(/\*+/g, "").replace(/\s*[–—-]\s*(Ref\.?:?\s*)?FC[VALP]\s*\d+\s*$/i, "").replace(/\s+/g, " ").trim() || "Imóvel";
 const precoDe = o => { const v = o.status === "lancamento" ? (o.lancAPartir || o.preco) : o.preco; return v ? "R$ " + String(v).replace(/^\s*R\$\s*/i, "").replace(/,00$/, "") : ""; };
+// bairro com cada palavra em maiúscula: "VILA RICA" e "cidade Kemel" viram "Vila Rica" e "Cidade Kemel"
+const nomeLugar = t => { t = String(t || "").replace(/\s+/g, " ").trim(); if (t === t.toUpperCase()) t = t.toLowerCase();
+  return t.split(" ").map((w, k) => (k && /^(de|da|do|das|dos|e)$/i.test(w)) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(" "); };
 const cidadeDe = o => String(o.cidade || "").replace(/\s*[—–-]\s*SP\.?\s*$/i, "").replace(/\/SP\.?$/i, "").trim();
 const numCod = o => parseInt(String(ctx.getCod(o)).replace(/\D/g, "")) || 0;
 const ativos = paginas.filter(p => p.i.status !== "vendido");
@@ -71,7 +74,7 @@ const badge = { venda: ["bv", "À Venda"], aluguel: ["ba", "Aluguel"], lancament
 for (const [arq, st] of [["comprar.html", "venda"], ["alugar.html", "aluguel"], ["lancamentos.html", "lancamento"]]) {
   const lista = ativos.filter(p => p.i.status === st).sort((a, b) => numCod(a.i) - numCod(b.i));
   const h = lista.length ? lista.map(p => {
-    const o = p.i, f = capa(o), n = nomeDe(o), b = badge[st], pr = precoDe(o), local = [o.bairro, cidadeDe(o)].filter(Boolean).join(" — ");
+    const o = p.i, f = capa(o), n = nomeDe(o), b = badge[st], pr = precoDe(o), local = [nomeLugar(o.bairro), nomeLugar(cidadeDe(o))].filter(Boolean).join(" — ");
     return '<article class="im-card"><div class="im-foto">' + (f ? '<img src="' + escH(cld(f, 500)) + '" alt="' + escH(n) + '" loading="lazy"/>' : '<div class="im-foto-ph"></div>')
       + '<span class="im-badge ' + b[0] + '">' + b[1] + '</span><span class="im-cod">' + escH(ctx.getCod(o)) + '</span></div><div class="im-body"><div class="im-tipo">' + escH(o.tipo || "Imóvel") + '</div>'
       + '<h2 class="im-nome"><a href="/' + escH(p.s) + '/" style="color:inherit;text-decoration:none">' + escH(n) + '</a></h2>' + (local ? '<p class="im-local">' + escH(local) + '</p>' : '')
@@ -85,8 +88,8 @@ for (const hb of ctx.HUBS) {
   const lista = ativos.filter(p => ctx.hubsDe(p.i).some(x => x.s === hb.s)).sort((a, b) => (a.i.status === "lancamento") - (b.i.status === "lancamento") || numCod(a.i) - numCod(b.i));
   const h = lista.length ? lista.map((p, k) => {
     const o = p.i, f = capa(o), n = nomeDe(o), pr = precoDe(o);
-    return '<a class="card" href="/' + escH(p.s) + '/">' + (f ? '<img src="' + escH(cld(f, 640)) + '" width="640" height="480" ' + (k ? 'loading="lazy"' : 'fetchpriority="high"') + ' alt="' + escH(n + " em " + (o.bairro || hb.n)) + '">' : '')
-      + '<div>' + (pr ? '<div class="pr">' + pr + '</div>' : '') + '<h3>' + escH(n) + '</h3><small>' + escH([o.bairro, ctx.getCod(o), ctx.ST_ACENTO[o.status] || ""].filter(Boolean).join(" · ")) + '</small></div></a>';
+    return '<a class="card" href="/' + escH(p.s) + '/">' + (f ? '<img src="' + escH(cld(f, 640)) + '" width="640" height="480" ' + (k ? 'loading="lazy"' : 'fetchpriority="high"') + ' alt="' + escH(n + " em " + (nomeLugar(o.bairro) || hb.n)) + '">' : '')
+      + '<div>' + (pr ? '<div class="pr">' + pr + '</div>' : '') + '<h3>' + escH(n) + '</h3><small>' + escH([nomeLugar(o.bairro), ctx.getCod(o), ctx.ST_ACENTO[o.status] || ""].filter(Boolean).join(" · ")) + '</small></div></a>';
   }).join("") : '<p class="vazio">No momento não tenho imóvel anunciado aqui. Me conte o que você procura em ' + escH(hb.n) + ' pelo WhatsApp que eu busco para você.</p>';
   trocaBloco(arq, '<div class="grid">', "</div>\n", h);
 }
@@ -119,7 +122,7 @@ if (posts) {
     + '.mais{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}.mais a{border:1px solid rgba(201,169,110,.35);color:#E3CFA4;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:.88rem}'
     + 'footer{text-align:center;font-size:.8rem;color:#A39D91;padding:24px 18px;border-top:1px solid rgba(237,232,223,.10)}';
   for (const p of posts) {
-    const url = "https://fcostacorretor.com/artigos/" + p._s + "/", tit = p.titulo.replace(/^\P{L}+/u, "").trim(), desc = resumo(p);
+    const url = "https://fcostacorretor.com/artigos/" + p._s + "/", tit = p.titulo.replace(/^[^\p{L}\p{N}]+/u, "").trim(), desc = resumo(p);
     const ld = { "@context": "https://schema.org", "@graph": [
       { "@type": "BlogPosting", headline: tit.slice(0, 110), description: desc, url, mainEntityOfPage: url, inLanguage: "pt-BR", datePublished: String(p.data || "").slice(0, 10) || undefined, image: "https://fcostacorretor.com/og-fcosta.jpg?v=3", author: { "@type": "Person", name: "Sérgio Costa" }, publisher: { "@id": "https://fcostacorretor.com/#corretor" } },
       { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Início", item: "https://fcostacorretor.com/" }, { "@type": "ListItem", position: 2, name: "Blog", item: "https://fcostacorretor.com/blog" }, { "@type": "ListItem", position: 3, name: tit, item: url }] }] };
