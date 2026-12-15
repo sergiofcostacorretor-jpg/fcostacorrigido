@@ -11,5 +11,7 @@ Disallow: /agenda-fcosta-embed
 Disallow: /guia-dominios-azul
 Disallow: /netlify/
 Disallow: /.netlify/
+Disallow: /fcosta_secundario
+Disallow: /README
 
 Sitemap: https://fcostacorretor.com/sitemap.xml
