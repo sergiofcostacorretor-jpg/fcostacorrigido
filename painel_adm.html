@@ -1910,7 +1910,7 @@ function sitemapXml(paginas,atual,manifest){
   if(!mantidos){
     /* sem sitemap anterior no repositório: monta a lista básica */
     var urls=[SITE+'/'],vistos={};
-    ['comprar','alugar','lancamentos','panfletos','portal-do-investidor/','financiamento','avaliacao-fcosta/','ptam','judicial','pericia','inquilinato/','galeria','blog','legislacaoimobiliaria/','documentacao-imobiliaria/','videos-imobiliarios/','politica-de-privacidade/','condicoes-de-uso/','calculadora-reajuste'].forEach(function(pg){var u=SITE+'/'+pg;vistos[u]=1;urls.push(u);});
+    ['comprar','alugar','lancamentos','imoveis-na-zona-leste-sp','imoveis-no-itaim-paulista','imoveis-em-guaianases','imoveis-em-ferraz-de-vasconcelos','imoveis-em-suzano','imoveis-na-praia-grande','imoveis-na-cidade-kemel','imoveis-em-itaquaquecetuba','imoveis-em-itaquera','imoveis-em-mogi-das-cruzes','imoveis-em-sao-mateus','imoveis-em-sao-miguel-paulista','imoveis-no-alto-tiete','cartorio','anuncie/','panfletos','financiamento','avaliacao','ptam','judicial','inquilino','galeria','blog','legislacao','documentacao-imoveis','tv_costa','politica','certificado','calculadora-reajuste'].forEach(function(pg){var u=SITE+'/'+pg;vistos[u]=1;urls.push(u);});
     Object.keys(PAG_LINKS).forEach(function(k){var u=PAG_LINKS[k];if(!vistos[u]){vistos[u]=1;urls.push(u);}});
     urls.forEach(function(u){x+='<url><loc>'+u+'</loc>'+(u===SITE+'/'?'<priority>1.0</priority>':'')+'</url>\n';});
   }
