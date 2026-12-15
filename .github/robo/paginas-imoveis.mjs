@@ -44,6 +44,9 @@ for (const p of paginas) {
   fs.mkdirSync(p.s, { recursive: true }); fs.writeFileSync(p.s + "/index.html", h);
 }
 for (const s of manifest) if (!vistos[s] && /^[a-z0-9-]+$/.test(s) && fs.existsSync(s + "/index.html")) { fs.rmSync(s + "/index.html"); try { fs.rmdirSync(s); } catch {} }
-fs.writeFileSync("sitemap.xml", ctx.sitemapXml(paginas));
+let smAtual = "";
+try { smAtual = fs.readFileSync("sitemap.xml", "utf8"); } catch {}
+// passa o sitemap atual para manter páginas de bairro, serviços etc. (só troca as de imóvel)
+fs.writeFileSync("sitemap.xml", ctx.sitemapXml(paginas, smAtual, manifest));
 fs.writeFileSync(".fcosta-slugs.json", JSON.stringify(Object.keys(vistos)));
 console.log("Páginas geradas: " + paginas.length);
