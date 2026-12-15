@@ -1092,6 +1092,27 @@ var _loginTentativas=0,_loginBloqueadoAte=0;
 
 var SG={venda:'FCV',aluguel:'FCA',lancamento:'FCL',panfleto:'FCP',vendido:'FCV'};
 var PAG_LINKS={venda:'https://fcostacorretor.com/comprar',aluguel:'https://fcostacorretor.com/alugar',lancamento:'https://fcostacorretor.com/lancamentos',panfleto:'https://fcostacorretor.com/panfletos',vendido:'https://fcostacorretor.com/comprar'};
+/* Páginas de bairro/região (hubs). Ordem = do mais específico para o mais amplo. b = bairro, c = cidade, x = códigos escolhidos à mão (imóveis vizinhos). Usado no robô e nas páginas dos imóveis. */
+var HUBS=[
+ {s:'imoveis-na-cidade-kemel',n:'Cidade Kemel',b:/kemel/},
+ {s:'imoveis-no-itaim-paulista',n:'Itaim Paulista',b:/itaim|encosta norte|kemel/},
+ {s:'imoveis-em-sao-miguel-paulista',n:'São Miguel Paulista',b:/sao miguel/,x:['FCV015','FCV021','FCV017']},
+ {s:'imoveis-em-guaianases',n:'Guaianases',b:/guaian/,x:['FCL002']},
+ {s:'imoveis-em-itaquera',n:'Itaquera',b:/itaquera|parque do carmo/,x:['FCL002']},
+ {s:'imoveis-em-sao-mateus',n:'São Mateus',b:/sao mateus/},
+ {s:'imoveis-em-ferraz-de-vasconcelos',n:'Ferraz de Vasconcelos',c:/ferraz/},
+ {s:'imoveis-em-suzano',n:'Suzano',c:/suzano/},
+ {s:'imoveis-em-mogi-das-cruzes',n:'Mogi das Cruzes',c:/mogi/,b:/jundiapeba/},
+ {s:'imoveis-em-itaquaquecetuba',n:'Itaquaquecetuba',c:/itaqu\w*cetuba/},
+ {s:'imoveis-na-praia-grande',n:'Praia Grande',c:/praia grande/},
+ {s:'imoveis-no-alto-tiete',n:'Alto Tietê',amplo:1,c:/ferraz|suzano|mogi|itaqu\w*cetuba|guararema|poa|aruja|biritiba|salesopolis/},
+ {s:'imoveis-na-zona-leste-sp',n:'Zona Leste de SP',amplo:1,c:/^sao paulo/,x:['FCV001']}
+];
+function hubNorm(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();}
+/* todos os hubs em que o imóvel entra (vazio = nenhum) */
+function hubsDe(i){var b=hubNorm(i.bairro),c=hubNorm(i.cidade),k=String(getCod(i)).toUpperCase();return HUBS.filter(function(h){return (h.b&&h.b.test(b))||(h.c&&h.c.test(c))||(h.x&&h.x.indexOf(k)>=0);});}
+/* hub principal (o mais específico) */
+function hubDe(i){return hubsDe(i)[0]||null;}
 var PAG_LABELS={venda:'FCV - Comprar',aluguel:'FCA - Alugar',lancamento:'FCL - Lancamentos',panfleto:'FCP - Panfletos',vendido:'FCV - Comprar'};
 var ST_LABEL={venda:'A Venda',aluguel:'Aluguel',lancamento:'Lancamento',panfleto:'Panfleto',vendido:'Vendido'};
 var SLUG_PAG={venda:'comprar',aluguel:'alugar',lancamento:'lancamento',panfleto:'panfleto',vendido:'vendido'};
@@ -1782,7 +1803,11 @@ function paginaImovel(i,slug,todas){
   if(i.bairro)sobre.containedInPlace={'@type':'Place','name':i.bairro};
   if(tpLd!=='Place'){var ar=Number(String(i.area||'').replace(/[^\d,]/g,'').replace(',','.'));if(ar>0)sobre.floorSize={'@type':'QuantitativeValue','value':ar,'unitCode':'MTK'};if(+i.quartos>0)sobre.numberOfBedrooms=+i.quartos;if(+i.banheiros>0)sobre.numberOfBathroomsTotal=+i.banheiros;}
   ld.about=sobre;
-  var ldG={'@context':'https://schema.org','@graph':[ld,AGENTE_LD,{'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Início','item':SITE+'/'},{'@type':'ListItem','position':2,'name':(i.status==='aluguel'?'Alugar':i.status==='lancamento'?'Lançamentos':'Comprar'),'item':PAG_LINKS[i.status]||(SITE+'/comprar')},{'@type':'ListItem','position':3,'name':nome,'item':url}]}]};
+  var hub=hubDe(i),catNome=(i.status==='aluguel'?'Alugar':i.status==='lancamento'?'Lançamentos':'Comprar'),catUrl=PAG_LINKS[i.status]||(SITE+'/comprar');
+  var migLd=[{'@type':'ListItem','position':1,'name':'Início','item':SITE+'/'},{'@type':'ListItem','position':2,'name':catNome,'item':catUrl}];
+  if(hub)migLd.push({'@type':'ListItem','position':3,'name':'Imóveis em '+hub.n,'item':SITE+'/'+hub.s});
+  migLd.push({'@type':'ListItem','position':migLd.length+1,'name':cod+' · '+nome,'item':url});
+  var ldG={'@context':'https://schema.org','@graph':[ld,AGENTE_LD,{'@type':'BreadcrumbList','itemListElement':migLd}]};
   var ldJson=JSON.stringify(ldG).replace(/</g,'\\u003c');
   var wa='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent('Olá! Tenho interesse no imóvel '+cod+' - '+nome+' '+url);
   var cld=function(u,w){u=String(u||'');return /res\.cloudinary\.com\/[^\/]+\/image\/upload\/(?![^\/]*,)/.test(u)?u.replace('/image/upload/','/image/upload/f_auto,q_auto,w_'+w+'/'):u;};
@@ -1811,7 +1836,10 @@ function paginaImovel(i,slug,todas){
   var dsc=i.descricao?esc(String(i.descricao)).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\*/g,''):'';
   /* outros imóveis do mesmo tipo de negócio */
   var outros=(todas||[]).filter(function(p){return p.i!==i&&p.i.status!=='vendido'&&(p.i.status===i.status||i.status==='vendido'&&p.i.status==='venda');});
-  outros.sort(function(a,b){return (b.i.destaque===true)-(a.i.destaque===true);});
+  /* semelhantes primeiro: mesmo bairro/região, mesmo tipo e preço mais próximo */
+  var meusHubs=hubsDe(i).map(function(h){return h.s;}),meuTipo=hubNorm(i.tipo),pnum=function(o){return Number(String(o.preco||o.lancAPartir||'').replace(/[^\d,]/g,'').replace(',','.'))||0;},meuP=pnum(i);
+  var nota=function(o){var n=0,hs=hubsDe(o).map(function(h){return h.s;});if(hs[0]&&hs[0]===meusHubs[0])n+=4;else if(hs.some(function(x){return meusHubs.indexOf(x)>=0;}))n+=2;if(meuTipo&&hubNorm(o.tipo)===meuTipo)n+=2;var op=pnum(o);if(meuP&&op)n+=Math.max(0,2-Math.abs(op-meuP)/meuP*2);if(o.destaque===true)n+=.5;return n;};
+  outros.sort(function(a,b){return nota(b.i)-nota(a.i);});
   var capa=function(o){return viva(o.fotoDestaque)?o.fotoDestaque:(getFotos(o).filter(viva)[0]||'');};
   outros=outros.filter(function(p){return capa(p.i);}).concat(outros.filter(function(p){return !capa(p.i);})).slice(0,3);
   var outrosH=outros.map(function(p){var o=p.i,f=capa(o),n=String(o.titulo||'Imóvel').replace(/\*+/g,'').replace(/\s*[–—-]\s*(Ref\.?:?\s*)?FC[VALP]\s*\d+\s*$/i,'').trim();
@@ -1842,6 +1870,7 @@ function paginaImovel(i,slug,todas){
   +'.cta{margin:36px 0 0;padding:24px;border-radius:18px;background:linear-gradient(160deg,rgba(214,178,102,.16),rgba(122,95,44,.08));border:1px solid rgba(214,178,102,.3);text-align:center}.cta h2{margin:0 0 6px}.cta p{color:#CFCAC0;margin:0 0 16px}.bts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}'
   +'.wa,.sec{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;padding:14px 22px;border-radius:999px;text-decoration:none;transition:transform .2s}.wa{background:linear-gradient(135deg,#F2DCA4 0%,#D6B266 45%,#A78340 100%);color:#0A0B0F;box-shadow:0 8px 22px rgba(214,178,102,.22)}.sec{border:1px solid rgba(214,178,102,.35);color:#F2DCA4}.wa:hover,.sec:hover{transform:translateY(-1px)}'
   +'.ous{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}.ou{display:block;background:#111218;border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .25s,border-color .25s}.ou:hover{transform:translateY(-3px);border-color:rgba(214,178,102,.5)}.ouf{position:relative;display:block;aspect-ratio:4/3;background:#16171D}.ouf img{width:100%;height:100%;object-fit:cover;display:block}.ouf img.semf{object-fit:contain;padding:22%;opacity:.55}.semfotos{margin:20px 0 0;padding:34px 20px;text-align:center;border-radius:18px;border:1px dashed rgba(214,178,102,.35);background:radial-gradient(400px 200px at 50% 0,rgba(214,178,102,.12),transparent 70%),#111218;color:#CFCAC0}.semfotos b{display:block;font:600 1.25rem Fraunces,Georgia,serif;color:#F2DCA4;margin-bottom:4px}.ouf em{position:absolute;left:10px;top:10px;font:700 .68rem Inter,sans-serif;letter-spacing:.12em;color:#F2DCA4;background:rgba(10,11,15,.75);border:1px solid rgba(214,178,102,.4);border-radius:999px;padding:4px 10px;font-style:normal}.oub{display:block;padding:12px 14px 16px}.oub small{display:block;color:#8A877F;font-size:.78rem}.oub b{display:block;color:#F4F1EA;font-weight:600;line-height:1.35;margin:2px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.oub i{font:600 1.15rem Fraunces,Georgia,serif;font-style:normal;background:linear-gradient(135deg,#F2DCA4 0%,#D6B266 45%,#A78340 100%);-webkit-background-clip:text;background-clip:text;color:transparent}'
+  +'.mig{font-size:.82rem;color:#8A877F;margin:0 0 12px}.mig a{color:#CFCAC0;text-decoration:none}.mig a:hover{color:#F2DCA4;text-decoration:underline}.mais-reg{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}.mais-reg a{border:1px solid rgba(214,178,102,.35);color:#F2DCA4;text-decoration:none;border-radius:999px;padding:8px 16px;font-size:.88rem}.fmapa{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:0 auto 14px;max-width:760px}.fmapa a{color:#CFCAC0;text-decoration:none}.fmapa a:hover{color:#F2DCA4}'
   +'footer{text-align:center;font-size:.8rem;color:#8A877F;padding:24px 18px calc(24px + env(safe-area-inset-bottom));border-top:1px solid rgba(214,178,102,.18)}footer a{color:#D6B266}'
   +'.barra{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,11,15,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid rgba(214,178,102,.25)}.barra .wa{flex:1;padding:13px 16px}.barra .sec{padding:13px 16px}'
   +'@media(max-width:760px){.barra{display:flex}body{padding-bottom:76px}}@media(min-width:900px){.fotos{margin:22px 0 0}.gal{border-radius:18px}}'
@@ -1882,6 +1911,7 @@ function paginaImovel(i,slug,todas){
   +'<script type="application/ld+json">'+ldJson+'<\/script>'
   +'<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>'+css+'</style><script src="/fotos-reserva.js"><\/script><link rel="stylesheet" href="/estilo-noir-paginas.css?v=4"><link rel="stylesheet" href="/estilo-portal-paginas.css?v=2"><script src="/icones.js?v=1" defer><\/script></head><body>'
   +'<header><a class="lg" href="https://fcostacorretor.com/"><img src="https://fcostacorretor.com/sen_fundo_logo.png" alt="FCosta" width="40" height="40"><span><b>F<span>Costa</span></b><small>Corretor de imóveis</small></span></a><a class="vt" href="'+esc(PAG_LINKS[i.status]||(SITE+'/comprar'))+'">Ver todos</a></header><main>'
+  +'<nav class="mig" aria-label="Você está em"><a href="/">Início</a> › <a href="'+esc(catUrl.replace(SITE,''))+'">'+catNome+'</a>'+(hub?' › <a href="/'+hub.s+'">'+esc(hub.n)+'</a>':'')+' › <span>'+esc(cod)+'</span></nav>'
   +'<div class="cod">'+esc(cod)+' · '+esc(ST_ACENTO[i.status]||'')+'</div>'
   +(i.status==='vendido'?'<div class="vend">Este imóvel já foi vendido.</div>':'')
   +'<h1>'+esc(nome)+'</h1>'
@@ -1894,9 +1924,10 @@ function paginaImovel(i,slug,todas){
   +(car.length?'<h2>Características</h2><div class="car">'+car.join('')+'</div>':'')
   +lan+(dsc?'<h2>Sobre o <span>imóvel</span></h2><div class="desc">'+dsc+'</div>':'')
   +'<div class="cta"><h2>Gostou deste imóvel?</h2><p>Fale com o corretor Sérgio Costa e agende sua visita. Atendimento rápido pelo WhatsApp.</p><div class="bts"><a class="wa" href="'+esc(wa)+'">'+waIc+'Falar no WhatsApp</a><a class="sec" href="tel:+'+WA_NUM+'">'+tel+'Ligar</a>'+(financia?'<a class="sec" href="https://fcostacorretor.com/financiamento">🏦 Simular financiamento</a>':'')+'</div></div>'
-  +(outrosH?'<h2>Outros <span>imóveis</span></h2><div class="ous">'+outrosH+'</div>':'')
+  +(outrosH?'<h2>Imóveis <span>semelhantes</span></h2><div class="ous">'+outrosH+'</div>':'')
+  +'<p class="mais-reg">'+(hub?'<a href="/'+hub.s+'">Ver todos os imóveis em '+esc(hub.n)+'</a>':'')+'<a href="'+esc(catUrl.replace(SITE,''))+'">Ver todos em '+catNome+'</a>'+(financia?'<a href="/financiamento">Simular financiamento</a>':'')+'</p>'
   +'</main>'
-  +'<footer>FCosta Corretor de Imóveis · Sérgio Costa · CRECI-SP 294791-F · CNAI 52708<br><a href="https://wa.me/5511993509109">(11) 99350-9109</a> · <a href="https://fcostacorretor.com/">fcostacorretor.com</a></footer>'
+  +'<footer><nav class="fmapa" aria-label="Mapa do site"><a href="/comprar">Comprar</a><a href="/alugar">Alugar</a><a href="/lancamentos">Lançamentos</a><a href="/anuncie">Vender meu imóvel</a><a href="/avaliacao">Avaliação</a><a href="/financiamento">Financiamento</a><a href="/blog">Blog</a><a href="/imoveis-no-itaim-paulista">Itaim Paulista</a><a href="/imoveis-na-cidade-kemel">Cidade Kemel</a><a href="/imoveis-na-zona-leste-sp">Zona Leste</a><a href="/imoveis-no-alto-tiete">Alto Tietê</a></nav>FCosta Corretor de Imóveis · Sérgio Costa · CRECI-SP 294791-F · CNAI 52708<br><a href="https://wa.me/5511993509109">(11) 99350-9109</a> · <a href="https://fcostacorretor.com/">fcostacorretor.com</a></footer>'
   +'<div class="barra"><a class="wa" href="'+esc(wa)+'">'+waIc+'WhatsApp</a><a class="sec" href="tel:+'+WA_NUM+'" aria-label="Ligar">'+tel+'</a></div>'
   +(galeria?'<div class="lb" role="dialog" aria-label="Fotos do imóvel"><button type="button" class="x" aria-label="Fechar">✕</button><button type="button" class="nav p" aria-label="Foto anterior">‹</button><img alt=""><button type="button" class="nav n" aria-label="Próxima foto">›</button><span class="cnt"></span></div><script>'+js+'<\/script>':'')
   +'</body></html>';
