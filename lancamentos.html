@@ -458,7 +458,7 @@ body{background:#000;color:#fff;-webkit-font-smoothing:antialiased;}
 
 <main class="imoveis-wrap">
   <div class="imoveis-grid" id="grid">
-    <div class="im-loading"><div class="spinner"></div><p>Carregando imóveis...</p></div>
+    <!--lista-estatica--><div class="im-loading"><div class="spinner"></div><p>Carregando imóveis...</p></div><!--/lista-estatica-->
   </div>
 </main>
 
@@ -466,6 +466,7 @@ body{background:#000;color:#fff;-webkit-font-smoothing:antialiased;}
 <div id="lb" onclick="lbFechar()"><button class="lb-close" onclick="lbFechar()">✕</button><div class="lb-wrap"><button class="lb-a lb-p" onclick="event.stopPropagation();lbNav(-1)">‹</button><img id="lb-img" src="" alt=""/><button class="lb-a lb-n" onclick="event.stopPropagation();lbNav(1)">›</button></div><div class="lb-thumbs" id="lb-thumbs"></div><div class="lb-cnt" id="lb-cnt"></div></div>
 
 <footer class="foot-mini">
+<nav class="foot-mapa" aria-label="Mapa do site" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:0 0 10px"><a href="/comprar">Comprar</a><a href="/alugar">Alugar</a><a href="/lancamentos">Lançamentos</a><a href="/anuncie">Vender meu imóvel</a><a href="/financiamento">Financiamento</a><a href="/avaliacao">Avaliação</a><a href="/blog">Blog</a><a href="/imoveis-no-itaim-paulista">Itaim Paulista</a><a href="/imoveis-na-cidade-kemel">Cidade Kemel</a><a href="/imoveis-na-zona-leste-sp">Zona Leste</a><a href="/imoveis-no-alto-tiete">Alto Tietê</a></nav>
   <a href="/" onclick="window.top.location.href='https://fcostacorretor.com/';return false;">FCosta Corretor</a> · CRECI-SP 294791-F · CNAI 52708 ·
   <a href="https://wa.me/5511993509109" target="_blank">(11) 99350-9109</a> ·
   <a href="/politica-de-privacidade" onclick="window.top.location.href='https://fcostacorretor.com/politica-de-privacidade';return false;">Política de Privacidade</a>
@@ -546,7 +547,7 @@ function render(lista){
       +'</div>'
       +'<div class="im-body">'
         +'<div class="im-tipo">'+esc(i.tipo||'Imóvel')+'</div>'
-        +'<h2 class="im-nome">'+esc(i.titulo||'Imóvel FCosta')+'</h2>'
+        +'<h2 class="im-nome">'+(i.slug?'<a href="/'+esc(String(i.slug).replace(/^\/+|\/+$/g,''))+'/" onclick="event.preventDefault()" style="color:inherit;text-decoration:none">'+esc(i.titulo||'Imóvel FCosta')+'</a>':esc(i.titulo||'Imóvel FCosta'))+'</h2>'
         +'<p class="im-local">📍 '+esc([i.bairro,i.cidade].filter(Boolean).join(' — '))+'</p>'
         +(precoFmt?'<div class="im-preco"><small>A partir de</small>'+precoFmt+'</div>':'')
         +'<div class="im-tags">'

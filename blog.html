@@ -166,8 +166,9 @@ h2[style*="var(--preto)"]{color:#fff!important;font-family:var(--titulo)!importa
   <div id="secao-blog">
     <h2 style="font-family:'Fraunces',serif;font-size:22px;color:var(--preto);margin-bottom:16px;padding-left:14px;border-left:4px solid var(--azul);">📰 Artigos do Blog</h2>
     <div class="cards-grid" id="grid-blog">
+<!--lista-estatica-->
       <div class="skeleton"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w60"></div><div class="skeleton-line w80"></div></div></div>
-      <div class="skeleton"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w60"></div><div class="skeleton-line w80"></div></div></div>
+      <div class="skeleton"><div class="skeleton-img"></div><div class="skeleton-body"><div class="skeleton-line w60"></div><div class="skeleton-line w80"></div></div></div><!--/lista-estatica-->
     </div>
   </div>
   <div id="secao-dicas" style="margin-top:48px;">
@@ -249,7 +250,7 @@ function criarCard(d, tipo){
     +'<div class="card-badge '+badgeCls+'">'+badgeTxt+'</div>'
     +'</div><div class="card-body">'
     +(data?'<div class="card-data"><i class="fas fa-calendar-alt"></i> '+data+'</div>':'')
-    +'<div class="card-titulo">'+esc(d.titulo||'')+'</div>'
+    +'<div class="card-titulo">'+(tipo==='blog'&&d.titulo?'<a href="/artigos/'+artSlug(d.titulo)+'/" onclick="event.preventDefault()" style="color:inherit;text-decoration:none">'+esc(d.titulo)+'</a>':esc(d.titulo||''))+'</div>'
     +'<div class="card-preview">'+esc(preview)+'</div>'
     +'<button class="card-btn"><i class="fas fa-arrow-right"></i> Ler mais</button>'
     +'</div></div>';
@@ -303,6 +304,8 @@ window.abrirModal=function(d,tipo){
 
 function fecharModal(){document.getElementById('modal').classList.remove('ativo');document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal();});
+/* mesmo endereço que o robô usa para a página do artigo */
+function artSlug(t){return String(t||'').replace(/[^\p{L}\p{N}\s-]/gu,'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'')||'artigo';}
 function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function cldUrl(u,w){
   if(!u||typeof u!=='string')return'';
