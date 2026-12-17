@@ -7,6 +7,7 @@
 // Função "background" da Netlify: responde na hora (202) e trabalha até 15 min.
 const https = require("https");
 const { connectLambda, getStore } = require("@netlify/blobs");
+const { regras } = require("../lib/robo-regras.js");
 
 const API_KEY = process.env.ANTHROPIC_API_KEY;
 const MEU_NUMERO = "5511993509109";
@@ -101,7 +102,7 @@ exports.handler = async (event) => {
   if (!id.fromMe || conversa !== MEU_NUMERO || d.type !== "chat" || !PALAVRAS.test(texto)) {
     return { statusCode: 200, body: "ignorado" };
   }
-  if (!API_KEY) { console.log("Robô: falta ANTHROPIC_API_KEY"); try { connectLambda(event); await getStore("rascunhos-estado").setJSON("ultimo", { quando: new Date().toISOString(), temChaveIA: false }); } catch (e) {} return { statusCode: 200, body: "sem chave" }; }
+  // Sem chave da IA na Netlify, o robô usa regras simples (plano B) e ainda assim cria o rascunho.
 
   const link = (texto.match(/https?:\/\/[^\s]+/i) || [""])[0];
   let entrada = "Mensagem do corretor:\n" + texto;
@@ -111,7 +112,8 @@ exports.handler = async (event) => {
   }
 
   let campos = null, erro = "";
-  try { campos = await perguntarIA(entrada); } catch (e) { erro = "A IA não conseguiu montar a ficha: " + e.message; }
+  if (API_KEY) { try { campos = await perguntarIA(entrada); } catch (e) { erro = "IA falhou: " + e.message; } }
+  if (!campos) { campos = regras(texto); if (link) campos.descricao = (campos.descricao + "\nAnúncio: " + link).trim(); erro = ""; }
 
   const chave = String(id.id || Date.now()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60) || String(Date.now());
   let r;
