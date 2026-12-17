@@ -101,7 +101,7 @@ exports.handler = async (event) => {
   if (!id.fromMe || conversa !== MEU_NUMERO || d.type !== "chat" || !PALAVRAS.test(texto)) {
     return { statusCode: 200, body: "ignorado" };
   }
-  if (!API_KEY) { console.log("Robô: falta ANTHROPIC_API_KEY"); return { statusCode: 200, body: "sem chave" }; }
+  if (!API_KEY) { console.log("Robô: falta ANTHROPIC_API_KEY"); try { connectLambda(event); await getStore("rascunhos-estado").setJSON("ultimo", { quando: new Date().toISOString(), temChaveIA: false }); } catch (e) {} return { statusCode: 200, body: "sem chave" }; }
 
   const link = (texto.match(/https?:\/\/[^\s]+/i) || [""])[0];
   let entrada = "Mensagem do corretor:\n" + texto;
@@ -117,5 +117,7 @@ exports.handler = async (event) => {
   let r;
   try { r = await gravar(event, chave, { criado: Date.now(), mensagem: texto.slice(0, 4000), link: link, campos: campos || {}, erro: erro, msgId: String(id.id || "") }); } catch (e) { r = { status: "erro " + e.message }; }
   console.log("Robô: rascunho", r.status, erro || "ok");
+  // Estado da última execução, sem conteúdo da mensagem (para diagnóstico).
+  try { connectLambda(event); await getStore("rascunhos-estado").setJSON("ultimo", { quando: new Date().toISOString(), temChaveIA: !!API_KEY, iaOk: !!campos, erroIA: erro ? erro.slice(0, 200) : "", gravacao: String(r.status) }); } catch (e) { console.log("estado", e.message); }
   return { statusCode: 200, body: "ok" };
 };

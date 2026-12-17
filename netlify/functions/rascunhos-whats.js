@@ -25,6 +25,16 @@ function loginValido(token) {
 exports.handler = async (event) => {
   const resp = (code, obj) => ({ statusCode: code, headers: CORS, body: JSON.stringify(obj) });
   if (event.httpMethod === "OPTIONS") return resp(200, {});
+  // Diagnóstico sem login: só quantos rascunhos existem e o estado da última execução (sem conteúdo).
+  if (event.httpMethod === "GET" && (event.queryStringParameters || {}).estado) {
+    try {
+      connectLambda(event);
+      const loja = getStore("rascunhos-whats");
+      const { blobs } = await loja.list();
+      const estado = await getStore("rascunhos-estado").get("ultimo", { type: "json" });
+      return resp(200, { ok: true, quantos: blobs.length, ultimo: estado });
+    } catch (e) { return resp(200, { ok: false, erro: e.message }); }
+  }
   const h = event.headers || {};
   const token = String(h.authorization || h.Authorization || "").replace(/^Bearer\s+/i, "");
   if (!(await loginValido(token))) return resp(401, { ok: false, erro: "Faça login no painel." });
