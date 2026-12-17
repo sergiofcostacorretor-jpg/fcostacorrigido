@@ -5,7 +5,7 @@ exports.handler = async (event) => {
   console.log("WeSeller teste:", event.httpMethod, corpo.slice(0, 4000));
   return {
     statusCode: 200,
-    headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*" },
+    headers: { "Content-Type": "application/json", "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "*", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" },
     body: JSON.stringify({ ok: true, recebido: corpo.length })
   };
 };
