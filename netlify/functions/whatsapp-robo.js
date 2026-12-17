@@ -28,8 +28,9 @@ exports.handler = async (event) => {
   const conversa = ((id.remote || {}).user || "").replace(/\D/g, "");
   const texto = typeof d.body === "string" ? d.body : "";
   if (!id.fromMe || conversa !== MEU_NUMERO || d.type !== "chat" || !PALAVRAS.test(texto)) return resp("ignorado");
-  const base = process.env.URL || "https://ephemeral-kitten-41b175.netlify.app";
+  // Não usar process.env.URL: ele aponta para fcostacorretor.com, que é GitHub Pages e não roda funções.
+  const base = "https://ephemeral-kitten-41b175.netlify.app";
   const st = await repassar(base + "/.netlify/functions/whatsapp-robo-background", corpo);
   console.log("Robô: repassado", st);
-  return resp("recebido");
+  return resp("recebido " + st);
 };
