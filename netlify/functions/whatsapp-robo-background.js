@@ -1,4 +1,4 @@
-// Robô de cadastro de imóveis pelo WhatsApp (WaSeller -> WebHook "Mensagens").
+// Robô de cadastro de imóveis pelo WhatsApp (FCosta Zap ou WaSeller -> mesmo formato do WebHook "Mensagens").
 // Funciona assim: o Sérgio manda, na conversa com ele mesmo, uma mensagem que começa
 // com "Imóvel" (ou "Cadastrar"), com os dados ou o link de um anúncio.
 // A IA monta a ficha e grava um RASCUNHO no Netlify Blobs (loja "rascunhos-whats").
