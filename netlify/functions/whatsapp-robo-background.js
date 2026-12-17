@@ -1,14 +1,14 @@
 // Robô de cadastro de imóveis pelo WhatsApp (WaSeller -> WebHook "Mensagens").
 // Funciona assim: o Sérgio manda, na conversa com ele mesmo, uma mensagem que começa
 // com "Imóvel" (ou "Cadastrar"), com os dados ou o link de um anúncio.
-// A IA monta a ficha e grava um RASCUNHO em fcosta_rascunhos_whats no Firebase.
+// A IA monta a ficha e grava um RASCUNHO no Netlify Blobs (loja "rascunhos-whats").
 // O rascunho aparece no Painel ADM (aba Adicionar) para ele conferir, pôr fotos e salvar.
 // Mensagens de outras conversas são ignoradas e nada delas é guardado.
 // Função "background" da Netlify: responde na hora (202) e trabalha até 15 min.
 const https = require("https");
+const { connectLambda, getStore } = require("@netlify/blobs");
 
 const API_KEY = process.env.ANTHROPIC_API_KEY;
-const DB = "https://fcosta2026-847c3-default-rtdb.firebaseio.com";
 const MEU_NUMERO = "5511993509109";
 const PALAVRAS = /^\s*\*?(im[oó]vel|cadastrar|cadastro)\b/i;
 
@@ -76,10 +76,12 @@ async function perguntarIA(texto) {
   return campos;
 }
 
-async function gravar(chave, rascunho) {
-  const corpo = JSON.stringify(rascunho);
-  // A chave é o id da mensagem: se o WaSeller mandar a mesma mensagem 2 vezes, fica 1 rascunho só.
-  return pedir(DB + "/fcosta_rascunhos_whats/" + chave + ".json", { method: "PUT", headers: { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(corpo) } }, corpo, 15000);
+// Os rascunhos ficam no armazenamento da própria Netlify (Blobs), não no Firebase:
+// o Firebase não aceita gravação sem login. O painel lê pela função rascunhos-whats (com login).
+async function gravar(event, chave, rascunho) {
+  connectLambda(event);
+  await getStore("rascunhos-whats").setJSON(chave, rascunho);
+  return { status: 200 };
 }
 
 exports.handler = async (event) => {
@@ -112,7 +114,8 @@ exports.handler = async (event) => {
   try { campos = await perguntarIA(entrada); } catch (e) { erro = "A IA não conseguiu montar a ficha: " + e.message; }
 
   const chave = String(id.id || Date.now()).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 60) || String(Date.now());
-  const r = await gravar(chave, { criado: Date.now(), mensagem: texto.slice(0, 4000), link: link, campos: campos || {}, erro: erro, msgId: String(id.id || "") });
+  let r;
+  try { r = await gravar(event, chave, { criado: Date.now(), mensagem: texto.slice(0, 4000), link: link, campos: campos || {}, erro: erro, msgId: String(id.id || "") }); } catch (e) { r = { status: "erro " + e.message }; }
   console.log("Robô: rascunho", r.status, erro || "ok");
   return { statusCode: 200, body: "ok" };
 };
