@@ -81,7 +81,7 @@ async function perguntarIA(texto) {
 // o Firebase não aceita gravação sem login. O painel lê pela função rascunhos-whats (com login).
 async function gravar(event, chave, rascunho) {
   connectLambda(event);
-  await getStore("rascunhos-whats").setJSON(chave, rascunho);
+  await getStore({ name: "rascunhos-whats", consistency: "strong" }).setJSON(chave, rascunho);
   return { status: 200 };
 }
 
@@ -120,6 +120,6 @@ exports.handler = async (event) => {
   try { r = await gravar(event, chave, { criado: Date.now(), mensagem: texto.slice(0, 4000), link: link, campos: campos || {}, erro: erro, msgId: String(id.id || "") }); } catch (e) { r = { status: "erro " + e.message }; }
   console.log("Robô: rascunho", r.status, erro || "ok");
   // Estado da última execução, sem conteúdo da mensagem (para diagnóstico).
-  try { connectLambda(event); await getStore("rascunhos-estado").setJSON("ultimo", { quando: new Date().toISOString(), temChaveIA: !!API_KEY, iaOk: !!campos, erroIA: erro ? erro.slice(0, 200) : "", gravacao: String(r.status) }); } catch (e) { console.log("estado", e.message); }
+  try { connectLambda(event); await getStore({ name: "rascunhos-estado", consistency: "strong" }).setJSON("ultimo", { quando: new Date().toISOString(), temChaveIA: !!API_KEY, iaOk: !!campos, erroIA: erro ? erro.slice(0, 200) : "", gravacao: String(r.status) }); } catch (e) { console.log("estado", e.message); }
   return { statusCode: 200, body: "ok" };
 };
