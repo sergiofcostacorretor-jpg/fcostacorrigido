@@ -1,0 +1,8 @@
+{
+  "name": "fcosta-site",
+  "private": true,
+  "description": "Só para as funções da Netlify (robô do WhatsApp).",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13"
+  }
+}
