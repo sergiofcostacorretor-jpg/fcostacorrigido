@@ -7,14 +7,15 @@ const { connectLambda, getStore } = require("@netlify/blobs");
 const FIREBASE_WEB_KEY = "AIzaSyBo3zQ-yUNJ2Zk9d6jkEpslF-bsrFcRu8I";
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Authorization, Content-Type", "Access-Control-Allow-Methods": "GET, DELETE, OPTIONS", "Content-Type": "application/json; charset=utf-8" };
 
+let ultimoLogin = "";
 function loginValido(token) {
   return new Promise((resolve) => {
     if (!token) return resolve(false);
     const corpo = JSON.stringify({ idToken: token });
     const req = https.request("https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_WEB_KEY,
-      { method: "POST", timeout: 8000, headers: { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(corpo) } }, (res) => {
+      { method: "POST", timeout: 8000, headers: { "Content-Type": "application/json", "Content-Length": Buffer.byteLength(corpo), "Referer": "https://fcostacorretor.com/painel_adm" } }, (res) => {
         let d = ""; res.on("data", (c) => d += c);
-        res.on("end", () => { try { const j = JSON.parse(d); resolve(res.statusCode === 200 && Array.isArray(j.users) && j.users.length > 0); } catch (e) { resolve(false); } });
+        res.on("end", () => { ultimoLogin = new Date().toISOString() + " google " + res.statusCode + (res.statusCode !== 200 ? " " + d.slice(0, 120).replace(/\s+/g, " ") : ""); try { const j = JSON.parse(d); resolve(res.statusCode === 200 && Array.isArray(j.users) && j.users.length > 0); } catch (e) { resolve(false); } });
       });
     req.on("timeout", () => req.destroy());
     req.on("error", () => resolve(false));
@@ -32,7 +33,7 @@ exports.handler = async (event) => {
       const loja = getStore({ name: "rascunhos-whats", consistency: "strong" });
       const { blobs } = await loja.list();
       const estado = await getStore({ name: "rascunhos-estado", consistency: "strong" }).get("ultimo", { type: "json" });
-      const t6 = await loja.get("TESTECLAUDE6"); return resp(200, { ok: true, quantos: blobs.length, ultimo: estado, teste6: !!t6 });
+      return resp(200, { ok: true, quantos: blobs.length, ultimo: estado, login: ultimoLogin });
     } catch (e) { return resp(200, { ok: false, erro: e.message }); }
   }
   const h = event.headers || {};
