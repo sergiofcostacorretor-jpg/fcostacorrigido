@@ -1,5 +1,5 @@
-// Porta de entrada do robô de cadastro (endereço que vai no WebHook do WaSeller).
-// O WaSeller roda dentro do navegador (WhatsApp Web), então a resposta precisa liberar CORS.
+// Porta de entrada do robô de cadastro (chamada pela extensão FCosta Zap; também aceita o WebHook do WaSeller).
+// O FCosta Zap (e o WaSeller) roda dentro do navegador (WhatsApp Web), então a resposta precisa liberar CORS.
 // Aqui só filtramos rápido e repassamos para whatsapp-robo-background, que faz o trabalho demorado.
 const https = require("https");
 
