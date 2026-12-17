@@ -30,9 +30,9 @@ exports.handler = async (event) => {
   if (event.httpMethod === "GET" && (event.queryStringParameters || {}).estado) {
     try {
       connectLambda(event);
-      const loja = getStore({ name: "rascunhos-whats", consistency: "strong" });
+      const loja = getStore("rascunhos-whats");
       const { blobs } = await loja.list();
-      const estado = await getStore({ name: "rascunhos-estado", consistency: "strong" }).get("ultimo", { type: "json" });
+      const estado = await getStore("rascunhos-estado").get("ultimo", { type: "json" });
       return resp(200, { ok: true, quantos: blobs.length, ultimo: estado, login: ultimoLogin });
     } catch (e) { return resp(200, { ok: false, erro: e.message }); }
   }
@@ -41,7 +41,7 @@ exports.handler = async (event) => {
   if (!(await loginValido(token))) return resp(401, { ok: false, erro: "Faça login no painel." });
 
   connectLambda(event);
-  const loja = getStore({ name: "rascunhos-whats", consistency: "strong" });
+  const loja = getStore("rascunhos-whats");
   if (event.httpMethod === "DELETE") {
     const id = String((event.queryStringParameters || {}).id || "").replace(/[^A-Za-z0-9_-]/g, "");
     if (id) await loja.delete(id);
