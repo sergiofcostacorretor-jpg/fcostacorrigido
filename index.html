@@ -1122,7 +1122,10 @@ function lista(v){if(!v)return[];return(Array.isArray(v)?v:Object.keys(v).map(fu
 function fixu(u){if(typeof u!=='string')return u;u=u.trim().replace(/^http:\/\//i,'https://');return u.indexOf(' ')>-1?encodeURI(u):u;}
 /* Cloudinary: entrega foto e vídeo já no tamanho certo; arquivos do próprio site ficam como estão */
 function otim(u,w){return /res\.cloudinary\.com\/[^\/]+\/image\/upload\/(?![^\/]*,)/.test(u)?u.replace('/image/upload/','/image/upload/w_'+w+',q_auto,f_auto/'):u;}
-function vidUrl(u,w){u=fixu(u);return /res\.cloudinary\.com\/[^\/]+\/video\/upload\/(?![^\/]*,)/.test(u)?u.replace('/video/upload/','/video/upload/w_'+Math.min(w,1600)+',q_auto/'):u;}
+/* Economia do Cloudinary: vídeo só em 2 tamanhos fixos (cada tamanho novo é convertido e cobrado por segundo) */
+var VIDEO_SOZINHO=false;/* false = vídeo só toca quando a pessoa clica (não toca sozinho na capa nem nas miniaturas) */
+function tamFixo(w){return w<=640?540:720;}
+function vidUrl(u,w){u=fixu(u);return /res\.cloudinary\.com\/[^\/]+\/video\/upload\/(?![^\/]*,)/.test(u)?u.replace('/video/upload/','/video/upload/w_'+tamFixo(w)+',q_auto/'):u;}
 function precoTx(p){return String(p||'').replace(/^\s*R\$\s*/i,'').replace(/,00$/,'').trim();}
 function cidadeTx(c){return String(c||'').replace(/\s*[—–-]\s*SP\s*$/i,'').trim();}
 function linkImovel(i){var s=String(i.slug||'').replace(/^\/+|\/+$/g,'');return /^[a-z0-9-]+$/.test(s)?SITE+'/'+s+'/':SITE+'/imovel?id='+encodeURIComponent(i.id);}
@@ -1327,11 +1330,11 @@ modulo('catalogo',function(){
   itens.forEach(function(i){if(l.length<5&&l.indexOf(i)<0&&com(i))l.push(i);});
   l=l.slice(0,8);if(!l.length)return;
   /* vídeos não tocam com "economia de dados" ligada nem com movimento reduzido: fica a foto */
-  var w=Math.min(2000,Math.round(Math.max(window.innerWidth,800)*(window.devicePixelRatio>1?1.5:1)));
+  var w=Math.min(2000,Math.round(Math.max(window.innerWidth,800)*(window.devicePixelRatio>1?1.5:1)));w=w<=1280?1280:2000;/* tamanhos fixos: menos versões no Cloudinary */
   var sl=l.map(function(i,k){
    var s=el('div','slide'),f0=fotosDe(i)[0];
    if(f0){var im=el('img');im.alt='';im.decoding='async';if(!k)im.fetchPriority='high';s._foto=otim(f0,w);im.onerror=function(){D.erros.push(im.src);im.remove();if(!s.firstChild)tira(s);};s.appendChild(im);}
-   if(https(i.tourMp4)&&!CALMO){
+   if(https(i.tourMp4)&&!CALMO&&VIDEO_SOZINHO){
     var v=el('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='none';
     if(f0)s._poster=otim(f0,w);
     v.src=vidUrl(i.tourMp4,w);
@@ -1821,7 +1824,7 @@ modulo('tours',function(){
    var p=el('span','tv-play');var ps=svg('svg',{'class':'ic',viewBox:'0 0 24 24','aria-hidden':'true'});ps.appendChild(svg('path',{d:'M8 5.5v13l10.5-6.5z',fill:'currentColor',stroke:'none'}));p.appendChild(ps);c.appendChild(p);
    var t=el('span','tv-tx');t.appendChild(el('small',null,x.cod?x.cod+' · Tour em vídeo':'Tour em vídeo'));t.appendChild(el('h3',null,x.titulo));if(x.preco)t.appendChild(el('b',null,x.preco));c.appendChild(t);
    c.addEventListener('click',function(){abrir(x.id);});
-   if(!CALMO){var pv=el('video','tv-pv');pv.muted=true;pv.defaultMuted=true;pv.loop=true;pv.playsInline=true;pv.setAttribute('playsinline','');pv.setAttribute('muted','');pv.setAttribute('aria-hidden','true');pv.preload='none';pv._src=vidUrl(x.url,540);pv.addEventListener('playing',function(){pv.classList.add('on');});pv.addEventListener('error',function(){pv.remove();});c.insertBefore(pv,c.querySelector('.tv-play'));if(io)io.observe(pv);}
+   if(!CALMO&&VIDEO_SOZINHO){var pv=el('video','tv-pv');pv.muted=true;pv.defaultMuted=true;pv.loop=true;pv.playsInline=true;pv.setAttribute('playsinline','');pv.setAttribute('muted','');pv.setAttribute('aria-hidden','true');pv.preload='none';pv._src=vidUrl(x.url,540);pv.addEventListener('playing',function(){pv.classList.add('on');});pv.addEventListener('error',function(){pv.remove();});c.insertBefore(pv,c.querySelector('.tv-play'));if(io)io.observe(pv);}
    row.appendChild(c);
   });
   sec.hidden=false;
