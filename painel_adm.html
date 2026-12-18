@@ -1356,7 +1356,7 @@ function legendaImovel(i){
     l1=nome+(acao?' '+acao:'')+(bairro?' em '+bairro:'')+(pr?' · R$ '+pr:'');
   }
   var slug=String(i.slug||'').replace(/^\/+|\/+$/g,''),url=slug?SITE+'/'+slug+'/':SITE+'/imovel?id='+i.id;
-  return [l1,'Cód. '+getCod(i),'Fotos e vídeo: '+url,'WhatsApp: (11) 99350-9109'].join('\n');
+  return [l1,'Cód. '+getCod(i),'Fotos e vídeo: '+url,'WhatsApp: (11) 92761-4331'].join('\n');
 }
 function copiarLegenda(id){
   var im=_todos.find(function(x){return x.id===id;});if(!im){toast('Imovel nao encontrado!',true);return;}
@@ -1638,7 +1638,7 @@ function addUsuario(){
 </script>
 <script>
 /* ── Publicação no GitHub Pages: 1 página estática por imóvel + sitemap.xml ── */
-var SITE='https://fcostacorretor.com',WA_NUM='5511993509109',_pub=false,_pubPend=false;
+var SITE='https://fcostacorretor.com',WA_NUM='5511927614331',_pub=false,_pubPend=false;
 var _numAuto=false;
 function renderDestino(){
   var box=document.getElementById('dest-box');if(!box)return;
@@ -1790,7 +1790,7 @@ function ghApi(c,path,opt){
   opt=opt||{};opt.headers={'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json'};opt.cache='no-store';
   return fetch('https://api.github.com/repos/'+c.repo+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok){var e=new Error(j.message||('HTTP '+r.status));e.status=r.status;throw e;}return j;});});
 }
-var AGENTE_LD={'@type':'RealEstateAgent','@id':'https://fcostacorretor.com/#corretor','name':'FCosta Corretor de Imóveis','url':'https://fcostacorretor.com/','telephone':'+55-11-99350-9109','image':'https://fcostacorretor.com/og-fcosta.jpg','logo':'https://fcostacorretor.com/sen_fundo_logo.png','areaServed':['Itaim Paulista','Cidade Kemel','Encosta Norte','Jardim Silva Teles','Guaianases','São Miguel Paulista','Itaquera','São Mateus','Zona Leste de São Paulo','Ferraz de Vasconcelos','Suzano','Itaquaquecetuba','Mogi das Cruzes','Guararema','Alto Tietê','Praia Grande'],'address':{'@type':'PostalAddress','addressLocality':'São Paulo','addressRegion':'SP','addressCountry':'BR'},'sameAs':['https://instagram.com/f.costa_corretor','https://youtube.com/@fcostacorretor','https://tiktok.com/@fcosta.corretor','https://facebook.com/SergioCostaRCM','https://linkedin.com/in/sergio-costa-corretor-b6a984371']};
+var AGENTE_LD={'@type':'RealEstateAgent','@id':'https://fcostacorretor.com/#corretor','name':'FCosta Corretor de Imóveis','url':'https://fcostacorretor.com/','telephone':'+55-11-92761-4331','image':'https://fcostacorretor.com/og-fcosta.jpg','logo':'https://fcostacorretor.com/sen_fundo_logo.png','areaServed':['Itaim Paulista','Cidade Kemel','Encosta Norte','Jardim Silva Teles','Guaianases','São Miguel Paulista','Itaquera','São Mateus','Zona Leste de São Paulo','Ferraz de Vasconcelos','Suzano','Itaquaquecetuba','Mogi das Cruzes','Guararema','Alto Tietê','Praia Grande'],'address':{'@type':'PostalAddress','addressLocality':'São Paulo','addressRegion':'SP','addressCountry':'BR'},'sameAs':['https://instagram.com/f.costa_corretor','https://youtube.com/@fcostacorretor','https://tiktok.com/@fcosta.corretor','https://facebook.com/SergioCostaRCM','https://linkedin.com/in/sergio-costa-corretor-b6a984371']};
 function paginaImovel(i,slug,todas){
   /* fotos do serviço antigo (fora do ar) não entram na página */
   var viva=function(u){return /^https:\/\//i.test(String(u||''))&&!/supabase\.co\//i.test(String(u));};
@@ -1928,7 +1928,7 @@ function paginaImovel(i,slug,todas){
   +(local?'<div class="loc">📍 '+esc(local)+'</div>':'')
   +'<div class="chips">'+chips.map(function(x){return '<span>'+esc(x)+'</span>';}).join('')+'</div>'
   +(galeria?'<div class="fotos"><div class="gal">'+galeria+'</div>'+(fotos.length>1?'<button type="button" class="nav p" aria-label="Foto anterior">‹</button><button type="button" class="nav n" aria-label="Próxima foto">›</button>':'')+'<span class="cnt">1 / '+fotos.length+'</span></div>'
-    +(mini?'<div class="mini">'+mini+'</div>':'')+'<button type="button" class="todas">🔍 Ver '+(fotos.length>1?'todas as '+fotos.length+' fotos em tela cheia':'a foto em tela cheia')+'</button>':'<div class="semfotos"><b>Fotos em atualização</b>Peça as fotos deste imóvel pelo WhatsApp (11) 99350-9109.</div>')
+    +(mini?'<div class="mini">'+mini+'</div>':'')+'<button type="button" class="todas">🔍 Ver '+(fotos.length>1?'todas as '+fotos.length+' fotos em tela cheia':'a foto em tela cheia')+'</button>':'<div class="semfotos"><b>Fotos em atualização</b>Peça as fotos deste imóvel pelo WhatsApp (11) 92761-4331.</div>')
   +(video?'<h2>Vídeo do <span>imóvel</span></h2>'+video:'')
   +(car.length?'<h2>Características</h2><div class="car">'+car.join('')+'</div>':'')
   +lan+(dsc?'<h2>Sobre o <span>imóvel</span></h2><div class="desc">'+dsc+'</div>':'')
@@ -1936,7 +1936,7 @@ function paginaImovel(i,slug,todas){
   +(outrosH?'<h2>Imóveis <span>semelhantes</span></h2><div class="ous">'+outrosH+'</div>':'')
   +'<p class="mais-reg">'+(hub?'<a href="/'+hub.s+'">Ver todos os imóveis em '+esc(hub.n)+'</a>':'')+'<a href="'+esc(catUrl.replace(SITE,''))+'">Ver todos em '+catNome+'</a>'+(financia?'<a href="/financiamento">Simular financiamento</a>':'')+'</p>'
   +'</main>'
-  +'<footer><nav class="fmapa" aria-label="Mapa do site"><a href="/comprar">Comprar</a><a href="/alugar">Alugar</a><a href="/lancamentos">Lançamentos</a><a href="/anuncie">Vender meu imóvel</a><a href="/avaliacao">Avaliação</a><a href="/financiamento">Financiamento</a><a href="/blog">Blog</a><a href="/imoveis-no-itaim-paulista">Itaim Paulista</a><a href="/imoveis-na-cidade-kemel">Cidade Kemel</a><a href="/imoveis-na-zona-leste-sp">Zona Leste</a><a href="/imoveis-no-alto-tiete">Alto Tietê</a></nav>FCosta Corretor de Imóveis · Sérgio Costa · CRECI-SP 294791-F · CNAI 52708<br><a href="https://wa.me/5511993509109">(11) 99350-9109</a> · <a href="https://fcostacorretor.com/">fcostacorretor.com</a></footer>'
+  +'<footer><nav class="fmapa" aria-label="Mapa do site"><a href="/comprar">Comprar</a><a href="/alugar">Alugar</a><a href="/lancamentos">Lançamentos</a><a href="/anuncie">Vender meu imóvel</a><a href="/avaliacao">Avaliação</a><a href="/financiamento">Financiamento</a><a href="/blog">Blog</a><a href="/imoveis-no-itaim-paulista">Itaim Paulista</a><a href="/imoveis-na-cidade-kemel">Cidade Kemel</a><a href="/imoveis-na-zona-leste-sp">Zona Leste</a><a href="/imoveis-no-alto-tiete">Alto Tietê</a></nav>FCosta Corretor de Imóveis · Sérgio Costa · CRECI-SP 294791-F · CNAI 52708<br><a href="https://wa.me/5511927614331">(11) 92761-4331</a> · <a href="https://fcostacorretor.com/">fcostacorretor.com</a></footer>'
   +'<div class="barra"><a class="wa" href="'+esc(wa)+'">'+waIc+'WhatsApp</a><a class="sec" href="tel:+'+WA_NUM+'" aria-label="Ligar">'+tel+'</a></div>'
   +(galeria?'<div class="lb" role="dialog" aria-label="Fotos do imóvel"><button type="button" class="x" aria-label="Fechar">✕</button><button type="button" class="nav p" aria-label="Foto anterior">‹</button><img alt=""><button type="button" class="nav n" aria-label="Próxima foto">›</button><span class="cnt"></span></div><script>'+js+'<\/script>':'')
   +'</body></html>';
