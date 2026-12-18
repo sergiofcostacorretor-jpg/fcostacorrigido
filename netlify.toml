@@ -2,6 +2,10 @@
   command = "sh versao.sh || true"
   functions = "netlify/functions"
   publish = "."
+  # Economia de créditos: o site público sai pelo GitHub Pages.
+  # O Netlify só publica quando mudam os robôs (pasta netlify/), este arquivo ou o package.json.
+  # Sai com 0 = pula a publicação (não gasta crédito). Sai com 1 = publica.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify/ netlify.toml package.json package-lock.json"
 
 [[redirects]]
   from = "/.netlify/functions/*"
