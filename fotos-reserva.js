@@ -10,7 +10,7 @@
     '<rect width="800" height="600" fill="url(#g)"/>' +
     '<path d="M330 300 L400 240 L470 300 M345 288 V360 H455 V288 M385 360 V318 H415 V360" fill="none" stroke="url(#o)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>' +
     '<text x="400" y="420" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#F2DCA4">Fotos em atualização</text>' +
-    '<text x="400" y="458" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#8A877F">Peça as fotos pelo WhatsApp (11) 99350-9109</text></svg>';
+    '<text x="400" y="458" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" fill="#8A877F">Peça as fotos pelo WhatsApp (11) 92761-4331</text></svg>';
   var RESERVA = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SVG);
   var MINI = '.modal-thumbs,.lb-thumbs,.thumbs,.mini,.miniaturas,[class*="thumb"]';
   window.FCostaFotoReserva = RESERVA;

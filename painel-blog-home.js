@@ -6,7 +6,7 @@
 var BL={lista:{dicas:{},curiosidades:{}},ok:false,img:''};
 var HC={lista:{},ok:false,img:''};
 var NOS={dicas:'fcosta_dicas',curiosidades:'fcosta_curiosidades'};
-var LINKS=[['','Sem link'],['/comprar','Comprar'],['/alugar','Alugar'],['/lancamentos','Lançamentos'],['/anuncie','Anuncie seu imóvel'],['/avaliacao','Avaliação gratuita'],['/financiamento','Financiamento'],['/blog','Blog'],['/galeria','Galeria'],['https://wa.me/5511993509109','WhatsApp'],['outro','Outro endereço...']];
+var LINKS=[['','Sem link'],['/comprar','Comprar'],['/alugar','Alugar'],['/lancamentos','Lançamentos'],['/anuncie','Anuncie seu imóvel'],['/avaliacao','Avaliação gratuita'],['/financiamento','Financiamento'],['/blog','Blog'],['/galeria','Galeria'],['https://wa.me/5511927614331','WhatsApp'],['outro','Outro endereço...']];
 
 function $(id){return document.getElementById(id);}
 

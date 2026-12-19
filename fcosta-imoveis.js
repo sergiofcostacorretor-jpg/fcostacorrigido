@@ -4,7 +4,7 @@
          FCImoveis.listar().then(function(lista){})   // todos os imóveis ativos do painel
          FCImoveis.publicar(im,{canal:'Instagram',ferramenta:'tour'})  // grava no mural "Publicações" do site */
 (function(w){'use strict';
-var DB='https://fcosta2026-847c3-default-rtdb.firebaseio.com',SITE='https://fcostacorretor.com',WA='5511993509109',cache=null;
+var DB='https://fcosta2026-847c3-default-rtdb.firebaseio.com',SITE='https://fcostacorretor.com',WA='5511927614331',cache=null;
 function j(p,q,o){return fetch(DB+'/'+p+'.json'+(q||''),o).then(function(r){if(!r.ok)throw new Error('Firebase '+r.status);return r.json()})}
 function arr(v){return Array.isArray(v)?v.filter(Boolean):Object.keys(v||{}).map(function(k){return v[k]}).filter(Boolean)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}

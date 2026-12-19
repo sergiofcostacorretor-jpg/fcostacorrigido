@@ -112,7 +112,7 @@
         var acts = fx.querySelector('.acts');
         if (acts && !acts.querySelector('.fc-wa')) {
           var a = el('a', 'btn fc-wa');
-          a.href = 'https://wa.me/5511993509109?text=' + encodeURIComponent('Olá, Sérgio! Vim pelo site e quero ajuda para encontrar um imóvel.');
+          a.href = 'https://wa.me/5511927614331?text=' + encodeURIComponent('Olá, Sérgio! Vim pelo site e quero ajuda para encontrar um imóvel.');
           a.target = '_blank'; a.rel = 'noopener';
           a.innerHTML = '<svg class="ic f"><use href="#i-wa"/></svg>Chamar no WhatsApp';
           acts.insertBefore(a, acts.firstChild);
