@@ -61,7 +61,12 @@
   document.addEventListener('click', function (e) {
     if (!ligado) return;
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+    if (!a || a.hasAttribute('download')) return;
+    // WhatsApp, telefone, e-mail e links que abrem outra aba: liberam a saida por alguns segundos
+    var h0 = a.getAttribute('href') || '';
+    if (a.target === '_blank' || /^(https?:\/\/)?(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\b/i.test(h0) || /^(whatsapp|intent|tel|mailto|sms):/i.test(h0)) {
+      liberado = true; setTimeout(function () { liberado = false; }, 5000); return;
+    }
     var u; try { u = new URL(a.getAttribute('href'), location.href); } catch (x) { return; }
     if (!/^https?:$/.test(u.protocol)) return;
     if (u.pathname === location.pathname && u.search === location.search) return; // só troca de #
@@ -138,6 +143,7 @@
       if (document.body) vai(); else document.addEventListener('DOMContentLoaded', vai);
     },
     desligar: function () { ligado = false; if (btn) btn.style.display = 'none'; if (document.body) document.body.classList.remove('fc-sair-on'); },
-    liberar: function () { liberado = true; }
+    liberar: function () { liberado = true; },
+    liberarPor: function (ms) { liberado = true; setTimeout(function () { liberado = false; }, ms || 5000); }
   };
 })();

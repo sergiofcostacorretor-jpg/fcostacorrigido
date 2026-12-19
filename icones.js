@@ -92,9 +92,10 @@ function sair(){
  if(logado){location.href='/painel_adm?sair=1';return;}
  try{window.close();}catch(e){}
  setTimeout(function(){FCSairFixo.desligar();encerra();},300);}
-var s=document.createElement('script');s.src='/sair-fixo.js?v=6';
+var s=document.createElement('script');s.src='/sair-fixo.js?v=7';
 s.onload=function(){if(window.__arMostra)return;FCSairFixo.ligar(sair,'pub');};
 document.head.appendChild(s);
+if(!window.__zapJs){var z=document.createElement('script');z.src='/zap.js?v=1';z.defer=true;document.head.appendChild(z);}
 if(!logado){try{var novo=false,r=indexedDB.open('firebaseLocalStorageDb');
  r.onupgradeneeded=function(){novo=true;try{r.transaction.abort();}catch(e){}};
  r.onsuccess=function(){var db=r.result;if(novo||!db.objectStoreNames.contains('firebaseLocalStorage')){db.close();return;}
