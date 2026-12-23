@@ -19,6 +19,9 @@ const ctx = { console: { log() {}, warn() {}, error() {}, info() {} }, JSON, Mat
   fetch: () => new Promise(() => {}), alert() {}, confirm: () => false, prompt: () => null, URLSearchParams, atob: s => Buffer.from(s, "base64").toString("binary"),
   btoa: s => Buffer.from(s, "binary").toString("base64"), supabase: coringa, FileReader: coringa, Image: coringa, history: coringa, screen: coringa };
 ctx.self = ctx.globalThis = ctx;
+// vídeos feitos sozinhos com as fotos (video-auto.mjs): entram só em imóvel sem vídeo próprio
+ctx.FC_VIDEOS_AUTO = {};
+try { ctx.FC_VIDEOS_AUTO = JSON.parse(fs.readFileSync("videos/auto.js", "utf8").match(/FC_VIDEOS_AUTO=(\{.*?\});/)[1]); } catch {}
 vm.createContext(ctx);
 const blocos = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 for (const b of blocos) { try { vm.runInContext(b, ctx, { timeout: 5000 }); } catch (e) { /* trechos de tela podem falhar; as funções já ficam definidas */ } }

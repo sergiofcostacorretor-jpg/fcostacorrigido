@@ -231,7 +231,7 @@
         }
     </style>
 <style id="tema-ouro">/* FCosta - paleta Preto & Ouro */:root{--vermelho:#A78340;--preto:#0A0B0F;}::selection{background:rgba(214,178,102,.35)}</style>
-<link rel="stylesheet" href="/estilo-noir-geral.css?v=5"><script src="/icones.js?v=1" defer></script></head>
+<link rel="stylesheet" href="/estilo-noir-geral.css?v=5"><script src="/videos/auto.js"></script><script src="/icones.js?v=1" defer></script></head>
 <body>
     <header>
         <a href="/" class="logo">
@@ -427,6 +427,7 @@
                 .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
                 .then(dados => {
                     if (!dados || typeof dados !== 'object') return;
+                    if (window.fcVideoAuto) fcVideoAuto(dados);
                     const itens = Object.keys(dados).map(k => Object.assign({ _id: k }, dados[k]))
                         .filter(i => i && typeof i === 'object' && ehHttps(i.tourMp4) &&
                                      i.publicado !== false && i._del !== true && i._excluido !== true);

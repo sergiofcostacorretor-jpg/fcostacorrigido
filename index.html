@@ -591,7 +591,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
 /* ═══ selo de versão na logo ═══ */
 .logo b .fc-ver{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 10px;border-radius:999px;background:#C9A96E;color:#0C0C0C!important;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;position:relative;top:-2px}@media(max-width:400px){.logo b .fc-ver{font-size:12px;padding:4px 8px;margin-left:8px}}
 </style>
-<script src="/icones.js?v=1" defer></script>
+<script src="/videos/auto.js" defer></script><script src="/icones.js?v=1" defer></script>
 </head>
 <body>
 
@@ -1599,7 +1599,7 @@ modulo('catalogo',function(){
  var botoes=get('fcosta_config/home_botoes').catch(nulo);
 
  Promise.all([get('fcosta_imoveis').catch(nulo).then(function(v){return(v&&Object.keys(v).length)?v:(D.fonte='paginas estaticas',estatico().catch(nulo));}),botoes,get('fcosta_config/menu_hamburger').catch(nulo),get('fcosta_imoveis_paginas').catch(nulo)]).then(function(r){
-  var imv=r[0]||{},home=r[1]||{},menu=r[2]||{},pg=r[3]||{};
+  var imv=r[0]||{};if(window.fcVideoAuto)fcVideoAuto(imv);var home=r[1]||{},menu=r[2]||{},pg=r[3]||{};
 
   /* botões H (home) e M (menu) do painel */
   document.querySelectorAll('[data-h]').forEach(function(n){if(home[n.getAttribute('data-h')]===false)n.hidden=true;});
