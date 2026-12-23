@@ -5,7 +5,18 @@ Cada envio para a branch `main` no GitHub publica automaticamente.
 Os dados dos imóveis vêm do Firebase Realtime Database. As fotos ficam no **Cloudinary**; o Supabase está desativado e não deve ser usado para novas fotos.
 Responder e escrever textos sempre em **português do Brasil**.
 
-## Identidade visual: "Preto e Champanhe" (portal de luxo, desde 22/11/2026)
+## Identidade visual: "Painel realista", igual à Central FCosta (desde dez/2026)
+
+Pedido do Sérgio em 23/12/2026: site e Painel ADM exatamente no princípio da Central (repo `central_fcosta`). Substitui o "Preto e Champanhe" abaixo, que continua carregado por baixo.
+- Metal escovado (alumínio e grafite), placas com parafusos, teclas com relevo, campos como visor verde, preços e números em visor âmbar.
+- Letra **Barlow Semi Condensed**; visores em **Share Tech Mono**.
+- Sem animação e sem emoji nos botões. Cor cheia só na tecla (verde WhatsApp, dourado principal).
+- `painel-real.css`: home, Comprar, Alugar, Lançamentos, `imovel.html`, `comprar-*/`, `lancamento-*/`, `imoveis-*.html`, `artigos/*/`. É sempre o último CSS da página.
+- `painel-real-adm.css`: Painel ADM (importa o anterior).
+- `painel-real.js`: demais páginas; veste sozinho botões, cartões e campos. Com `data-site="1"` na tag, veste a página inteira (páginas públicas). Sem ele, só botões, cartões e campos (ferramentas internas). Não toca em contrato, recibo, prévia nem na impressão.
+- Os geradores (`estatico()` no `painel_adm.html` e `.github/robo/paginas-imoveis.mjs`) já colocam o link. Ao mudar o CSS, aumentar o `?v=` também neles.
+
+## Visual anterior: "Preto e Champanhe" (portal de luxo, desde 22/11/2026)
 
 Escolhida pelo Sérgio em 22/11/2026. Toda página pública nova ou alterada deve seguir este padrão.
 O visual vem de camadas CSS carregadas por último (só aparência, sem mexer na lógica).
