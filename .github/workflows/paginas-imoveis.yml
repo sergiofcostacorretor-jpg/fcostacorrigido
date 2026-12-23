@@ -5,21 +5,56 @@ on:
   schedule:
     - cron: "7,37 * * * *"   # a cada 30 minutos (o GitHub às vezes atrasa)
   workflow_dispatch:
+    inputs:
+      teste:
+        description: "Fazer um vídeo de amostra, sem pôr no site (código, ex: FCV003)"
+        default: ""
   push:
     branches: ["claude/**"]
-    paths: [".github/robo/paginas-imoveis.mjs", ".github/workflows/paginas-imoveis.yml", "painel_adm.html"]
+    paths: [".github/robo/paginas-imoveis.mjs", ".github/workflows/paginas-imoveis.yml", ".github/robo/video-auto.mjs", ".github/robo/video-imovel.mjs", "painel_adm.html"]
 concurrency: paginas-imoveis
 permissions:
   contents: write
 jobs:
   paginas:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Ver se algum imóvel está sem vídeo
+        id: plano
+        continue-on-error: true
+        run: node .github/robo/video-auto.mjs plano
+      - name: Instalar o que faz o vídeo
+        if: ${{ steps.plano.outputs.falta == 'sim' || github.event.inputs.teste }}
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          mkdir -p /tmp/ff && cd /tmp/ff && npm init -y >/dev/null
+          if timeout 120 npm install --no-audit --no-fund ffmpeg-static@5.2.0 && node_modules/ffmpeg-static/ffmpeg -hide_banner -filters 2>/dev/null | grep -w drawtext; then
+            echo "FFMPEG=/tmp/ff/node_modules/ffmpeg-static/ffmpeg" >> "$GITHUB_ENV"
+          else
+            sudo timeout 200 apt-get install -y -qq ffmpeg || { sudo timeout 60 apt-get update -qq; sudo timeout 90 apt-get install -y -qq ffmpeg; }
+          fi
+      - name: Vídeo de amostra (não vai para o site)
+        if: ${{ github.event.inputs.teste }}
+        env:
+          TESTE: ${{ github.event.inputs.teste }}
+        run: node .github/robo/video-auto.mjs teste "$TESTE"
+      - name: Guardar a amostra (7 dias)
+        if: ${{ github.event.inputs.teste }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-amostra
+          path: /tmp/teste.mp4
+          retention-days: 7
+      - name: Fazer os vídeos que faltam (com as fotos)
+        continue-on-error: true
+        timeout-minutes: 12
+        run: node .github/robo/video-auto.mjs fazer
       - name: Gerar páginas
         run: node .github/robo/paginas-imoveis.mjs
       - name: Enviar se mudou

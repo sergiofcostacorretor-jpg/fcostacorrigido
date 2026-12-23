@@ -414,6 +414,7 @@ body.faixa-on .nenhum{display:none}
 @media(max-width:700px){.imoveis-grid{grid-template-columns:1fr;gap:22px}.im-nome{font-size:1.2rem}}
 </style>
 <link rel="stylesheet" href="/tema-ouro.css"/>
+<script src="/videos/auto.js"></script>
 <script src="/fotos-reserva.js"></script>
 <link rel="stylesheet" href="/estilo-noir-paginas.css?v=4"><link rel="stylesheet" href="/estilo-portal-paginas.css?v=3"><script src="/toque-fotos.js" defer></script><script src="/icones.js?v=1" defer></script></head>
 <body>
@@ -541,7 +542,7 @@ function cldUrl(u,w){
 function badge(s){return{venda:['bv','À Venda'],aluguel:['ba','Aluguel'],lancamento:['bl','Lançamento'],panfleto:['bp','Panfleto'],vendido:['bx','Vendido']}[s]||['bv',s||''];}
 
 db.ref('fcosta_imoveis').on('value',function(snap){
-  var d=snap.val()||{};
+  var d=snap.val()||{};if(window.fcVideoAuto)fcVideoAuto(d);
   _todos=Object.entries(d).map(function(e){return Object.assign({id:e[0]},e[1]);})
     .filter(function(i){return i.status===FILTRO_STATUS&&i.publicado!==false&&i._del!==true&&i._excluido!==true;})
     .sort(function(a,b){return(b.destaque?1:0)-(a.destaque?1:0);});
