@@ -1,6 +1,7 @@
 #!/bin/bash
 # Teste no celular simulado: toca nos botoes de WhatsApp do site e confere se a conversa abre.
 set -x
+pip install -q --break-system-packages websocket-client pillow
 P=meu.fcosta.app2026; S=saida; mkdir -p $S
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r zapfalso/build/outputs/apk/debug/zapfalso-debug.apk
@@ -11,7 +12,6 @@ adb exec-out screencap -p > $S/1-inicio.png
 python3 - <<'PY'
 import json,re,subprocess,time,urllib.request
 def sh(c): return subprocess.run(c,shell=True,capture_output=True,text=True).stdout
-sh('pip install -q --break-system-packages websocket-client pillow')
 import websocket
 P='meu.fcosta.app2026'; ok=0; tot=0
 def liga():
