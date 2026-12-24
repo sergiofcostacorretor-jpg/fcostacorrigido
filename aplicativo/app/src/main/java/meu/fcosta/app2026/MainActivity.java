@@ -161,6 +161,13 @@ public class MainActivity extends Activity {
     }
 
     class Janela extends WebChromeClient {
+        /** O site pede confirmacao ao sair da pagina (sair-fixo.js). No aplicativo essa janela so atrapalha: segue direto. */
+        @Override
+        public boolean onJsBeforeUnload(WebView v, String url, String msg, android.webkit.JsResult r) {
+            r.confirm();
+            return true;
+        }
+
         /** Links que pedem outra aba: usa uma pagina provisoria so para descobrir o endereco. */
         @Override
         public boolean onCreateWindow(WebView v, boolean dialogo, boolean toque, Message msg) {
