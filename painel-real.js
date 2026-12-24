@@ -44,9 +44,14 @@
     var CL = 'box-shadow:inset 0 1px 0 #fff,inset 0 -2px 2px rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.55),0 4px 7px rgba(0,0,0,.3)!important';
     st.textContent +=
       'body :where(*):not(i):not([class*="fa-"]):not(svg):not(svg *):not(code){font-family:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif!important}' +
-      'body.sf-e{background:' + ESC + ',linear-gradient(180deg,#2b3036,#1b1f24)!important}body.sf-c{background:' + ESC + ',linear-gradient(180deg,#dfe3e6,#c3c8cd)!important}' +
-      '.sf-g.sf-g.sf-g{background:' + GRA + ';box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #0a0c0e,0 5px 9px rgba(0,0,0,.35)!important}' +
-      '.sf-a.sf-a.sf-a{background:' + ESC + ',linear-gradient(180deg,#dfe3e6,#cdd2d6)!important}' +
+      /* parede de chapas em 3D (mesmas imagens do painel-real.css) */
+      'body.sf-c{background:#aeb4b9 url(/fundo-parede-claro.webp) 50% 0/1200px 900px repeat!important}body.sf-e{background:#1b1f24 url(/fundo-parede-escuro.webp) 50% 0/1200px 900px repeat!important}' +
+      'body.sf-e .sf-g.sf-g.sf-g,body.sf-c .sf-a.sf-a.sf-a{background:none!important}body.sf-c .sf-g.sf-g.sf-g{background:url(/fundo-parede-escuro.webp) 50% 0/1200px 900px repeat!important;box-shadow:inset 0 0 0 1px #000,0 6px 12px rgba(0,0,0,.45)!important}body.sf-e .sf-a.sf-a.sf-a{background:url(/fundo-parede-claro.webp) 50% 0/1200px 900px repeat!important}' +
+      '@media(min-width:1200px){body.sf-c,body.sf-e .sf-a.sf-a.sf-a{background:url(/fundo-lado-claro.webp) 0 0/192px 900px repeat-y,url(/fundo-lado-claro-d.webp) 100% 0/192px 900px repeat-y,#aeb4b9 url(/fundo-parede-claro.webp) 50% 0/1200px 900px repeat!important}body.sf-e,body.sf-c .sf-g.sf-g.sf-g{background:url(/fundo-lado-escuro.webp) 0 0/192px 900px repeat-y,url(/fundo-lado-escuro-d.webp) 100% 0/192px 900px repeat-y,#1b1f24 url(/fundo-parede-escuro.webp) 50% 0/1200px 900px repeat!important}}' +
+      '@media(max-width:699px){body.sf-c,body.sf-e,body.sf-c .sf-g.sf-g.sf-g,body.sf-e .sf-a.sf-a.sf-a{background-size:800px 600px!important}}' +
+      'body .sf-bar.sf-bar.sf-bar.sf-bar{background:' + GRA + ';box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #0a0c0e,0 5px 9px rgba(0,0,0,.35)!important}body .sf-a.sf-bar.sf-bar.sf-bar.sf-bar{background:' + ALU + '}' +
+      '.sf-mio.sf-mio{isolation:isolate;padding-top:max(52px,3vw)!important;padding-bottom:58px!important}.sf-mio.sf-mio::after{display:none!important}.sf-mio.sf-mio::before{content:""!important;display:block!important;position:absolute!important;inset:20px max(10px,calc(50% - 560px)) 24px!important;width:auto!important;height:auto!important;z-index:-1!important;opacity:1!important;transform:none!important;filter:none!important;pointer-events:none;border:0!important;border-radius:16px!important;background:' + P4 + GRA + ';' + CH + '}.sf-a.sf-mio.sf-mio::before{background:' + P4 + ALU + ';' + CL + '}' +
+      '.sf-solto{border-radius:16px!important;box-sizing:border-box!important}.sf-solto.sf-ap{padding:24px 26px!important}.sf-solto.sf-ar{margin-top:18px!important;margin-bottom:18px!important}.sf-solto.sf-cel{margin-left:8px!important;margin-right:8px!important;width:auto!important;max-width:none!important}' +
       '.sf-pg.sf-pg.sf-pg{background:' + GRA + ';' + CH + ';border-color:transparent!important}.sf-pg.sf-p4.sf-p4{background:' + P4 + GRA + '}' +
       '.sf-pa.sf-pa.sf-pa{background:' + ALU + ';' + CL + ';border-color:transparent!important}.sf-pa.sf-p4.sf-p4{background:' + P4 + ALU + '}' +
       '.sf-lcd.sf-lcd.sf-lcd{background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 30%),linear-gradient(180deg,#a9c48d,#cfe2b4 40%)!important;color:#16240f!important;-webkit-text-fill-color:#16240f!important;border-color:transparent!important;border-radius:8px!important;font-weight:600!important;box-shadow:inset 0 3px 8px rgba(20,40,5,.55),inset 0 0 0 2px #1a2214,0 0 0 4px #15181b!important}.sf-lcd::placeholder{color:#3c5230!important;-webkit-text-fill-color:#3c5230!important;opacity:1!important}.sf-lcd option{background:#dcebc6!important;color:#16240f!important}' +
@@ -112,12 +117,34 @@
       var sat = Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]), lz = luz(c), raio = parseFloat(cs.borderTopLeftRadius) || 0;
       if (/^(TR|TD|TH|TBODY)$/.test(e.tagName)) { if (lz > .45) return; plano.push([e, 'sf-pg']); return; }
       if (sat > 70 || r.width < 90) return;
-      if (r.width >= vw * .94 && raio < 5) plano.push([e, lz < .45 ? 'sf-g' : 'sf-a']);
+      if (r.width >= vw * .94 && raio < 5) plano.push([e, lz < .45 ? 'sf-g' : 'sf-a', 0, /^(HEADER|NAV)$/.test(e.tagName) && r.height < 170 || r.height < 110 || /fixed|sticky/.test(cs.position)]);
       else if (raio >= 5 && raio < 60) plano.push([e, lz < .45 ? 'sf-pg' : 'sf-pa', r.width > 200 && r.height > 90 && parseFloat(cs.paddingLeft) >= 15 && parseFloat(cs.paddingTop) >= 15]);
     });
-    plano.forEach(function (p) { p[0].dataset.sf = 1; p[0].classList.add(p[1]); if (p[2]) p[0].classList.add('sf-p4'); });
+    plano.forEach(function (p) { p[0].dataset.sf = 1; p[0].classList.add(p[1]); if (p[2]) p[0].classList.add('sf-p4'); if (p[3]) p[0].classList.add('sf-bar'); });
     todos(base, CAM).filter(livre).forEach(function (e) { e.classList.add('sf-lcd'); });
     raiz.classList.remove('pk-medir');
+  }
+  /* texto solto sobre a parede ganha uma placa própria, para não passar por cima de rebite nem de cano */
+  function placas() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, alvos = [], vw = innerWidth, plano = [];
+    while (n = w.nextNode()) {
+      var e = n.parentElement; if (!n.nodeValue.trim() || !e || /^(SCRIPT|STYLE|NOSCRIPT)$/.test(e.tagName) || !livre(e) || !e.offsetWidth || e.closest('#fc-sair,.fc-home,.sf-bar,.pk-t,.pk-c,.sf-pg,.sf-pa')) continue;
+      var x = e, topo = null, ok = 1;
+      while (x && x !== document.body && !/\bsf-[ga]\b/.test(x.className)) { var cs = getComputedStyle(x), c = corDoFundo(cs); if (/fixed|absolute/.test(cs.position) || /url\(/.test(cs.backgroundImage) || c && c[3] > .85) { ok = 0; break; } topo = x; x = x.parentElement; }
+      if (!ok || !topo || !x) continue;
+      /* uma caixa que envolve várias faixas não é placa: desce até o pedaço certo */
+      while (topo !== e && topo.querySelector('.sf-g,.sf-a')) { var f = topo.firstElementChild; while (f && !f.contains(e)) f = f.nextElementSibling; if (!f) break; topo = f; }
+      if (topo.tagName === 'MAIN' && topo.children.length > 1 && topo.offsetWidth >= vw * .94 && topo !== e) { var g = topo.firstElementChild; while (g && !g.contains(e)) g = g.nextElementSibling; if (g) topo = g; }
+      if (alvos.indexOf(topo) < 0) { alvos.push(topo); var t = getComputedStyle(topo), larg = topo.getBoundingClientRect().width; if (/inline$/.test(t.display)) continue;
+        plano.push([topo, x === document.body ? x.classList.contains('sf-e') : x.classList.contains('sf-g'), Math.min(parseFloat(t.paddingLeft), parseFloat(t.paddingTop)) < 14, larg >= vw * .94 && vw < 1000, topo.offsetHeight > 90, parseFloat(t.marginTop) < 14]); }
+    }
+    /* faixa com vários textos soltos (título, subtítulo, etiquetas): uma placa só atrás de todos */
+    plano = plano.filter(function (p) {
+      var pai = p[0].parentElement; if (pai === document.body || !/\bsf-[ga]\b/.test(pai.className) || plano.filter(function (q) { return q[0].parentElement === pai; }).length < 2) return true;
+      if (!pai.classList.contains('sf-mio')) { if (getComputedStyle(pai).position === 'static') pai.style.position = 'relative'; pai.classList.add('sf-mio'); }
+      return false;
+    });
+    plano.forEach(function (p) { var k = p[0].classList; k.add('sf-solto', p[1] ? 'sf-pg' : 'sf-pa'); if (p[2]) k.add('sf-ap'); if (p[3]) k.add('sf-cel'); if (p[4]) k.add('sf-p4'); if (p[5]) k.add('sf-ar'); });
   }
   function atras(e) {
     for (var x = e; x && x.nodeType === 1; x = x.parentElement) {
@@ -163,7 +190,7 @@
     if (l.indexOf(document.body) > -1 || l.length > 60) l = [document.body];
     l = l.filter(function (e, i) { return e.isConnected && l.indexOf(e) === i && !l.some(function (o) { return o !== e && o.contains(e); }); });
     obs.disconnect();
-    try { if (SITE) l.forEach(superficies); l.forEach(vestir); if (l[0] === document.body && !SITE) fundoETopo(); if (SITE) l.forEach(letras); } catch (er) { }
+    try { if (SITE) l.forEach(superficies); l.forEach(vestir); if (l[0] === document.body && !SITE) fundoETopo(); if (SITE) { placas(); l.forEach(letras); } } catch (er) { }
     obs.observe(raiz, OPC);
   }
   function pedir(e) { fila.push(e); if (!esp) esp = setTimeout(rodar, 90); }
