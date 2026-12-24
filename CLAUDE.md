@@ -14,7 +14,7 @@ Pedido do Sérgio em 23/12/2026: site e Painel ADM exatamente no princípio da C
 - `painel-real.css`: home, Comprar, Alugar, Lançamentos, `imovel.html`, `comprar-*/`, `lancamento-*/`, `imoveis-*.html`, `artigos/*/`. É sempre o último CSS da página.
 - `painel-real-adm.css`: Painel ADM (importa o anterior).
 - `painel-real.js`: demais páginas; veste sozinho botões, cartões e campos. Com `data-site="1"` na tag, veste a página inteira (páginas públicas). Sem ele, só botões, cartões e campos (ferramentas internas). Não toca em contrato, recibo, prévia nem na impressão.
-- Fundo (24/12/2026, tema de imóveis, pedido do Sérgio no lugar de canos e relógios): fachada de tijolos em 3D com janelas acesas, floreiras, sacada e lampiões. `casa-parede-dia/noite.webp` (repete), `casa-lado-*.webp` (quinas, telas a partir de 1200px) e `casa-rua.webp` (rua de casas: topo de Comprar/Alugar/Lançamentos, entre seções no celular e fim da home). Texto nunca fica direto sobre a fachada: sempre numa placa (`placas()` no `painel-real.js` faz isso sozinho). Painel ADM fica com alumínio liso.
+- Fundo (24/12/2026, escolha do Sérgio): revestimento cerâmico realista e discreto, `ceramica-claro.webp` (champanhe) e `ceramica-escuro.webp` (grafite), que repetem sem emenda. Ele rejeitou canos/relógios e depois a fachada de casas: o fundo não pode chamar mais atenção que os imóveis. Texto nunca fica direto sobre o fundo: sempre numa placa (`placas()` no `painel-real.js` faz isso sozinho). Painel ADM fica com alumínio liso.
 - A barra de atalhos do celular (`#dock`) fica sempre parada: não esconder ao rolar (ele viu como "piscando").
 - Os geradores (`estatico()` no `painel_adm.html` e `.github/robo/paginas-imoveis.mjs`) já colocam o link. Ao mudar o CSS, aumentar o `?v=` também neles.
 
