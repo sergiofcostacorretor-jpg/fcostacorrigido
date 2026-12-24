@@ -592,7 +592,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
 .logo b .fc-ver{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 10px;border-radius:999px;background:#C9A96E;color:#0C0C0C!important;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;position:relative;top:-2px}@media(max-width:400px){.logo b .fc-ver{font-size:12px;padding:4px 8px;margin-left:8px}}
 </style>
 <script src="/videos/auto.js" defer></script><script src="/icones.js?v=1" defer></script>
-<link rel="stylesheet" href="/painel-real.css?v=2"></head>
+<link rel="stylesheet" href="/painel-real.css?v=3"></head>
 <body>
 
 <!-- ícones -->
@@ -1213,11 +1213,8 @@ modulo('interface',function(){
   if(e.target.closest('a'))abre(false);
  });
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('aberto'))abre(false);});
- var ultY=0;
  function rolar(){
   var y=window.scrollY;hdr.classList.toggle('solid',y>30);
-  if(dock){dock.classList.toggle('esc',y>ultY+6&&y>500);if(y<ultY-6)dock.classList.remove('esc');}
-  ultY=y;
  }
  window.addEventListener('scroll',rolar,{passive:true});rolar();
  document.getElementById('ano').textContent=new Date().getFullYear();
