@@ -63,3 +63,8 @@ O visual vem de camadas CSS carregadas por último (só aparência, sem mexer na
 - Celular primeiro: nenhuma página pode ter rolagem horizontal em 375px.
 - Ferramentas internas e geradores de documento (PIX, contratos, PTAM, laudo, financeiro, agenda, agente, lucro) mantêm o visual próprio por causa da impressão/PDF; não aplicar o tema nelas sem pedir.
 - Nunca colocar senhas ou chaves no código.
+
+## WhatsApp (24/12/2026, pedido do Sérgio)
+- Todo botão de WhatsApp do site abre direto o **FCosta Virtual**: `https://wa.me/5511927614331`. Sem janela no meio e sem "Copiar número".
+- `zap.js` cuida disso em todas as páginas públicas e nos geradores (`painel_adm.html` e `.github/robo/paginas-imoveis.mjs`). Página nova com WhatsApp: pôr `<script src="/zap.js?v=2" defer></script>` antes de `</body>`.
+- Exceção: o formulário `/anuncie` ainda envia para o (11) 99350-9109 e não carrega o `zap.js` (ele abriria o WhatsApp antes de conferir os campos).

@@ -82,7 +82,7 @@ for (const [arq, st] of [["comprar.html", "venda"], ["alugar.html", "aluguel"], 
       + '<span class="im-badge ' + b[0] + '">' + b[1] + '</span><span class="im-cod">' + escH(ctx.getCod(o)) + '</span></div><div class="im-body"><div class="im-tipo">' + escH(o.tipo || "Imóvel") + '</div>'
       + '<h2 class="im-nome"><a href="/' + escH(p.s) + '/" style="color:inherit;text-decoration:none">' + escH(n) + '</a></h2>' + (local ? '<p class="im-local">' + escH(local) + '</p>' : '')
       + (pr ? '<div class="im-preco">' + pr + '</div>' : '') + '<div class="im-acoes"><a class="im-ver" href="/' + escH(p.s) + '/">Ver imóvel</a></div></div></article>';
-  }).join("\n") : '<div class="nenhum"><p>No momento não há imóveis nesta lista.</p><p><a href="https://wa.me/5511993509109">Fale comigo no WhatsApp</a> que eu procuro para você.</p></div>';
+  }).join("\n") : '<div class="nenhum"><p>No momento não há imóveis nesta lista.</p><p><a href="https://wa.me/5511927614331">Fale comigo no WhatsApp</a> que eu procuro para você.</p></div>';
   trocaBloco(arq, "<!--lista-estatica-->", "<!--/lista-estatica-->", "\n" + h + "\n");
 }
 // 2) Páginas de bairro: cartões do bairro sempre atualizados
@@ -137,9 +137,9 @@ if (posts) {
       + '<header><a class="lg" href="/"><img src="/sen_fundo_logo.png" alt="FCosta" width="40" height="40"><span><b>F<span>Costa</span></b><small>Corretor de imóveis</small></span></a><a class="vt" href="/blog">Todos os artigos</a></header>'
       + '<main><nav class="mig" aria-label="Você está em"><a href="/">Início</a> › <a href="/blog">Blog</a> › <span>' + escH(tit) + '</span></nav><h1>' + escH(tit) + '</h1>'
       + '<div class="dt">' + escH([p.autor || "Sérgio Costa", dataBR(p.data)].filter(Boolean).join(" · ")) + '</div><article>' + corpo(p.conteudo) + '</article>'
-      + '<div class="cta"><p>Ficou com alguma dúvida? Fale direto com o corretor Sérgio Costa.</p><a class="btn" href="https://wa.me/5511993509109?text=' + encodeURIComponent("Olá! Li o artigo \"" + tit + "\" no site e quero tirar uma dúvida.") + '">Falar no WhatsApp</a></div>'
+      + '<div class="cta"><p>Ficou com alguma dúvida? Fale direto com o corretor Sérgio Costa.</p><a class="btn" href="https://wa.me/5511927614331?text=' + encodeURIComponent("Olá! Li o artigo \"" + tit + "\" no site e quero tirar uma dúvida.") + '">Falar no WhatsApp</a></div>'
       + '<div class="mais"><a href="/comprar">Imóveis à venda</a><a href="/financiamento">Simular financiamento</a><a href="/avaliacao">Avaliação de imóvel</a><a href="/imoveis-na-zona-leste-sp">Imóveis na Zona Leste</a><a href="/blog">Mais artigos</a></div></main>'
-      + '<footer>FCosta Corretor de Imóveis · Sérgio Costa · CRECI-SP 294791-F · CNAI 52708 · <a href="https://wa.me/5511993509109">(11) 99350-9109</a></footer><script src="/sair-fixo.js" defer></script></body></html>';
+      + '<footer>FCosta Corretor de Imóveis · Sérgio Costa · CRECI-SP 294791-F · CNAI 52708 · <a href="https://wa.me/5511927614331">(11) 92761-4331</a></footer><script src="/sair-fixo.js" defer></script><script src="/zap.js?v=2" defer></script></body></html>';
     fs.mkdirSync("artigos/" + p._s, { recursive: true });
     const arq = "artigos/" + p._s + "/index.html";
     if (!fs.existsSync(arq) || fs.readFileSync(arq, "utf8") !== h) fs.writeFileSync(arq, h);

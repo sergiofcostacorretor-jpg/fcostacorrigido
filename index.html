@@ -488,15 +488,6 @@ body.cmp-aberto{overflow:hidden}
 .tv-nota a{color:var(--gold2);text-decoration:underline}
 
 /* Aviso quando o WhatsApp não abre (navegador do Instagram, Facebook etc.) */
-.zs-ov{position:fixed;inset:0;z-index:99999;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.66);padding:16px}
-.zs-ov[hidden]{display:none}
-.zs-box{width:100%;max-width:440px;background:var(--ink2);border:1px solid var(--line2);border-radius:18px;padding:22px 20px 18px;color:var(--tx);box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.zs-box h3{font-size:19px;line-height:1.25;margin:0 0 6px}
-.zs-box p{font-size:15px;line-height:1.5;margin:0 0 14px;opacity:.85}
-.zs-box .zs-b{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--ink3);color:var(--tx);font:600 16px/1.2 var(--sans);text-decoration:none;margin-top:10px;cursor:pointer}
-.zs-box .zs-g{background:var(--goldg);color:#1A1406;border:0}
-.zs-box .zs-d{font-size:13.5px;margin:14px 0 0;opacity:.75}
-.zs-box .zs-x{background:none;border:0;color:var(--tx);opacity:.7;margin-top:6px;min-height:40px}
 </style>
 <link rel="stylesheet" href="/estilo-noir.css?v=4">
 <link rel="stylesheet" href="/estilo-portal.css?v=7">
@@ -1887,65 +1878,7 @@ modulo('tours',function(){
 });
 })();
 </script>
-<script>
-/* WhatsApp: abre direto no app (Android) e avisa quando o navegador embutido bloqueia */
-(function(){
-var NUM_TXT='(11) 92761-4331',NUM='11927614331';
-var UA=navigator.userAgent||'';
-var ANDROID=/Android/i.test(UA),IOS=/iPhone|iPad|iPod/i.test(UA);
-var STAND=!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true);
-var EMBUTIDO=/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Snapchat|Line\/|MicroMessenger|Pinterest|LinkedInApp|Twitter|GSA\/|; wv\)/i.test(UA);
-var ov=null;
-function copia(t,btn){
- function ok(){btn.textContent='Número copiado ✓';}
- try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,falha);return;}}catch(e){}
- falha();
- function falha(){try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.focus();a.select();document.execCommand('copy');document.body.removeChild(a);ok();}catch(e){btn.textContent='Número: '+NUM_TXT;}}
-}
-function folha(url){
- if(!ov){
-  ov=document.createElement('div');ov.className='zs-ov';ov.hidden=true;
-  ov.innerHTML='<div class="zs-box" role="dialog" aria-modal="true" aria-label="Falar no WhatsApp">'
-  +'<h3>Falar com o Sérgio no WhatsApp</h3>'
-  +'<p>Este navegador pode bloquear a abertura do WhatsApp. Escolha uma opção:</p>'
-  +'<a class="zs-b zs-g" id="zsA" target="_blank" rel="noopener">Abrir o WhatsApp</a>'
-  +'<button type="button" class="zs-b" id="zsC">Copiar número '+NUM_TXT+'</button>'
-  +'<p class="zs-d">Se não abrir: toque em ⋮ ou ··· no canto da tela e escolha “Abrir no navegador” ou “Abrir no Chrome”. Depois é só tocar no botão do WhatsApp de novo.</p>'
-  +'<button type="button" class="zs-b zs-x" id="zsX">Fechar</button></div>';
-  document.body.appendChild(ov);
-  ov.addEventListener('click',function(e){if(e.target===ov||e.target.id==='zsX')ov.hidden=true;});
-  document.getElementById('zsC').addEventListener('click',function(){copia(NUM,this);});
- }
- document.getElementById('zsA').href=url;
- document.getElementById('zsC').textContent='Copiar número '+NUM_TXT;
- ov.hidden=false;
-}
-/* devolve true quando tratou o link; false deixa o navegador abrir normalmente */
-window.zapAbre=function(url){
- var m=String(url||'').match(/^https:\/\/wa\.me\/(\d{10,15})(?:\?text=(.*))?$/);
- if(!m)return false;
- var t=m[2]?'&text='+m[2]:'';
- /* Android (Chrome, site instalado/PWA): chama o app direto, sem abrir página dentro do site */
- if(ANDROID&&(STAND||!EMBUTIDO)){
-  location.href='intent://send?phone='+m[1]+t+'#Intent;scheme=whatsapp;S.browser_fallback_url='+encodeURIComponent(url)+';end';
-  return true;
- }
- /* iPhone com o site instalado: chama o app direto; se não abrir, mostra o aviso */
- if(IOS&&STAND){
-  location.href='whatsapp://send?phone='+m[1]+t;
-  setTimeout(function(){if(!document.hidden)folha(url);},1800);
-  return true;
- }
- if(EMBUTIDO){folha(url);return true;}
- return false;
-};
-document.addEventListener('click',function(e){
- var a=e.target.closest&&e.target.closest('a[href^="https://wa.me/"]');
- if(!a)return;
- if(window.zapAbre(a.href))e.preventDefault();
-});
-})();
-</script>
+<script src="/zap.js?v=2" defer></script>
 <script src="versao-dados.js" defer></script>
 <script src="versao.js" defer></script>
 <script src="/home-extra.js?v=1" defer></script>
