@@ -14,6 +14,7 @@ Pedido do Sérgio em 23/12/2026: site e Painel ADM exatamente no princípio da C
 - `painel-real.css`: home, Comprar, Alugar, Lançamentos, `imovel.html`, `comprar-*/`, `lancamento-*/`, `imoveis-*.html`, `artigos/*/`. É sempre o último CSS da página.
 - `painel-real-adm.css`: Painel ADM (importa o anterior).
 - `painel-real.js`: demais páginas; veste sozinho botões, cartões e campos. Com `data-site="1"` na tag, veste a página inteira (páginas públicas). Sem ele, só botões, cartões e campos (ferramentas internas). Não toca em contrato, recibo, prévia nem na impressão.
+- Fundo (24/12/2026): parede de chapas de aço em 3D, com canos de cobre, manômetros e luminárias: `fundo-parede-*.webp` (repete) e `fundo-lado-*.webp` (colunas, telas a partir de 1200px) e `fundo-faixa.webp` (entre as seções da home, no celular). Texto nunca fica direto sobre a parede: sempre numa placa (`placas()` no `painel-real.js` faz isso sozinho). Painel ADM fica com alumínio liso.
 - Os geradores (`estatico()` no `painel_adm.html` e `.github/robo/paginas-imoveis.mjs`) já colocam o link. Ao mudar o CSS, aumentar o `?v=` também neles.
 
 ## Visual anterior: "Preto e Champanhe" (portal de luxo, desde 22/11/2026)
