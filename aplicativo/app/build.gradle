@@ -1,0 +1,14 @@
+plugins { id "com.android.application" }
+android {
+    namespace "meu.fcosta.app2026"
+    compileSdk 36
+    defaultConfig {
+        applicationId "meu.fcosta.app2026"
+        minSdk 24
+        targetSdk 36
+        // Precisa ser MAIOR que o numero da versao que esta na Play Store (ver no Play Console)
+        versionCode((project.findProperty("codigoVersao") ?: "1000") as Integer)
+        versionName "2.0"
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

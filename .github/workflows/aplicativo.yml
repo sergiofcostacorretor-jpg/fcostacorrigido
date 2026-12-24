@@ -1,0 +1,43 @@
+name: Montar aplicativo Android
+# Monta o aplicativo da Play Store (pasta aplicativo/) e testa o WhatsApp num celular simulado.
+# O arquivo sai SEM assinatura: a chave nunca fica no GitHub.
+on:
+  workflow_dispatch:
+    inputs:
+      codigo:
+        description: "Número da versão (maior que o da Play Store)"
+        default: "1000"
+  push:
+    branches: ["claude/**"]
+    paths: ["aplicativo/**", ".github/workflows/aplicativo.yml"]
+permissions:
+  contents: read
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults: { run: { working-directory: aplicativo } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - run: gradle --no-daemon :app:assembleDebug :zapfalso:assembleDebug :app:bundleRelease :app:lintRelease -PcodigoVersao=${{ inputs.codigo || '1000' }}
+      - uses: actions/upload-artifact@v4
+        with: { name: aplicativo, path: "aplicativo/app/build/outputs/**/*.a[pa][kb]" }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          working-directory: aplicativo
+          script: bash teste.sh
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: fotos-do-teste, path: aplicativo/saida }
