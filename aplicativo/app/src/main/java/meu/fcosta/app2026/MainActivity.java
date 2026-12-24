@@ -22,14 +22,14 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.Toast;
 
-/** Abre o site fcostacorretor.com. Tudo que nao e do site (WhatsApp, telefone, mapas, redes) abre no aplicativo certo. */
+/** Mostra so o site fcostacorretor.com, sem nenhuma barra ou botao por cima (pedido do Sergio, 24/12/2026). Tudo que nao e do site (WhatsApp, telefone, mapas, redes) abre no aplicativo certo. */
 public class MainActivity extends Activity {
     static final String SITE = "https://fcostacorretor.com/";
     static final int ARQUIVO = 7;
 
     WebView web;
     FrameLayout cheia;
-    View barra, videoCheio;
+    View videoCheio;
     WebChromeClient.CustomViewCallback fimVideo;
     ValueCallback<Uri[]> escolha;
     long ultimaAbertura;
@@ -40,9 +40,7 @@ public class MainActivity extends Activity {
         setContentView(R.layout.tela);
         web = findViewById(R.id.web);
         cheia = findViewById(R.id.cheia);
-        barra = findViewById(R.id.barra);
         margens(findViewById(R.id.raiz));
-        findViewById(R.id.inicio).setOnClickListener(v -> web.loadUrl(SITE));
 
         // versao de teste: deixa o teste automatico enxergar a pagina
         if ((getApplicationInfo().flags & android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) WebView.setWebContentsDebuggingEnabled(true);
@@ -157,7 +155,7 @@ public class MainActivity extends Activity {
         public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
             if (r.isForMainFrame()) {
                 v.loadDataWithBaseURL(null, "<meta name=viewport content='width=device-width'><body style='background:#000;color:#fff;font:20px sans-serif;padding:40px;text-align:center'>"
-                        + getString(R.string.sem_internet), "text/html", "utf-8", null);
+                        + getString(R.string.sem_internet) + "<p><a href='" + SITE + "' style='color:#E3CFA4'>" + getString(R.string.tentar) + "</a>", "text/html", "utf-8", null);
             }
         }
     }
@@ -212,7 +210,6 @@ public class MainActivity extends Activity {
             fimVideo = cb;
             cheia.addView(v);
             cheia.setVisibility(View.VISIBLE);
-            barra.setVisibility(View.GONE);
         }
 
         @Override
@@ -223,7 +220,6 @@ public class MainActivity extends Activity {
         if (videoCheio == null) return;
         cheia.removeView(videoCheio);
         cheia.setVisibility(View.GONE);
-        barra.setVisibility(View.VISIBLE);
         videoCheio = null;
         if (fimVideo != null) fimVideo.onCustomViewHidden();
         fimVideo = null;

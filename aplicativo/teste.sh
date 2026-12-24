@@ -11,7 +11,7 @@ adb exec-out screencap -p > $S/1-inicio.png
 python3 - <<'PY'
 import json,re,subprocess,time,urllib.request
 def sh(c): return subprocess.run(c,shell=True,capture_output=True,text=True).stdout
-sh('pip install -q websocket-client')
+sh('pip install -q --break-system-packages websocket-client pillow')
 import websocket
 P='meu.fcosta.app2026'; ok=0; tot=0
 def liga():
@@ -47,5 +47,18 @@ print(f'TOTAL {ok} de {tot}'); open('saida/total.txt','w').write(f'{ok}/{tot}')
 raise SystemExit(0 if ok==tot else 1)
 PY
 R=$?
+set +x
+# fotos pequenas e o arquivo final no registro (para conferir sem baixar nada)
+python3 - <<'PY'
+import base64,glob
+from PIL import Image
+for f in sorted(glob.glob('saida/*.png')):
+    i=Image.open(f).convert('RGB'); i.thumbnail((540,1200)); i.save(f[:-3]+'jpg',quality=70)
+for f in sorted(glob.glob('saida/*.jpg'))+glob.glob('app/build/outputs/bundle/release/*.aab'):
+    d=base64.b64encode(open(f,'rb').read()).decode()
+    print('ARQ_INICIO',f)
+    for k in range(0,len(d),4000): print('ARQ',d[k:k+4000])
+    print('ARQ_FIM')
+PY
 adb logcat -d | grep -iE "AndroidRuntime|FATAL" | tail -20
 exit $R
