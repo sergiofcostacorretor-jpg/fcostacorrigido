@@ -66,5 +66,6 @@ O visual vem de camadas CSS carregadas por último (só aparência, sem mexer na
 
 ## WhatsApp (24/12/2026, pedido do Sérgio)
 - Todo botão de WhatsApp do site abre direto o **FCosta Virtual**: `https://wa.me/5511927614331`. Sem janela no meio e sem "Copiar número".
-- `zap.js` cuida disso em todas as páginas públicas e nos geradores (`painel_adm.html` e `.github/robo/paginas-imoveis.mjs`). Página nova com WhatsApp: pôr `<script src="/zap.js?v=2" defer></script>` antes de `</body>`.
+- `zap.js` cuida disso em todas as páginas públicas e nos geradores (`painel_adm.html` e `.github/robo/paginas-imoveis.mjs`). Página nova com WhatsApp: pôr `<script src="/zap.js?v=3" defer></script>` antes de `</body>`.
+- Site aberto dentro de aplicativo próprio (WebView): `zap.js` chama `whatsapp://` na própria página. Se o aplicativo não aceitar, a marca `fcZapDireto` no localStorage faz a próxima vez usar o wa.me.
 - Exceção: o formulário `/anuncie` ainda envia para o (11) 99350-9109 e não carrega o `zap.js` (ele abriria o WhatsApp antes de conferir os campos).
