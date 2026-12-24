@@ -242,34 +242,27 @@ html body #menu .nav-hd .logo b>span:not(.fc-ver){color:#ffb55c!important}
 html body #menu .nav-hd .menu-btn{margin-right:98px!important}
 }
 
-/* ═══ FUNDO REALISTA (24/12/2026) ═══ tema de imóveis: fachada de tijolos com janelas acesas,
-   floreiras, sacada e lampiões; nas laterais da tela larga, a quina do prédio; e a rua de casas ao entardecer.
-   Imagens feitas em 3D para este site: a fachada repete sem emenda e nada se mexe. */
-html body{background:#8a5a48 url(/casa-parede-dia.webp) 50% 0/1200px 900px repeat!important}
-html body::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:-1!important;pointer-events:none!important;opacity:1!important;transform:none!important;animation:none!important;filter:none!important;background:radial-gradient(80% 55% at 50% -5%,rgba(255,226,170,.42),rgba(255,226,170,0) 72%),radial-gradient(120% 95% at 50% 40%,transparent 52%,rgba(12,16,22,.42))!important}
-@media(max-width:699px){html body{background-size:800px 600px!important}html body section.sec{padding:23px 0!important}}
+/* ═══ FUNDO REALISTA (24/12/2026) ═══ revestimento cerâmico: placas retangulares acetinadas com rejunte,
+   champanhe nas áreas claras e grafite nas escuras. Fundo calmo de propósito: quem chama atenção são os imóveis.
+   Imagens feitas em 3D para este site: repetem sem emenda e nada se mexe. */
+html body{background:#cfc3b0 url(/ceramica-claro.webp) 50% 0/1200px 800px repeat!important}
+html body::before{content:""!important;display:block!important;position:fixed!important;inset:0!important;width:auto!important;height:auto!important;z-index:-1!important;pointer-events:none!important;opacity:1!important;transform:none!important;animation:none!important;filter:none!important;background:radial-gradient(80% 55% at 50% -5%,rgba(255,244,222,.35),rgba(255,244,222,0) 72%),radial-gradient(120% 95% at 50% 40%,transparent 55%,rgba(12,16,22,.22))!important}
+@media(max-width:699px){html body{background-size:840px 560px!important}html body section.sec{padding:23px 0!important}}
 @media(min-width:1200px){
-html body{background:url(/casa-lado-dia.webp) 0 0/192px 900px repeat-y,url(/casa-lado-dia-d.webp) 100% 0/192px 900px repeat-y,#8a5a48 url(/casa-parede-dia.webp) 50% 0/1200px 900px repeat!important}
 html body .sec>.wrap,html body .fc-num>.wrap{width:min(1300px,calc(100% - 156px))!important;max-width:none!important}
 }
 /* texto que ficava solto sobre o fundo ganha uma placa própria */
 html body .fc-num{padding:40px 0 22px!important}
 html body .fc-num>.wrap{border-radius:18px;padding:30px 30px 32px!important;background:var(--par4),var(--esc),linear-gradient(180deg,#f4f6f7,#ced3d7)!important;box-shadow:var(--moldura)}
-html body .page-hero{background:#5b3a2c url(/casa-rua.webp) 50% 42%/cover no-repeat!important;padding:64px 0 104px!important}
+html body .page-hero{background:#55514d url(/ceramica-escuro.webp) 50% 0/1200px 800px repeat!important;padding:44px 0 74px!important}
 html body .page-hero .page-hero-inner{width:min(1180px,calc(100% - 28px))!important;margin:0 auto!important;box-sizing:border-box;border-radius:16px;padding:30px 34px 32px!important;background:var(--par4),var(--esc),linear-gradient(180deg,#f4f6f7,#ced3d7)!important;box-shadow:var(--moldura)}
 html body #estado:not(:empty):has(.estado-erro){width:min(620px,calc(100% - 28px));margin:40px auto!important;box-sizing:border-box;border-radius:16px;padding:34px 26px!important;background:var(--par4),var(--esc),linear-gradient(180deg,#f4f6f7,#ced3d7)!important;box-shadow:var(--moldura)}
 @media(max-width:640px){html body .fc-num>.wrap{width:calc(100% - 16px)!important;padding:26px 16px 24px!important}html body .page-hero .page-hero-inner{padding:26px 22px!important}}
 @media print{html body{background:#fff!important}html body::before{display:none!important}}
-/* no computador a placa do título fica à esquerda e a rua aparece ao lado */
-@media(min-width:1000px){html body .page-hero .page-hero-inner{width:600px!important;margin:0 0 0 max(28px,calc(50% - 590px))!important}}
-@media(max-width:999px){html body .page-hero{background:url(/casa-rua.webp) 50% 0/800px 240px no-repeat,#3b2015 url(/casa-parede-noite.webp) 50% 0/800px 600px repeat!important;padding:206px 0 74px!important}}
-/* celular e tablet: entre um módulo e outro aparece a fachada e, a cada três, a rua de casas */
-@media(max-width:1199px){html body section.sec{padding:84px 0 0!important}html body main>section.sec:nth-of-type(3n+1){padding-top:196px!important;background:url(/casa-rua.webp) 50% 0/734px 220px no-repeat!important}}
-/* fim da página inicial: a rua inteira antes do rodapé */
-html body main:has(>section.sec){padding-bottom:max(30vw,250px)!important;background:url(/casa-rua.webp) 50% 100%/max(100%,834px) auto no-repeat}
-html body main:has(>section.sec)>section.sec:last-of-type{padding-bottom:30px!important}
 /* barra de atalhos do celular: fica sempre parada no lugar (antes sumia e voltava a cada rolagem e parecia piscar) */
 html body :is(#dock,.dock,.barra){transform:translateZ(0)!important;-webkit-backface-visibility:hidden;backface-visibility:hidden}
 html body.nav-aberto #dock{display:none!important}
 @media(hover:none){html body :is(#dock,.dock,.barra) :is(a,button):active{transform:none!important;filter:none!important}}
 html body::before{transform:translateZ(0)!important}
+/* logo redonda em "Atendimento direto, do começo ao fim" (o tamanho fixo da imagem deixava oval) */
+html body .retrato img{aspect-ratio:1/1!important;height:auto!important;object-fit:contain!important}
