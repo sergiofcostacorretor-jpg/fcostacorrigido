@@ -41,4 +41,4 @@ function load(){F.listar().then(function(l){L=l;draw()},function(){document.getE
 load();
 F.publicacoes(12).then(function(p){if(!p.length)return;document.getElementById('ps').hidden=false;
  document.getElementById('p').innerHTML=p.map(function(x){var d=x.criado?new Date(x.criado).toLocaleDateString('pt-BR'):'';return '<a class="pi" href="'+esc(x.link||'#')+'" target="_blank" rel="noopener"><div class="ph" style="'+(x.capa?'background-image:url(\''+esc(x.capa)+'\')':'')+'"></div><div><b>'+esc(x.titulo)+'</b><br><span class="m">'+esc(x.canal||'Geral')+(d?' · '+d:'')+'</span></div></a>'}).join('')},function(){});
-</script><script src="/zap.js?v=3" defer></script></body></html>
+</script><script src="/zap.js?v=4" defer></script></body></html>

@@ -18,6 +18,7 @@
   var APP = ANDROID && !REDE && !STAND && (/; wv\)/i.test(UA) || marcaWebView() || (/Chrome\//.test(UA) && !window.chrome));
   var CHAVE = 'fcZapDireto';
   var tentando = false;
+  var abre = window.open;
 
   function marcaWebView() {
     try { return navigator.userAgentData.brands.some(function (b) { return /WebView/i.test(b.brand); }); } catch (e) { return false; }
@@ -61,12 +62,55 @@
     }, 1200);
   }
 
+  /* Aplicativo FCosta da Play Store (WebView): nao se sabe qual caminho ele aceita, entao tenta um por um
+     e para assim que o WhatsApp abre. A pagina do WhatsApp na internet e so o ultimo recurso. */
+  function escada(num, t, url) {
+    if (tentando) return;
+    tentando = true;
+    solta();
+    var fim = false, quadros = [], q = 'send/?phone=' + num + t, tarefa = 0;
+    function para() {
+      if (fim) return;
+      fim = true; tentando = false; clearTimeout(tarefa);
+      document.removeEventListener('visibilitychange', v);
+      window.removeEventListener('pagehide', para);
+      window.removeEventListener('blur', para);
+      setTimeout(function () { quadros.forEach(function (f) { if (f.parentNode) f.parentNode.removeChild(f); }); }, 500);
+    }
+    function v() { if (document.hidden) { marca(''); para(); } }
+    function quadro(u) {
+      var f = document.createElement('iframe');
+      f.style.display = 'none'; f.src = u; quadros.push(f); document.body.appendChild(f);
+    }
+    var passos = [
+      function () { quadro('intent://' + q + '#Intent;scheme=whatsapp;package=com.whatsapp;end'); },
+      function () { quadro('whatsapp://' + q); }
+    ];
+    /* este troca a pagina: se ja falhou uma vez neste aparelho, pula */
+    if (!falhou()) passos.push(function () { marca('1'); location.href = 'whatsapp://' + q; });
+    passos.push(function () {
+      if (passos.length === 4) marca(''); /* a pagina nao caiu: pode tentar de novo da proxima vez */
+      para(); solta();
+      var w = null;
+      try { w = abre.call(window, url, '_blank'); } catch (e) { }
+      if (!w) location.href = url;
+    });
+    document.addEventListener('visibilitychange', v);
+    window.addEventListener('pagehide', para);
+    window.addEventListener('blur', para);
+    (function anda(i) {
+      if (fim) return;
+      try { passos[i](); } catch (e) { }
+      if (i + 1 < passos.length) tarefa = setTimeout(function () { anda(i + 1); }, 800);
+    })(0);
+  }
+
   /* devolve true quando tratou o link; false deixa o navegador abrir normalmente */
   window.zapAbre = function (url) {
     var m = String(url || '').match(/^https:\/\/wa\.me\/(\d{10,15})(?:\?text=(.*))?$/);
     if (!m) return false;
     var t = m[2] ? '&text=' + m[2] : '', esq = 'whatsapp://send?phone=' + m[1] + t;
-    if (APP && !falhou()) { solta(); marca('1'); tenta(esq, url, true); return true; }
+    if (APP) { escada(m[1], t, url); return true; }
     if (ANDROID && (STAND || (!EMBUTIDO && !APP))) {
       solta();
       location.href = 'intent://send?phone=' + m[1] + t + '#Intent;scheme=whatsapp;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
@@ -84,7 +128,6 @@
     if (window.zapAbre(a.href)) e.preventDefault();
   }, true);
 
-  var abre = window.open;
   window.open = function (u) {
     try { if (typeof u === 'string' && window.zapAbre(u)) return null; } catch (e) { }
     return abre.apply(window, arguments);

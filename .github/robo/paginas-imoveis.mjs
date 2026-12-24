@@ -139,7 +139,7 @@ if (posts) {
       + '<div class="dt">' + escH([p.autor || "Sérgio Costa", dataBR(p.data)].filter(Boolean).join(" · ")) + '</div><article>' + corpo(p.conteudo) + '</article>'
       + '<div class="cta"><p>Ficou com alguma dúvida? Fale direto com o corretor Sérgio Costa.</p><a class="btn" href="https://wa.me/5511927614331?text=' + encodeURIComponent("Olá! Li o artigo \"" + tit + "\" no site e quero tirar uma dúvida.") + '">Falar no WhatsApp</a></div>'
       + '<div class="mais"><a href="/comprar">Imóveis à venda</a><a href="/financiamento">Simular financiamento</a><a href="/avaliacao">Avaliação de imóvel</a><a href="/imoveis-na-zona-leste-sp">Imóveis na Zona Leste</a><a href="/blog">Mais artigos</a></div></main>'
-      + '<footer>FCosta Corretor de Imóveis · Sérgio Costa · CRECI-SP 294791-F · CNAI 52708 · <a href="https://wa.me/5511927614331">(11) 92761-4331</a></footer><script src="/sair-fixo.js" defer></script><script src="/zap.js?v=3" defer></script></body></html>';
+      + '<footer>FCosta Corretor de Imóveis · Sérgio Costa · CRECI-SP 294791-F · CNAI 52708 · <a href="https://wa.me/5511927614331">(11) 92761-4331</a></footer><script src="/sair-fixo.js" defer></script><script src="/zap.js?v=4" defer></script></body></html>';
     fs.mkdirSync("artigos/" + p._s, { recursive: true });
     const arq = "artigos/" + p._s + "/index.html";
     if (!fs.existsSync(arq) || fs.readFileSync(arq, "utf8") !== h) fs.writeFileSync(arq, h);
