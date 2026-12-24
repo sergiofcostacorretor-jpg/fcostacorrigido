@@ -25,9 +25,13 @@ def ev(js,g=True):
         m=json.loads(w.recv())
         if m.get('id')==1: w.close(); return m.get('result',{}).get('result',{}).get('value')
 def caso(nome,url,js,foto=None):
-    global ok,tot; tot+=1
+    global tot; tot+=1
+    try: caso1(nome,url,js,foto)
+    except Exception as e: print('RESULTADO FALHOU',nome,'|',repr(e),flush=True); sh(f'adb exec-out screencap -p > saida/erro{tot}.png')
+def caso1(nome,url,js,foto):
+    global ok
     sh(f'adb shell am start -n {P}/.MainActivity'); time.sleep(3)
-    if url: ev(f"FCSairFixo&&FCSairFixo.liberar();location.href='{url}'"); time.sleep(20)
+    if url: ev(f"window.FCSairFixo&&FCSairFixo.liberar();setTimeout(()=>location.href='{url}',300);1"); time.sleep(20)
     sh('adb logcat -c'); r=ev(js); time.sleep(7)
     l=re.findall(r'telefone=.*',sh('adb logcat -d -s ZAPFALSO:I'))
     foco=sh("adb shell dumpsys activity activities | grep -m1 -iE 'topResumedActivity|mResumedActivity'").strip()
@@ -41,8 +45,8 @@ print('versao do WebView:', ev('navigator.userAgent'))
 caso('pagina inicial',None,B,'2-conversa')
 caso('pagina de imovel','/comprar-sobrado-cidade-kemel-fcv006/',B)
 caso('lancamento Vila Carrao','/lancamento-vila-carrao-fcl004/',B)
-caso('link direto wa.me sem zap.js','/comprar',"location.href='https://wa.me/5511927614331?text=Ol%C3%A1%20teste%20%26%20mais';1")
-caso('outra aba','/comprar',"document.body.insertAdjacentHTML('beforeend','<a id=zz target=_blank href=\"https://api.whatsapp.com/send?phone=5511927614331&text=oi\">x</a>');zz.click();1")
+caso('link direto wa.me sem zap.js','/comprar',"setTimeout(()=>{location.href='https://wa.me/5511927614331?text=Ol%C3%A1%20teste%20%26%20mais'},300);1")
+caso('outra aba','/comprar',"document.body.insertAdjacentHTML('beforeend','<a id=zz target=_blank href=\"https://api.whatsapp.com/send?phone=5511927614331&text=oi\">x</a>');setTimeout(()=>zz.click(),300);1")
 print(f'TOTAL {ok} de {tot}'); open('saida/total.txt','w').write(f'{ok}/{tot}')
 raise SystemExit(0 if ok==tot else 1)
 PY
