@@ -69,3 +69,7 @@ O visual vem de camadas CSS carregadas por último (só aparência, sem mexer na
 - `zap.js` cuida disso em todas as páginas públicas e nos geradores (`painel_adm.html` e `.github/robo/paginas-imoveis.mjs`). Página nova com WhatsApp: pôr `<script src="/zap.js?v=4" defer></script>` antes de `</body>`.
 - Aplicativo FCosta da Play Store (`meu.fcosta.app2026`, WebView; clientes usam): a função `escada()` do `zap.js` tenta quatro caminhos, um por um, e só no fim cai na página do WhatsApp, que o Sérgio não quer ver. A marca `fcZapDireto` no localStorage pula o caminho que derruba a página.
 - Exceção: o formulário `/anuncie` ainda envia para o (11) 99350-9109 e não carrega o `zap.js` (ele abriria o WhatsApp antes de conferir os campos).
+
+## Botão "Voltar para Home" (25/12/2026, pedido do Sérgio)
+- `inicio.js` põe o mesmo botão fixo, embaixo à esquerda, em todas as páginas, menos na inicial e no Painel ADM. É principalmente para o aplicativo FCosta, que só mostra o site; o aplicativo não precisa mudar.
+- Página nova: pôr `<script src="/inicio.js?v=1" defer></script>` antes de `</body>`. Os geradores (`painel_adm.html` e `.github/robo/paginas-imoveis.mjs`) já colocam.

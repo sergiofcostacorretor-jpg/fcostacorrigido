@@ -155,5 +155,5 @@ let lk=setTimeout(()=>{$("lockt").textContent="Não foi possível verificar o ac
 try{firebase.initializeApp({apiKey:'AIzaSyBo3zQ-yUNJ2Zk9d6jkEpslF-bsrFcRu8I',authDomain:'fcosta2026-847c3.firebaseapp.com',projectId:'fcosta2026-847c3',appId:'1:131225040087:web:d468aad3d80bd26aaa2c92'});firebase.auth().onAuthStateChanged(u=>{clearTimeout(lk);if(u){$("lock").remove();if(self!==top)parent.postMessage({t:"fc-pedir-imoveis"},location.origin)}else{$("lockt").textContent="Faça login no Painel ADM para usar o agente.";$("locka").style.display="inline-block"}})}catch(e){}
 upd();lista();msgs();
 </script>
-</body>
+<script src="/inicio.js?v=1" defer></script></body>
 </html>
