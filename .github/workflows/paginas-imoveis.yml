@@ -55,6 +55,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12
         run: node .github/robo/video-auto.mjs fazer
+      - name: Guardar cópia das fotos no próprio site
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node .github/robo/guarda-fotos.mjs
       - name: Gerar páginas
         run: node .github/robo/paginas-imoveis.mjs
       - name: Enviar se mudou
