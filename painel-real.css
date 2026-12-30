@@ -266,3 +266,6 @@ html body.nav-aberto #dock{display:none!important}
 html body::before{transform:translateZ(0)!important}
 /* logo redonda em "Atendimento direto, do começo ao fim" (o tamanho fixo da imagem deixava oval) */
 html body .retrato img{aspect-ratio:1/1!important;height:auto!important;object-fit:contain!important}
+/* 30/12/2026: fotos com a faixa de logo e celular (/logo-NN.jpg) aparecem inteiras, sem cortar a faixa */
+html body:has(>header>a.lg) main .gal img[src*="/logo-"]{object-fit:contain!important;background:#15181b!important}
+@media(max-width:899px){html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img{aspect-ratio:1/1!important}}
