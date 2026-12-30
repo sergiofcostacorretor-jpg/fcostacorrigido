@@ -266,6 +266,13 @@ html body.nav-aberto #dock{display:none!important}
 html body::before{transform:translateZ(0)!important}
 /* logo redonda em "Atendimento direto, do começo ao fim" (o tamanho fixo da imagem deixava oval) */
 html body .retrato img{aspect-ratio:1/1!important;height:auto!important;object-fit:contain!important}
-/* 30/12/2026: fotos com a faixa de logo e celular (/logo-NN.jpg) aparecem inteiras, sem cortar a faixa */
+/* 30/12/2026: fotos em pé 9:16 com logo e celular (/logo-NN.jpg) aparecem inteiras. No computador: capa + 3 fotos em pé */
 html body:has(>header>a.lg) main .gal img[src*="/logo-"]{object-fit:contain!important;background:#15181b!important}
-@media(max-width:899px){html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img{aspect-ratio:1/1!important}}
+@media(max-width:899px){html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img{aspect-ratio:9/16!important;max-height:none!important}}
+@media(min-width:900px){
+html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]){grid-template-columns:1.6fr 1fr 1fr 1fr;grid-template-rows:auto;height:auto}
+html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img{aspect-ratio:9/16!important;height:auto!important}
+html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img:first-child{grid-row:auto;aspect-ratio:auto!important;height:0!important;min-height:100%!important}
+html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img:nth-child(n+5){display:none}}
+html body:has(>header>a.lg) main .fotos:has(img[src*="/logo-"]) .cnt{top:12px!important;bottom:auto!important}
+@media(max-width:899px){html body:has(>header>a.lg) main .gal img[src*="fcl002/01."]{object-position:0 50%!important}}
