@@ -583,7 +583,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
 .logo b .fc-ver{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 10px;border-radius:999px;background:#C9A96E;color:#0C0C0C!important;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;position:relative;top:-2px}@media(max-width:400px){.logo b .fc-ver{font-size:12px;padding:4px 8px;margin-left:8px}}
 </style>
 <script src="/videos/auto.js" defer></script><script src="/icones.js?v=1" defer></script>
-<link rel="stylesheet" href="/painel-real.css?v=7"><script src="/foto-copia.js?v=1"></script></head>
+<link rel="stylesheet" href="/painel-real.css?v=7"><link rel="stylesheet" href="/home-simples.css?v=1"><script src="/foto-copia.js?v=1"></script></head>
 <body>
 
 <!-- ícones -->
@@ -663,8 +663,6 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
       <a href="/blog" data-m="pg-blog"><span class="mi"><svg class="ic"><use href="#i-book"/></svg></span>Blog</a>
       <a href="/galeria" data-m="pg-galeria"><span class="mi"><svg class="ic"><use href="#i-img"/></svg></span>Galeria</a>
       <a href="/tv_costa" data-m="pg-videos"><span class="mi"><svg class="ic"><use href="#i-play"/></svg></span>Vídeos</a>
-      <a href="/politica" data-m="pg-privacidade"><span class="mi"><svg class="ic"><use href="#i-lock"/></svg></span>Política de privacidade</a>
-      <a href="/certificado" data-m="pg-condicoes"><span class="mi"><svg class="ic"><use href="#i-shield"/></svg></span>Condições de uso</a>
     </div></details></li>
     <li><a href="/anuncie">Anunciar</a></li>
     <li><a href="#contato">Contato</a></li>
@@ -692,7 +690,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
    <div>
     <span class="eyebrow">Zona Leste de SP &amp; Alto Tietê</span>
     <h1>Imóveis no Itaim Paulista e região: seu próximo endereço começa <em class="gold">aqui.</em></h1>
-    <p class="lead">Comprar, alugar ou investir com um corretor que acompanha você do primeiro contato até a chave na mão — sem intermediários.</p>
+    <p class="lead">Fale direto com o corretor, do primeiro contato até a chave na mão.</p>
     <div class="hero-acoes">
      <a class="btn btn-gold" href="#imoveis">Ver imóveis disponíveis <svg class="ic"><use href="#i-arrow"/></svg></a>
      <a class="btn btn-ghost" href="https://wa.me/5511927614331?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20falar%20sobre%20um%20im%C3%B3vel." target="_blank" rel="noopener"><svg class="ic f"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
@@ -723,10 +721,11 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
      <button type="button" aria-pressed="false" data-bcat="aluguel">Alugar</button>
     </div>
     <div class="bx-row">
-     <div class="fld fld-q"><label for="bQ">O que você procura?</label><input id="bQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Código, bairro, casa 2 quartos, financiamento…"></div>
-     <div class="fld"><label for="bTipo">Tipo de imóvel</label><select id="bTipo"><option value="">Todos os tipos</option></select><svg class="ic chev"><use href="#i-down"/></svg></div>
-     <div class="fld"><label for="bLocal">Bairro ou cidade</label><select id="bLocal"><option value="">Todas as regiões</option></select><svg class="ic chev"><use href="#i-down"/></svg></div>
-     <div class="fld"><label for="bPreco">Valor até</label><select id="bPreco"><option value="">Qualquer valor</option><option value="200000">R$ 200 mil</option><option value="350000">R$ 350 mil</option><option value="500000">R$ 500 mil</option><option value="800000">R$ 800 mil</option><option value="1500000">R$ 1,5 milhão</option></select><svg class="ic chev"><use href="#i-down"/></svg></div>
+     <div class="fld fld-q"><label for="bQ">O que você procura?</label><input id="bQ" type="search" autocomplete="off" enterkeyhint="search" placeholder="Bairro, casa, código…"></div>
+     <button type="button" class="bx-mais" id="bMais" aria-expanded="false">Mais filtros <svg class="ic"><use href="#i-down"/></svg></button>
+     <div class="fld fld-x"><label for="bTipo">Tipo de imóvel</label><select id="bTipo"><option value="">Todos os tipos</option></select><svg class="ic chev"><use href="#i-down"/></svg></div>
+     <div class="fld fld-x"><label for="bLocal">Bairro ou cidade</label><select id="bLocal"><option value="">Todas as regiões</option></select><svg class="ic chev"><use href="#i-down"/></svg></div>
+     <div class="fld fld-x"><label for="bPreco">Valor até</label><select id="bPreco"><option value="">Qualquer valor</option><option value="200000">R$ 200 mil</option><option value="350000">R$ 350 mil</option><option value="500000">R$ 500 mil</option><option value="800000">R$ 800 mil</option><option value="1500000">R$ 1,5 milhão</option></select><svg class="ic chev"><use href="#i-down"/></svg></div>
      <button class="btn btn-gold" type="submit"><svg class="ic"><use href="#i-search"/></svg>Buscar</button>
     </div>
    </div>
@@ -735,18 +734,6 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
  </div>
  <span class="scroll-cue" aria-hidden="true"></span>
 </section>
-
-<!-- TOURS EM VÍDEO: tours dos imóveis (Painel ADM: tourMp4) + tours publicados pela Central FCosta (Firebase: fcosta_tour) -->
-<section class="sec" id="tour" hidden>
- <div class="wrap">
-  <div class="sec-hd rv">
-   <div><span class="eyebrow">Por dentro dos imóveis</span><h2>Tours em <em class="gold">vídeo</em></h2><p class="lead">Conheça cada imóvel em vídeo antes da visita. Toque para assistir com som.</p></div>
-   <div class="carr-nav"><button type="button" id="tvPrev" aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="tvNext" aria-label="Próximo"><svg class="ic"><use href="#i-right"/></svg></button></div>
-  </div>
-  <div class="tv-row" id="tvRow"></div>
- </div>
-</section>
-<div class="tv-md" id="tvMd" role="dialog" aria-modal="true" aria-label="Tour em vídeo" hidden></div>
 
 <!-- CAMINHOS -->
 <section class="sec" id="caminhos" style="padding-bottom:0">
@@ -761,31 +748,11 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
  </div>
 </section>
 
-<!-- CARDS DA HOME: criados pelo Painel ADM, aba "Cards da Home" (Firebase: fcosta_config/home_cards) -->
-<section class="sec" id="hcards" hidden>
- <div class="wrap">
-  <div class="sec-hd rv"><div><span class="eyebrow">Novidades</span><h2>Em <em class="gold">destaque</em></h2></div></div>
-  <div class="hc-grade" id="hcGrade"></div>
- </div>
-</section>
-<div class="hc-md" id="hcMd" role="dialog" aria-modal="true" aria-label="Card em destaque" hidden></div>
-
-<!-- DESTAQUES -->
-<section class="sec" id="destaques" hidden>
- <div class="wrap">
-  <div class="sec-hd rv">
-   <div><span class="eyebrow">Seleção do corretor</span><h2>Imóveis em <em class="gold">destaque</em></h2></div>
-   <div class="carr-nav"><button type="button" id="carPrev" aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="carNext" aria-label="Próximo"><svg class="ic"><use href="#i-right"/></svg></button></div>
-  </div>
-  <div class="carr" id="destGrade"></div>
- </div>
-</section>
-
 <!-- TODOS OS IMÓVEIS -->
 <section class="sec explorar" id="imoveis">
  <div class="wrap">
   <div class="sec-hd rv">
-   <div><span class="eyebrow">Catálogo atualizado</span><h2>Imóveis <em class="gold">disponíveis</em></h2><p class="lead">Filtre por categoria, tipo e região. Toque no imóvel para ver todas as fotos, o vídeo e os detalhes.</p></div>
+   <div><span class="eyebrow">Catálogo atualizado</span><h2>Imóveis <em class="gold">disponíveis</em></h2><p class="lead">Toque no imóvel para ver fotos, vídeo e detalhes.</p></div>
   </div>
   <div class="ex-bar">
    <div class="seg" id="exSeg" role="group" aria-label="Categoria">
@@ -813,22 +780,52 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
  </div>
 </section>
 
-<!-- GALERIA -->
-<section class="sec" id="galeria" data-h="pg-galeria" hidden>
+<!-- TOURS EM VÍDEO: tours dos imóveis (Painel ADM: tourMp4) + tours publicados pela Central FCosta (Firebase: fcosta_tour) -->
+<section class="sec" id="tour" hidden>
  <div class="wrap">
   <div class="sec-hd rv">
-   <div><span class="eyebrow">Por dentro dos imóveis</span><h2>Galeria de <em class="gold">fotos</em></h2></div>
-   <a class="btn btn-ghost" href="/galeria">Ver galeria completa <svg class="ic"><use href="#i-arrow"/></svg></a>
+   <div><span class="eyebrow">Por dentro dos imóveis</span><h2>Tours em <em class="gold">vídeo</em></h2><p class="lead">Toque para assistir com som.</p></div>
+   <div class="carr-nav"><button type="button" id="tvPrev" aria-label="Anterior"><svg class="ic"><use href="#i-left"/></svg></button><button type="button" id="tvNext" aria-label="Próximo"><svg class="ic"><use href="#i-right"/></svg></button></div>
   </div>
-  <div class="mos" id="gFotos"></div>
+  <div class="tv-row" id="tvRow"></div>
+ </div>
+</section>
+<div class="tv-md" id="tvMd" role="dialog" aria-modal="true" aria-label="Tour em vídeo" hidden></div>
+
+<!-- ANUNCIE SEU IMÓVEL (captação fixa: /anuncie) -->
+<section class="sec" id="anuncie" style="padding-top:clamp(40px,6vw,70px)">
+ <div class="wrap">
+  <div class="faixa rv">
+   <div><h2>Quer vender ou alugar o seu imóvel?</h2><p>Mande os dados e as fotos. Eu avalio, divulgo e cuido de tudo.</p></div>
+   <div class="acts"><a class="btn btn-dark" href="/anuncie">Anunciar meu imóvel <svg class="ic"><use href="#i-arrow"/></svg></a></div>
+  </div>
  </div>
 </section>
 
-<!-- BLOG -->
-<section class="sec" id="h-blog" data-h="pg-blog" hidden>
+<!-- SERVIÇOS -->
+<section class="sec" id="servicos">
  <div class="wrap">
-  <div class="sec-hd rv"><div><span class="eyebrow">Blog FCosta</span><h2>Artigos e <em class="gold">dicas</em></h2></div><a class="btn btn-ghost" href="/blog">Ver o blog completo <svg class="ic"><use href="#i-arrow"/></svg></a></div>
-  <div class="hb-grade" id="hBlogGrade"></div>
+  <div class="sec-hd rv"><div><span class="eyebrow">Muito além da venda</span><h2>Como posso <em class="gold">ajudar</em></h2></div></div>
+  <div class="svc" id="servLista">
+   <a class="item rv" data-h="pg-financiamento" href="/financiamento"><span class="si"><svg class="ic"><use href="#i-cash"/></svg></span><div><h3>Financiamento <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Simule parcelas e entenda o caminho até a aprovação.</p></div></a>
+   <a class="item rv" data-h="pg-avaliacao" href="/avaliacao"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><h3>Avaliação gratuita <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Saiba quanto vale o seu imóvel antes de vender ou alugar.</p></div></a>
+   <a class="item rv" data-h="pg-ptam" href="/ptam"><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><div><h3>PTAM — Laudo de avaliação <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Parecer técnico com metodologia e normas, para banco, inventário ou Justiça.</p></div></a>
+   <a class="item rv" data-h="pg-documentacao" href="/documentacao-imoveis"><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><div><h3>Documentação <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Entenda os documentos de compra, venda e locação.</p></div></a>
+  </div>
+  <details class="svc-mais"><summary><span class="btn btn-ghost">Ver todos os serviços <svg class="ic"><use href="#i-down"/></svg></span></summary>
+  <div class="svc" id="contLista">
+   <a class="item" data-h="pg-laudo-ia" href="/laudo-ia.html"><span class="si"><svg class="ic"><use href="#i-spark"/></svg></span><div><h3>Laudo e autorização com IA <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Gere laudos e autorizações com apoio de inteligência artificial.</p></div></a>
+   <a class="item" data-h="pg-judicial" href="/judicial"><span class="si"><svg class="ic"><use href="#i-scale"/></svg></span><div><h3>Consultoria judicial <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Avaliação e perícia para processos, partilhas e ações judiciais.</p></div></a>
+   <a class="item" data-h="pg-reajuste" href="/calculadora-reajuste"><span class="si"><svg class="ic"><use href="#i-calc"/></svg></span><div><h3>Calculadora de reajuste <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Calcule o reajuste do aluguel por IPCA ou IGP-M.</p></div></a>
+   <a class="item" data-h="pg-cartorio" href="/cartorio"><span class="si"><svg class="ic"><use href="#i-stamp"/></svg></span><div><h3>Cartório <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Registros, escrituras e certidões: o que fazer em cada etapa.</p></div></a>
+   <a class="item" data-h="pg-inquilinato" href="/inquilino"><span class="si"><svg class="ic"><use href="#i-key"/></svg></span><div><h3>Inquilinato <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Informação clara para quem aluga e para quem tem imóvel alugado.</p></div></a>
+   <a class="item" href="/portal-do-investidor"><span class="si"><svg class="ic"><use href="#i-trend"/></svg></span><div><h3>Portal do investidor <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Oportunidades para quem quer investir em imóveis.</p></div></a>
+   <a class="item" href="/panfletos"><span class="si"><svg class="ic"><use href="#i-flyer"/></svg></span><div><h3>Panfletos <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Ofertas e materiais de divulgação para baixar e compartilhar.</p></div></a>
+   <a class="item" data-h="pg-blog" href="/blog"><span class="si"><svg class="ic"><use href="#i-book"/></svg></span><div><h3>Blog <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Dicas e novidades do mercado imobiliário.</p></div></a>
+   <a class="item" data-h="pg-legislacao" href="/legislacao"><span class="si"><svg class="ic"><use href="#i-law"/></svg></span><div><h3>Legislação imobiliária <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Leis e normas que valem para compra, venda e locação.</p></div></a>
+   <a class="item" data-h="pg-galeria" href="/galeria"><span class="si"><svg class="ic"><use href="#i-img"/></svg></span><div><h3>Galeria <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Fotos dos imóveis.</p></div></a>
+   <a class="item" data-h="pg-videos" href="/tv_costa"><span class="si"><svg class="ic"><use href="#i-play"/></svg></span><div><h3>Vídeos <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Tours e conteúdos em vídeo.</p></div></a>
+  </div></details>
  </div>
 </section>
 
@@ -848,66 +845,14 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
  </div>
 </section>
 
-<!-- FAIXA -->
-<section class="sec" style="padding-top:clamp(40px,6vw,70px)">
+<!-- CARDS DA HOME: criados pelo Painel ADM, aba "Cards da Home" (Firebase: fcosta_config/home_cards) -->
+<section class="sec" id="hcards" hidden>
  <div class="wrap">
-  <div class="faixa rv">
-   <div><h2>Não achou o imóvel ideal?</h2><p>Conte o que você precisa — região, valor, número de quartos. Eu procuro para você e aviso assim que surgir uma boa oportunidade.</p></div>
-   <div class="acts"><a class="btn btn-dark" href="#contato">Pedir minha busca <svg class="ic"><use href="#i-arrow"/></svg></a></div>
-  </div>
+  <div class="sec-hd rv"><div><span class="eyebrow">Novidades</span><h2>Em <em class="gold">destaque</em></h2></div></div>
+  <div class="hc-grade" id="hcGrade"></div>
  </div>
 </section>
-
-<!-- ANUNCIE SEU IMÓVEL (captação fixa: /anuncie) -->
-<section class="sec" id="anuncie" style="padding-top:clamp(40px,6vw,70px)">
- <div class="wrap">
-  <div class="faixa rv">
-   <div><h2>Quer vender ou alugar o seu imóvel?</h2><p>Mande os dados e as fotos em poucos minutos, sem compromisso. Eu avalio, divulgo e cuido de tudo até a venda ou a locação.</p></div>
-   <div class="acts"><a class="btn btn-dark" href="/anuncie">Anunciar meu imóvel <svg class="ic"><use href="#i-arrow"/></svg></a></div>
-  </div>
- </div>
-</section>
-
-<!-- COMO FUNCIONA -->
-<section class="sec claro" id="como">
- <div class="wrap">
-  <div class="sec-hd rv"><div><span class="eyebrow">Do primeiro contato à chave</span><h2>Como eu <em>trabalho</em> com você</h2></div><p class="lead">Um processo claro, com cada etapa explicada — custos, documentos e prazos, sem surpresas.</p></div>
-  <div class="passos">
-   <div class="passo rv"><h3>Conversa</h3><p>Você me conta o que procura pelo WhatsApp. Entendo o perfil, a região e o orçamento.</p></div>
-   <div class="passo rv d1"><h3>Seleção e visitas</h3><p>Separo as melhores opções e acompanho você nas visitas, com vídeo e fotos de cada imóvel.</p></div>
-   <div class="passo rv d2"><h3>Proposta e crédito</h3><p>Negocio a proposta e cuido da simulação e aprovação do financiamento.</p></div>
-   <div class="passo rv d3"><h3>Documentos e chave</h3><p>Confiro a documentação, acompanho contrato e cartório até a entrega das chaves.</p></div>
-  </div>
- </div>
-</section>
-
-<!-- SERVIÇOS -->
-<section class="sec" id="servicos">
- <div class="wrap">
-  <div class="sec-hd rv"><div><span class="eyebrow">Muito além da venda</span><h2>Serviços para <em class="gold">cada etapa</em></h2></div><p class="lead">Ferramentas e consultoria para quem compra, vende, aluga ou investe.</p></div>
-  <div class="svc" id="servLista">
-   <a class="item rv" data-h="pg-financiamento" href="/financiamento"><span class="si"><svg class="ic"><use href="#i-cash"/></svg></span><div><h3>Financiamento <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Simule parcelas e entenda o caminho até a aprovação.</p></div></a>
-   <a class="item rv" data-h="pg-avaliacao" href="/avaliacao"><span class="si"><svg class="ic"><use href="#i-check"/></svg></span><div><h3>Avaliação gratuita <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Saiba quanto vale o seu imóvel antes de vender ou alugar.</p></div></a>
-   <a class="item rv" data-h="pg-ptam" href="/ptam"><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><div><h3>PTAM — Laudo de avaliação <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Parecer técnico com metodologia e normas, para banco, inventário ou Justiça.</p></div></a>
-   <a class="item rv" data-h="pg-laudo-ia" href="/laudo-ia.html"><span class="si"><svg class="ic"><use href="#i-spark"/></svg></span><div><h3>Laudo e autorização com IA <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Gere laudos e autorizações com apoio de inteligência artificial.</p></div></a>
-   <a class="item rv" data-h="pg-judicial" href="/judicial"><span class="si"><svg class="ic"><use href="#i-scale"/></svg></span><div><h3>Consultoria judicial <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Avaliação e perícia para processos, partilhas e ações judiciais.</p></div></a>
-   <a class="item rv" data-h="pg-reajuste" href="/calculadora-reajuste"><span class="si"><svg class="ic"><use href="#i-calc"/></svg></span><div><h3>Calculadora de reajuste <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Calcule o reajuste do aluguel por IPCA ou IGP-M.</p></div></a>
-   <a class="item rv" data-h="pg-cartorio" href="/cartorio"><span class="si"><svg class="ic"><use href="#i-stamp"/></svg></span><div><h3>Cartório <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Registros, escrituras e certidões: o que fazer em cada etapa.</p></div></a>
-   <a class="item rv" data-h="pg-inquilinato" href="/inquilino"><span class="si"><svg class="ic"><use href="#i-key"/></svg></span><div><h3>Inquilinato <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Informação clara para quem aluga e para quem tem imóvel alugado.</p></div></a>
-   <a class="item rv" data-h="pg-documentacao" href="/documentacao-imoveis"><span class="si"><svg class="ic"><use href="#i-doc"/></svg></span><div><h3>Documentação <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Entenda os documentos de compra, venda e locação.</p></div></a>
-   <a class="item rv" href="/portal-do-investidor"><span class="si"><svg class="ic"><use href="#i-trend"/></svg></span><div><h3>Portal do investidor <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Oportunidades para quem quer investir em imóveis.</p></div></a>
-   <a class="item rv" href="/panfletos"><span class="si"><svg class="ic"><use href="#i-flyer"/></svg></span><div><h3>Panfletos <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Ofertas e materiais de divulgação para baixar e compartilhar.</p></div></a>
-  </div>
-
-  <h3 class="svc-sub rv">Conteúdo e parcerias</h3>
-  <div class="svc" id="contLista">
-   <a class="item rv" data-h="pg-blog" href="/blog"><span class="si"><svg class="ic"><use href="#i-book"/></svg></span><div><h3>Blog <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Dicas e novidades do mercado imobiliário.</p></div></a>
-   <a class="item rv" data-h="pg-legislacao" href="/legislacao"><span class="si"><svg class="ic"><use href="#i-law"/></svg></span><div><h3>Legislação imobiliária <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Leis e normas que valem para compra, venda e locação.</p></div></a>
-   <a class="item rv" data-h="pg-galeria" href="/galeria"><span class="si"><svg class="ic"><use href="#i-img"/></svg></span><div><h3>Galeria <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Fotos dos imóveis.</p></div></a>
-   <a class="item rv" data-h="pg-videos" href="/tv_costa"><span class="si"><svg class="ic"><use href="#i-play"/></svg></span><div><h3>Vídeos <svg class="ic"><use href="#i-arrow"/></svg></h3><p>Tours e conteúdos em vídeo.</p></div></a>
-  </div>
- </div>
-</section>
+<div class="hc-md" id="hcMd" role="dialog" aria-modal="true" aria-label="Card em destaque" hidden></div>
 
 <!-- SOBRE -->
 <section class="sec claro" id="sobre">
@@ -920,35 +865,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
    <span class="eyebrow">Quem atende você</span>
    <h2>Atendimento <em>direto</em>, do começo ao fim</h2>
    <p>Sou Sergio Fernandes da Costa, corretor de imóveis. Você fala direto comigo, sem intermediários, do primeiro contato até a assinatura.</p>
-   <p class="quote">“Explico cada etapa, os custos e os documentos — para você decidir com tranquilidade.”</p>
-   <div class="creds">
-    <span><svg class="ic"><use href="#i-shield"/></svg>CRECI-SP 294791-F</span>
-    <span><svg class="ic"><use href="#i-check"/></svg>Avaliador CNAI 52708</span>
-    <span><svg class="ic"><use href="#i-doc"/></svg>Laudos PTAM</span>
-   </div>
    <p class="cred-nota">O CNAI é o <b>Cadastro Nacional de Avaliadores Imobiliários</b> do COFECI. Por isso, além de vender e alugar, posso dizer quanto o seu imóvel vale de verdade, com parecer técnico (PTAM).</p>
-  </div>
- </div>
-</section>
-
-<!-- IMÓVEIS POR REGIÃO -->
-<section class="sec" id="regioes" style="padding-bottom:0">
- <div class="wrap">
-  <div class="sec-hd rv"><div><span class="eyebrow">Onde você quer morar</span><h2>Imóveis por <em class="gold">região</em></h2></div><p class="lead">Veja o que tenho em cada região e fale direto comigo.</p></div>
-  <div class="regs rv">
-   <a href="/imoveis-no-itaim-paulista">Itaim Paulista</a>
-   <a href="/imoveis-em-guaianases">Guaianases</a>
-   <a href="/imoveis-em-ferraz-de-vasconcelos">Ferraz de Vasconcelos</a>
-   <a href="/imoveis-em-suzano">Suzano</a>
-   <a href="/imoveis-na-praia-grande">Praia Grande</a>
-   <a href="/imoveis-na-zona-leste-sp">Zona Leste de SP</a>
-   <a href="/imoveis-na-cidade-kemel">Cidade Kemel</a>
-   <a href="/imoveis-em-sao-miguel-paulista">São Miguel Paulista</a>
-   <a href="/imoveis-em-itaquera">Itaquera</a>
-   <a href="/imoveis-em-sao-mateus">São Mateus</a>
-   <a href="/imoveis-no-alto-tiete">Alto Tietê</a>
-   <a href="/imoveis-em-itaquaquecetuba">Itaquaquecetuba</a>
-   <a href="/imoveis-em-mogi-das-cruzes">Mogi das Cruzes</a>
   </div>
  </div>
 </section>
@@ -956,8 +873,9 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
 <!-- PERGUNTAS FREQUENTES -->
 <section class="sec" id="perguntas">
  <div class="wrap">
-  <div class="sec-hd rv"><div><span class="eyebrow">Tire suas dúvidas</span><h2>Perguntas <em class="gold">frequentes</em></h2></div><p class="lead">Respostas rápidas de quem compra, vende ou aluga na Zona Leste e região.</p></div>
+  <div class="sec-hd rv"><div><span class="eyebrow">Tire suas dúvidas</span><h2>Perguntas <em class="gold">frequentes</em></h2></div></div>
   <div class="faq">
+   <details class="rv"><summary>Como funciona o atendimento?</summary><p>Você me conta o que procura pelo WhatsApp. Eu separo as melhores opções, acompanho as visitas, negocio a proposta, cuido do financiamento e confiro os documentos até a entrega das chaves.</p></details>
    <details class="rv"><summary>Como financiar um imóvel no Itaim Paulista?</summary><p>Você pode financiar pelos bancos, com a entrada e, em muitos casos, usando o FGTS. Eu faço a simulação, ajudo a reunir os documentos e acompanho a aprovação até a assinatura. Chame no WhatsApp para simular.</p></details>
    <details class="rv"><summary>A FCosta trabalha com imóveis CDHU?</summary><p>Sim. Atendo imóveis CDHU, incluindo contratos de cessão de direitos. Cada caso tem regras próprias, por isso confiro a documentação antes de qualquer negócio.</p></details>
    <details class="rv"><summary>Quais regiões a FCosta atende?</summary><p>Itaim Paulista, Cidade Kemel, Encosta Norte, Jardim Silva Teles, Ferraz de Vasconcelos, Suzano e Praia Grande (Vila Real), além de outras áreas da Zona Leste e do Alto Tietê.</p></details>
@@ -972,11 +890,9 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
   <div class="rv">
    <span class="eyebrow">Fale comigo agora</span>
    <h2 style="margin-top:14px">Vamos encontrar o <em class="gold">seu imóvel?</em></h2>
-   <p class="lead" style="margin-top:16px">Resposta rápida pelo WhatsApp. Se preferir, preencha ao lado e a mensagem já abre pronta.</p>
+   <p class="lead" style="margin-top:16px">Chame no WhatsApp ou preencha o formulário.</p>
    <div class="ct-canais">
     <a class="canal wa" href="https://wa.me/5511927614331" target="_blank" rel="noopener"><span class="si"><svg class="ic f"><use href="#i-wa"/></svg></span><div><small>WhatsApp</small><b>(11) 92761-4331</b></div><svg class="ic"><use href="#i-arrow"/></svg></a>
-    <a class="canal" href="#imoveis"><span class="si"><svg class="ic"><use href="#i-grid"/></svg></span><div><small>Vitrine</small><b>Catálogo de imóveis</b></div><svg class="ic"><use href="#i-arrow"/></svg></a>
-    <a class="canal" href="https://instagram.com/f.costa_corretor" target="_blank" rel="noopener"><span class="si"><svg class="ic"><use href="#i-ig"/></svg></span><div><small>Instagram</small><b>@f.costa_corretor</b></div><svg class="ic"><use href="#i-arrow"/></svg></a>
    </div>
   </div>
   <form class="form rv d1" id="ctForm" onsubmit="return false">
@@ -984,7 +900,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
    <p>Leva menos de um minuto.</p>
    <div class="fld"><label for="nome">Seu nome</label><input id="nome" type="text" autocomplete="name" placeholder="Como posso te chamar?"></div>
    <div>
-    <div class="fld" style="border:0;background:none;padding:4px 0"><label>O que você quer?</label></div>
+    <p class="ct-q">O que você quer?</p>
     <div class="opts" id="objOpts">
      <button type="button" class="chip on" aria-pressed="true">Comprar um imóvel</button>
      <button type="button" class="chip" aria-pressed="false">Alugar um imóvel</button>
@@ -999,16 +915,6 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
    <button class="btn btn-wa" id="enviar" type="button"><svg class="ic f"><use href="#i-wa"/></svg>Enviar pelo WhatsApp</button>
    <p class="note"><svg class="ic" style="width:15px;height:15px"><use href="#i-lock"/></svg>Seus dados vão direto para a conversa, nada fica guardado.</p>
   </form>
- </div>
-</section>
-
-<!-- COMPARTILHE -->
-<section class="sec" id="divulgue" style="padding-top:0">
- <div class="wrap">
-  <div class="faixa rv">
-   <div><h2>Gostou do site? Compartilhe!</h2><p>Envie para um amigo, para a família ou para um grupo de WhatsApp. Quem está procurando imóvel agradece.</p></div>
-   <div class="acts"><button class="btn btn-dark" type="button" data-compartilhar><svg class="ic"><use href="#i-share"/></svg>Compartilhar o site</button></div>
-  </div>
  </div>
 </section>
 
@@ -1030,6 +936,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
      <a href="https://x.com/fcosta_s87688" target="_blank" rel="noopener" aria-label="X"><svg class="ic"><use href="#i-xx"/></svg></a>
     </div>
     <a class="ft-app" href="https://play.google.com/store/apps/details?id=meu.fcosta.app2026" target="_blank" rel="noopener"><svg class="ic"><use href="#i-phone"/></svg><div><small>Disponível na Play Store</small><b>Baixe o app FCosta</b></div></a>
+    <button class="ft-app" type="button" data-compartilhar><svg class="ic"><use href="#i-share"/></svg><div><small>Gostou do site?</small><b>Compartilhe</b></div></button>
    </div>
    <div>
     <h3>Imóveis</h3>
@@ -1060,6 +967,21 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
     </ul>
    </div>
   </div>
+  <details class="ft-reg" id="regioes"><summary>Imóveis por região <svg class="ic"><use href="#i-down"/></svg></summary><div>
+   <a href="/imoveis-no-itaim-paulista">Itaim Paulista</a>
+   <a href="/imoveis-em-guaianases">Guaianases</a>
+   <a href="/imoveis-em-ferraz-de-vasconcelos">Ferraz de Vasconcelos</a>
+   <a href="/imoveis-em-suzano">Suzano</a>
+   <a href="/imoveis-na-praia-grande">Praia Grande</a>
+   <a href="/imoveis-na-zona-leste-sp">Zona Leste de SP</a>
+   <a href="/imoveis-na-cidade-kemel">Cidade Kemel</a>
+   <a href="/imoveis-em-sao-miguel-paulista">São Miguel Paulista</a>
+   <a href="/imoveis-em-itaquera">Itaquera</a>
+   <a href="/imoveis-em-sao-mateus">São Mateus</a>
+   <a href="/imoveis-no-alto-tiete">Alto Tietê</a>
+   <a href="/imoveis-em-itaquaquecetuba">Itaquaquecetuba</a>
+   <a href="/imoveis-em-mogi-das-cruzes">Mogi das Cruzes</a>
+  </div></details>
   <div class="legal">
    <span>&copy; <span id="ano">2026</span> FCosta Corretor. Todos os direitos reservados.</span>
    <span><a href="/politica">Política de privacidade</a> &nbsp;·&nbsp; <a href="/certificado">Condições de uso</a></span>
@@ -1152,7 +1074,7 @@ modulo('cards-da-home',function(){
    var href=lnk(c.link),txt=String(c.texto||''),longo=txt.length>160,a=document.createElement(href&&!longo?'a':(longo?'button':'div'));a.className='hc-c';
    if(longo){a.type='button';a.addEventListener('click',function(){abre(c,href);});}
    else if(href){a.href=href;if(/^https?:/i.test(href)&&href.indexOf('fcostacorretor.com')<0){a.target='_blank';a.rel='noopener';}}
-   var im=document.createElement('img');im.src=otim(c.imagem,900);im.alt=c.titulo;im.loading='lazy';a.appendChild(im);
+   var im=document.createElement('img');im.src=otim(c.imagem,900);im.alt=c.titulo;im.loading='lazy';im.addEventListener('error',function(){setTimeout(function(){if(im.complete&&!im.naturalWidth){im.remove();a.classList.add('sem-foto');}},4000);});a.appendChild(im);
    var tx=document.createElement('div');tx.className='hc-tx';
    var h=document.createElement('h3');h.textContent=c.titulo;tx.appendChild(h);
    if(txt){var p=document.createElement('p');p.textContent=txt;tx.appendChild(p);}
@@ -1507,7 +1429,8 @@ modulo('catalogo',function(){
  }
 
  /* catálogo com filtros */
- var EX={q:'',cat:'todos',tipo:'',local:'',max:0,ord:'rec',lim:9},TODOS=[];
+ var LIM=window.innerWidth<=700?4:6; /* quantos imóveis aparecem antes do "Mostrar mais" */
+ var EX={q:'',cat:'todos',tipo:'',local:'',max:0,ord:'rec',lim:LIM},TODOS=[];
  var VZ={todos:'Conte o que você procura. Eu busco para você e aviso quando surgir uma boa oportunidade.',venda:'Conte o que você procura para comprar. Eu busco para você e aviso quando surgir uma boa oportunidade.',lancamento:'Ainda não há lançamento publicado. Peça e eu aviso assim que chegar um empreendimento novo.',aluguel:'Diga o que você precisa para alugar. Eu procuro e aviso quando aparecer um imóvel disponível.'};
  function filtra(){
   return TODOS.filter(function(i){
@@ -1540,10 +1463,11 @@ modulo('catalogo',function(){
   document.querySelectorAll('#exChips .chip').forEach(function(x){marca(x,(x.getAttribute('data-t')||'')===EX.tipo);});
   precos(EX.cat);document.getElementById('bQ').value=EX.q;document.getElementById('bTipo').value=EX.tipo;document.getElementById('bLocal').value=EX.local;document.getElementById('bPreco').value=EX.max?String(EX.max):'';
  }
- document.getElementById('exSeg').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;EX.cat=x.getAttribute('data-cat');EX.lim=9;sinc();desenha();});
- document.getElementById('exChips').addEventListener('click',function(e){var x=e.target.closest('.chip');if(!x)return;EX.tipo=x.getAttribute('data-t')||'';EX.lim=9;sinc();desenha();});
+ document.getElementById('exSeg').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;EX.cat=x.getAttribute('data-cat');EX.lim=LIM;sinc();desenha();});
+ document.getElementById('exChips').addEventListener('click',function(e){var x=e.target.closest('.chip');if(!x)return;EX.tipo=x.getAttribute('data-t')||'';EX.lim=LIM;sinc();desenha();});
  document.getElementById('exOrd').addEventListener('change',function(){EX.ord=this.value;desenha();});
- document.getElementById('exMais').addEventListener('click',function(){EX.lim+=9;desenha();});
+ document.getElementById('bMais').addEventListener('click',function(){var v=document.getElementById('busca').classList.toggle('aberta');this.setAttribute('aria-expanded',v?'true':'false');});
+ document.getElementById('exMais').addEventListener('click',function(){EX.lim+=6;desenha();});
  var bcat='todos';
  document.querySelector('.bx-tabs').addEventListener('click',function(e){var x=e.target.closest('button');if(!x)return;bcat=x.getAttribute('data-bcat');this.querySelectorAll('button').forEach(function(y){marca(y,y===x);});precos(bcat);mostraRes(bres,bq.value,true);});
  var bq=document.getElementById('bQ'),bres=document.getElementById('bRes');
@@ -1552,12 +1476,12 @@ modulo('catalogo',function(){
  bq.addEventListener('input',function(){
   pedePaginas();mostraRes(bres,bq.value,true);
   /* o catálogo filtra enquanto digita */
-  clearTimeout(espera);espera=setTimeout(function(){EX.q=bq.value.trim();EX.cat=bcat;EX.lim=9;sinc();desenha();},300);
+  clearTimeout(espera);espera=setTimeout(function(){EX.q=bq.value.trim();EX.cat=bcat;EX.lim=LIM;sinc();desenha();},300);
  });
  bq.addEventListener('keydown',function(e){if(e.key==='Escape')bres.hidden=true;});
  document.getElementById('busca').addEventListener('submit',function(e){
   e.preventDefault();clearTimeout(espera);pedePaginas();
-  EX.q=bq.value.trim();bres.hidden=true;EX.cat=bcat;EX.tipo=document.getElementById('bTipo').value;EX.local=document.getElementById('bLocal').value;EX.max=+document.getElementById('bPreco').value||0;EX.lim=9;
+  EX.q=bq.value.trim();bres.hidden=true;EX.cat=bcat;EX.tipo=document.getElementById('bTipo').value;EX.local=document.getElementById('bLocal').value;EX.max=+document.getElementById('bPreco').value||0;EX.lim=LIM;
   sinc();desenha();document.getElementById('imoveis').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  });
  function opcoes(sel,vals){vals.forEach(function(v){var o=el('option',null,v);o.value=v;sel.appendChild(o);});}
@@ -1572,18 +1496,6 @@ modulo('catalogo',function(){
   opcoes(document.getElementById('bLocal'),uniq(itens.map(function(i){return i.bairro;}).concat(itens.map(function(i){return cidadeTx(i.cidade);}))));
   document.getElementById('hcTotal').textContent=itens.length+(itens.length===1?' imóvel':' imóveis');
   desenha();
- }
-
- /* destaques em carrossel */
- function destaques(itens){
-  var dest=itens.filter(function(i){return i.destaque===true;}).slice(0,10);if(!dest.length)return;
-  var dg=document.getElementById('destGrade');dest.forEach(function(i){dg.appendChild(cartao(i));});document.getElementById('destaques').hidden=false;
-  var pv=document.getElementById('carPrev'),nx=document.getElementById('carNext');
-  function passo(){var c=dg.querySelector('.card');return c?c.offsetWidth+20:300;}
-  function est(){pv.disabled=dg.scrollLeft<8;nx.disabled=dg.scrollLeft+dg.clientWidth>=dg.scrollWidth-8;}
-  pv.addEventListener('click',function(){dg.scrollBy({left:-passo(),behavior:'smooth'});});
-  nx.addEventListener('click',function(){dg.scrollBy({left:passo(),behavior:'smooth'});});
-  dg.addEventListener('scroll',est,{passive:true});setTimeout(est,50);window.addEventListener('resize',est);
  }
 
  var botoes=get('fcosta_config/home_botoes').catch(nulo);
@@ -1601,30 +1513,17 @@ modulo('catalogo',function(){
   }).sort(function(a,b){return String(b.atualizado||'').localeCompare(String(a.atualizado||''));});
 
   PANF=Object.keys(imv).map(function(k){return imv[k];}).filter(function(i){return i&&i.status==='panfleto'&&i.publicado!==false&&i._del!==true&&i._excluido!==true;});
-  abertura(itens);destaques(itens);catalogo(itens);
+  abertura(itens);
+  /* imóveis marcados como Destaque no painel vêm primeiro no catálogo */
+  catalogo(itens.filter(function(i){return i.destaque===true;}).concat(itens.filter(function(i){return i.destaque!==true;})));
   window.fcImoveis=itens;try{document.dispatchEvent(new CustomEvent('fc:imoveis',{detail:itens}));}catch(e){}
-
-  /* galeria: fotos dos imóveis publicados */
-  var gs=document.getElementById('galeria');
-  if(gs&&home['pg-galeria']!==false){
-   var gf=document.getElementById('gFotos'),n=0;
-   itens.forEach(function(i){
-    fotosDe(i).slice(1,3).forEach(function(u){
-     if(n>=12)return;
-     var a=el('a');a.href=linkImovel(i);a.setAttribute('data-t',titulo(i.titulo));
-     var im=el('img');im.src=otim(u,560);im.alt=titulo(i.titulo)+(i.bairro?' em '+i.bairro:'');im.loading='lazy';im.onerror=function(){a.remove();};
-     a.appendChild(im);gf.appendChild(a);n++;
-    });
-   });
-   if(n)gs.hidden=false;
-  }
 
   /* páginas criadas no painel (Páginas do Site) */
   var jaTem={};
   document.querySelectorAll('#menuLista a,#servLista a,#contLista a').forEach(function(a){jaTem[norm(a.getAttribute('href'))]=1;});
   /* outros endereços das mesmas páginas fixas, para não repeti-las no menu */
-  ['/avaliacao-fcosta','/inquilinato','/documentacao-imobiliaria','/legislacaoimobiliaria','/videos-imobiliarios','/politica-de-privacidade','/condicoes-de-uso'].forEach(function(u){jaTem[u]=1;});
-  var serv=document.getElementById('servLista'),mais=document.getElementById('menuMais');
+  ['/politica','/certificado','/avaliacao-fcosta','/inquilinato','/documentacao-imobiliaria','/legislacaoimobiliaria','/videos-imobiliarios','/politica-de-privacidade','/condicoes-de-uso'].forEach(function(u){jaTem[u]=1;});
+  var serv=document.getElementById('contLista'),mais=document.getElementById('menuMais');
   Object.keys(pg).map(function(k){var p=pg[k];if(p&&typeof p==='object')p.id=k;return p;}).filter(function(p){
    return p&&typeof p==='object'&&p.tipo!=='default'&&!p.fixa&&p.nome&&/^https?:\/\//i.test(p.url||'')&&!jaTem[norm(p.url)];
   }).sort(function(a,b){return String(a.nome).localeCompare(String(b.nome),'pt-BR');}).forEach(function(p){
@@ -1647,21 +1546,6 @@ modulo('catalogo',function(){
   var l=[];[[r[0],'Artigo'],[r[1],'Dica']].forEach(function(x){var v=x[0]||{};Object.keys(v).forEach(function(k){var d=v[k];if(d&&typeof d==='object'&&d.titulo){d._k=d._uid||k;d._t=x[1];l.push(d);}});});
   l.sort(function(a,b){return String(b.data||'').localeCompare(String(a.data||''));});
   window.fcBlog=l;
-  var g=document.getElementById('hBlogGrade');if(!g||!l.length)return;
-  l.slice(0,3).forEach(function(d){
-   var a=el('a','hb-c');a.href='/blog#a='+encodeURIComponent(d._k);
-   var f=el('div','hb-f'),img=typeof d.imagem==='string'&&/^(https:|data:image\/)/i.test(d.imagem)?d.imagem:'';
-   if(img){var im=el('img');im.src=/^https:/i.test(img)?otim(img,700):img;im.alt=String(d.titulo);im.loading='lazy';im.decoding='async';f.appendChild(im);}
-   else f.appendChild(ico('book'));
-   f.appendChild(el('span','hb-tag',d._t+(d.data?' · '+new Date(d.data).toLocaleDateString('pt-BR'):'')));a.appendChild(f);
-   var b=el('div','hb-b');
-   b.appendChild(el('h3',null,String(d.titulo).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'').trim()));
-   var t=String(d.conteudo||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
-   b.appendChild(el('p',null,t.length>150?t.slice(0,150).replace(/\s+\S*$/,'')+'...':t));
-   var lk=el('span','hb-l','Ler artigo');lk.appendChild(ico('arrow'));b.appendChild(lk);a.appendChild(b);
-   g.appendChild(a);
-  });
-  document.getElementById('h-blog').hidden=false;
  }).catch(nulo);
 
  if(/[?&]debug=1/.test(location.search)){
@@ -1883,6 +1767,6 @@ modulo('tours',function(){
 <script src="/zap.js?v=4" defer></script>
 <script src="versao-dados.js" defer></script>
 <script src="versao.js" defer></script>
-<script src="/home-extra.js?v=1" defer></script>
+<script src="/home-extra.js?v=2" defer></script>
 </body>
 </html>

@@ -74,3 +74,9 @@ O visual vem de camadas CSS carregadas por último (só aparência, sem mexer na
 ## Botão "Voltar para Home" (25/12/2026, pedido do Sérgio)
 - `inicio.js` põe o mesmo botão fixo, embaixo à esquerda, em todas as páginas, menos na inicial e no Painel ADM. É principalmente para o aplicativo FCosta, que só mostra o site; o aplicativo não precisa mudar.
 - Página nova: pôr `<script src="/inicio.js?v=1" defer></script>` antes de `</body>`. Os geradores (`painel_adm.html` e `.github/robo/paginas-imoveis.mjs`) já colocam.
+
+## Página inicial simples (30/12/2026, pedido do Sérgio: "muito confuso, muita informação")
+- Ordem: abertura com busca, O que você procura, Imóveis (4 no celular, 6 no computador, depois "Mostrar mais"), Tours, Anunciar, Serviços, TV FCosta, cards do painel, Quem atende, Dúvidas, Contato.
+- Não repetir informação nem criar seção nova sem ele pedir. Saíram da inicial: números, destaques repetidos (o "Destaque" do painel vem primeiro na lista), bairros, galeria, blog, "como trabalho" e compartilhar. Galeria e blog continuam no menu e em "Ver todos os serviços".
+- `home-simples.css` é o último CSS da inicial. Teclas em prata; cor só no WhatsApp (verde) e na ação principal (dourado).
+- As 13 páginas de região ficam no rodapé (`#regioes`, recolhido), para o Google continuar achando.
