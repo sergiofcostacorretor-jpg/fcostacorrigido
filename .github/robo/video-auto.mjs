@@ -17,7 +17,12 @@ const CFG = { nome: "Sérgio Costa", creci: "CRECI-SP 294791-F", whats: "(11) 99
 
 const viva = u => /^https:\/\//i.test(String(u || "")) && !/supabase\.co\/|res\.cloudinary\.com\/[^\/]+\/video\//i.test(String(u));
 const arr = v => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.values(v) : []);
-const fotosDe = d => [...new Set([d.fotoDestaque, ...arr(d.fotos).map(f => f && typeof f === "object" ? f.url || f.src : f)].filter(viva))];
+const todasFotos = d => [...new Set([d.fotoDestaque, ...arr(d.fotos).map(f => f && typeof f === "object" ? f.url || f.src : f)].filter(viva))];
+// Fotos com a faixa de logo e celular (/fotos/<pasta>/logo-NN.jpg) ficariam cortadas no vídeo: usa as fotos limpas da mesma pasta.
+const fotosDe = d => { const t = todasFotos(d), m = t.map(u => /\/fotos\/([a-z0-9]+)\/logo-\d+\.jpg$/.exec(u)).find(Boolean);
+  if (!m || !fs.existsSync("fotos/" + m[1])) return t;
+  const limpas = fs.readdirSync("fotos/" + m[1]).filter(f => /^\d+\.jpg$/.test(f)).sort().map(f => SITE + "/fotos/" + m[1] + "/" + f);
+  return limpas.length > 1 ? limpas : t };
 const cloud = u => u.includes("res.cloudinary.com") ? u.replace("/upload/", "/upload/f_jpg,q_auto,w_1080/") : u;
 const mai = s => s.replace(/(^|\s)(?!(?:d[aeo]s?|e)\s)\p{Ll}/gu, m => m.toUpperCase());
 const un = (n, a, b) => +n ? n + " " + (+n > 1 ? b : a) : "";
