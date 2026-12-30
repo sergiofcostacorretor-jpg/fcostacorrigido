@@ -13,6 +13,7 @@ Pedido do Sérgio em 23/12/2026: site e Painel ADM exatamente no princípio da C
 - Sem animação e sem emoji nos botões. Cor cheia só na tecla (verde WhatsApp, dourado principal).
 - `painel-real.css`: home, Comprar, Alugar, Lançamentos, `imovel.html`, `comprar-*/`, `lancamento-*/`, `imoveis-*.html`, `artigos/*/`. É sempre o último CSS da página.
 - `painel-real-adm.css`: Painel ADM (importa o anterior).
+- Capa com logos (30/12/2026): `fotos/<pasta>/capa-logo.jpg` (4:3, `fotoDestaque`, cartões) e `logo-40.jpg` (9:16, primeira de `fotos`, página). `capa-logo.jpg` nunca entra na galeria da página; o fundo da abertura da home usa a `01.jpg` limpa.
 - `painel-real.js`: demais páginas; veste sozinho botões, cartões e campos. Com `data-site="1"` na tag, veste a página inteira (páginas públicas). Sem ele, só botões, cartões e campos (ferramentas internas). Não toca em contrato, recibo, prévia nem na impressão.
 - Fundo (24/12/2026, escolha do Sérgio): revestimento cerâmico realista e discreto, `ceramica-claro.webp` (champanhe) e `ceramica-escuro.webp` (grafite), que repetem sem emenda. Ele rejeitou canos/relógios e depois a fachada de casas: o fundo não pode chamar mais atenção que os imóveis. Texto nunca fica direto sobre o fundo: sempre numa placa (`placas()` no `painel-real.js` faz isso sozinho). Painel ADM fica com alumínio liso.
 - A barra de atalhos do celular (`#dock`) fica sempre parada: não esconder ao rolar (ele viu como "piscando").

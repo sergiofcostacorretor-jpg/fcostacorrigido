@@ -583,7 +583,7 @@ button.hc-c:hover,button.hc-c:focus-visible{border-color:#C9A96E;outline:0}
 .logo b .fc-ver{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 10px;border-radius:999px;background:#C9A96E;color:#0C0C0C!important;font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;position:relative;top:-2px}@media(max-width:400px){.logo b .fc-ver{font-size:12px;padding:4px 8px;margin-left:8px}}
 </style>
 <script src="/videos/auto.js" defer></script><script src="/icones.js?v=1" defer></script>
-<link rel="stylesheet" href="/painel-real.css?v=4"><script src="/foto-copia.js?v=1"></script></head>
+<link rel="stylesheet" href="/painel-real.css?v=7"><script src="/foto-copia.js?v=1"></script></head>
 <body>
 
 <!-- ícones -->
@@ -1133,7 +1133,7 @@ function vidUrl(u,w){u=fixu(u);return /res\.cloudinary\.com\/[^\/]+\/video\/uplo
 function precoTx(p){return String(p||'').replace(/^\s*R\$\s*/i,'').replace(/,00$/,'').trim();}
 function cidadeTx(c){return String(c||'').replace(/\s*[—–-]\s*SP\s*$/i,'').trim();}
 function linkImovel(i){var s=String(i.slug||'').replace(/^\/+|\/+$/g,'');return /^[a-z0-9-]+$/.test(s)?SITE+'/'+s+'/':SITE+'/imovel?id='+encodeURIComponent(i.id);}
-function fotosDe(i){var f=lista(i.fotos).map(fixu).filter(https),d=fixu(i.fotoDestaque);if(https(d)&&f.indexOf(d)<0)f.unshift(d);if(!f.length)f=lista(i.bookFotos).map(fixu).filter(https);return f;}
+function fotosDe(i){var f=lista(i.fotos).map(fixu).filter(https),d=fixu(i.fotoDestaque);if(/\/capa-logo\.jpg$/.test(d))f=f.filter(function(u){return !/\/logo-40\.jpg$/.test(u);});if(https(d)&&f.indexOf(d)<0)f.unshift(d);if(!f.length)f=lista(i.bookFotos).map(fixu).filter(https);return f;}
 function abreFora(u){if(window.zapAbre&&window.zapAbre(u))return;window.open(u,'_blank','noopener,noreferrer');}
 /* cada módulo roda isolado: um erro em um não derruba os outros */
 function modulo(nome,fn){try{fn();}catch(e){if(window.console)console.error('FCosta: módulo '+nome,e);}}
@@ -1333,7 +1333,7 @@ modulo('catalogo',function(){
   /* vídeos não tocam com "economia de dados" ligada nem com movimento reduzido: fica a foto */
   var w=Math.min(2000,Math.round(Math.max(window.innerWidth,800)*(window.devicePixelRatio>1?1.5:1)));w=w<=1280?1280:2000;/* tamanhos fixos: menos versões no Cloudinary */
   var sl=l.map(function(i,k){
-   var s=el('div','slide'),f0=fotosDe(i)[0];
+   var s=el('div','slide'),f0=(fotosDe(i)[0]||'').replace('/capa-logo.jpg','/01.jpg');/* atrás do texto vai a foto limpa; a capa com logos fica nos cartões */
    if(f0){var im=el('img');im.alt='';im.decoding='async';if(!k)im.fetchPriority='high';s._foto=otim(f0,w);im.onerror=function(){D.erros.push(im.src);im.remove();if(!s.firstChild)tira(s);};s.appendChild(im);}
    if(tourOk(i.tourMp4)&&!CALMO&&VIDEO_SOZINHO){
     var v=el('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='none';
@@ -1808,7 +1808,7 @@ modulo('tours',function(){
   imv.forEach(function(i){
    if(!i||!tourOk(i.tourMp4)||i.status==='vendido')return;
    var u=i.tourMp4.trim();if(vistos[u])return;vistos[u]=1;
-   l.push({id:String(i.codigo||i.id),url:u,titulo:tit(i.titulo)||'Tour do imóvel',preco:i.status==='aluguel'?'':preco(i.preco),info:[i.bairro,cidadeTx(i.cidade)].filter(Boolean).join(', '),cod:i.codigo||'',capa:fotosDe(i)[0]||capaVid(u),link:linkImovel(i),ts:Date.parse(i.atualizado||'')||0});
+   l.push({id:String(i.codigo||i.id),url:u,titulo:tit(i.titulo)||'Tour do imóvel',preco:i.status==='aluguel'?'':preco(i.preco),info:[i.bairro,cidadeTx(i.cidade)].filter(Boolean).join(', '),cod:i.codigo||'',capa:(fotosDe(i)[0]||'').replace('/capa-logo.jpg','/logo-40.jpg')||capaVid(u),link:linkImovel(i),ts:Date.parse(i.atualizado||'')||0});
   });
   ext.forEach(function(v){
    if(vistos[v.url])return;vistos[v.url]=1;
