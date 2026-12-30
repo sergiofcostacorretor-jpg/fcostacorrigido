@@ -1,0 +1,44 @@
+/* home-simples.css — FCosta (30/12/2026)
+   Pedido do Sérgio: página inicial menos confusa, com menos informação.
+   Só na inicial, sempre depois do painel-real.css. */
+#exChips{display:none!important}
+.bx-mais{display:none}
+/* serviços: uma cor só (o colorido confundia) */
+html body .svc .item:nth-child(n){--c:#d5dade}
+html body #menuLista>li:nth-child(n)>a,html body .mais summary,html body #menuMais a:nth-child(n){--c:#d5dade}
+.ct-q{margin:4px 0 12px!important;font-weight:600;color:#f4f7f9!important}
+html body #objOpts{display:flex;flex-wrap:wrap;gap:12px 10px}
+@media(min-width:701px){html body #servLista{grid-template-columns:repeat(2,1fr)!important}#tv-fcosta .tv-box{max-width:860px;margin-inline:auto}}
+.svc-mais>summary{list-style:none;cursor:pointer;display:flex;justify-content:center;margin:28px 0 6px}
+.svc-mais>summary::-webkit-details-marker{display:none}
+.svc-mais[open]>summary{margin-bottom:26px}
+.svc-mais[open]>summary .ic{transform:rotate(180deg)}
+/* rodapé: regiões recolhidas */
+.ft-reg{margin:26px 0 0;padding:16px 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.ft-reg>summary{cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none;font-weight:600;font-size:18px;min-height:44px;color:#ffc46b}
+.ft-reg>summary::-webkit-details-marker{display:none}
+.ft-reg>summary .ic{width:18px;height:18px}
+.ft-reg[open]>summary .ic{transform:rotate(180deg)}
+.ft-reg>div{display:flex;flex-wrap:wrap;gap:4px 24px;padding:6px 0 10px}
+.ft-reg a{color:#dfe5ea;font-size:17px;padding:9px 0}
+button.ft-app{font:inherit;text-align:left;cursor:pointer;background:none;color:inherit;width:100%}
+@media(max-width:700px){
+ /* busca: só o campo principal; o resto abre em "Mais filtros" */
+ .bx-mais{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;background:none;border:0;color:#ffc46b;font:600 17px/1 var(--ft);cursor:pointer}
+ .bx-mais .ic{width:18px;height:18px}
+ .busca.aberta .bx-mais .ic{transform:rotate(180deg)}
+ html body .busca:not(.aberta) .fld-x{display:none!important}
+ #imoveis .ex-tools{display:none!important}
+ /* setas não são precisas: a lista corre com o dedo */
+ #tour .carr-nav{display:none!important}
+ /* quem atende: logo pequena */
+ #sobre .retrato{max-width:170px;margin-inline:auto}
+ html body #sobre .retrato .selo,.hero .eyebrow{display:none!important}
+ html body .hero .lead{margin:10px 0 0!important}
+ html body .hero-trust{margin-top:14px!important}
+ html body .hero .busca{margin-top:18px!important}
+ .bx-mais{-webkit-tap-highlight-color:transparent}
+ /* rodapé em duas colunas */
+ footer .ft-top{display:grid!important;grid-template-columns:1fr 1fr!important;gap:24px 18px!important}
+ footer .ft-top>.ft-brand,footer .ft-top>:last-child{grid-column:1/-1}
+}
