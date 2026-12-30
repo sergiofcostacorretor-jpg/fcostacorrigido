@@ -15,7 +15,7 @@ const ESPERA = 15 * 60e3; // só faz o vídeo 15 min depois do último Salvar, p
 const VERSAO = 1; // aumente para refazer todos os vídeos automáticos
 const CFG = { nome: "Sérgio Costa", creci: "CRECI-SP 294791-F", whats: "(11) 99350-9109", logo: "sen_fundo_logo.png" };
 
-const viva = u => /^https:\/\//i.test(String(u || "")) && !/supabase\.co\//i.test(String(u));
+const viva = u => /^https:\/\//i.test(String(u || "")) && !/supabase\.co\/|res\.cloudinary\.com\/[^\/]+\/video\//i.test(String(u));
 const arr = v => Array.isArray(v) ? v : (v && typeof v === "object" ? Object.values(v) : []);
 const fotosDe = d => [...new Set([d.fotoDestaque, ...arr(d.fotos).map(f => f && typeof f === "object" ? f.url || f.src : f)].filter(viva))];
 const cloud = u => u.includes("res.cloudinary.com") ? u.replace("/upload/", "/upload/f_jpg,q_auto,w_1080/") : u;
@@ -39,7 +39,7 @@ export const nomeArq = (id, d) => "auto_" + (String(d.codigo || id).toLowerCase(
 const texto = mapa => "/* Vídeos automáticos (feitos com as fotos). Escrito pelo robô .github/robo/video-auto.mjs: não editar à mão. */\n"
   + "window.FC_VIDEOS_AUTO=" + JSON.stringify(mapa) + ";\n"
   + "/* põe o vídeo automático só em imóvel sem vídeo próprio */\n"
-  + "window.fcVideoAuto=function(d,id){var M=window.FC_VIDEOS_AUTO,ok=function(u){return /^https:\\/\\//i.test(String(u||''))&&!/supabase\\.co\\//i.test(String(u));};"
+  + "window.fcVideoAuto=function(d,id){var M=window.FC_VIDEOS_AUTO,ok=function(u){return /^https:\\/\\//i.test(String(u||''))&&!/supabase\\.co\\/|res\\.cloudinary\\.com\\/[^\\/]+\\/video\\//i.test(String(u));};"
   + "function um(i,k){if(i&&typeof i==='object'&&M[k]&&!ok(i.tourMp4)&&!ok(i.videoMp4)&&!i.video)i.tourMp4=M[k];}"
   + "if(id)um(d,id);else if(d)Object.keys(d).forEach(function(k){um(d[k],k);});return d;};\n";
 const grava = (arq, t) => { if (!fs.existsSync(arq) || fs.readFileSync(arq, "utf8") !== t) fs.writeFileSync(arq, t) };

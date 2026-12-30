@@ -807,7 +807,7 @@ function abrirModal(id){
         +(i.vagas?'<div class="mchar"><span>🚗</span><small>'+i.vagas+' Vaga'+(i.vagas>1?'s':'')+'</small></div>':'')
         +(i.tipo?'<div class="mchar"><span>🏠</span><small>'+esc(i.tipo)+'</small></div>':'')
       +'</div>'
-      +((i.tourMp4||i.videoMp4)&&/^https:\/\//i.test(i.tourMp4||i.videoMp4)?'<video class="modal-tour" controls playsinline preload="metadata"'+(fs&&fs[0]?' poster="'+esc(cldUrl?cldUrl(fs[0],900):fs[0])+'"':'')+' src="'+esc(i.tourMp4||i.videoMp4)+'" style="display:block;width:100%;max-height:70vh;border-radius:14px;background:#000;margin:0 0 12px;"></video>':'')
+      +((i.tourMp4||i.videoMp4)&&/^https:\/\//i.test(i.tourMp4||i.videoMp4)&&!/res\.cloudinary\.com\/[^\/]+\/video\//i.test(i.tourMp4||i.videoMp4)?'<video class="modal-tour" controls playsinline preload="metadata"'+(fs&&fs[0]?' poster="'+esc(cldUrl?cldUrl(fs[0],900):fs[0])+'"':'')+' src="'+esc(i.tourMp4||i.videoMp4)+'" style="display:block;width:100%;max-height:70vh;border-radius:14px;background:#000;margin:0 0 12px;"></video>':'')
       +(i.descricao?'<p class="modal-desc">'+esc(i.descricao)+'</p>':'')
       +(i.video?'<a class="modal-video" href="'+esc(i.video)+'" target="_blank">▶️ Ver vídeo</a><br/>':'')
       +'<div class="modal-acoes">'
