@@ -24,7 +24,7 @@
   }
   /* 1) atalhos com foto: Comprar, Alugar, Lançamentos, Vender */
   function categorias(f) {
-    var mapa = { '/comprar': ['venda', num('venda')], '/alugar': ['aluguel', num('aluguel')], '/lancamentos': ['lancamento', num('lancamento')], '/avaliacao': ['venda', -1] };
+    var mapa = { '/comprar': ['venda', num('venda')], '/alugar': ['aluguel', num('aluguel')], '/lancamentos': ['lancamento', num('lancamento')], '/anuncie': ['venda', -1] };
     var usadas = {};
     document.querySelectorAll('#caminhos .path').forEach(function (p) {
       var m = mapa[p.getAttribute('href')]; if (!m) return;
@@ -35,7 +35,7 @@
       p.classList.add('fc-cat');
       if (foto) { p.style.setProperty('--fc-foto', 'url("' + foto.replace(/"/g, '%22') + '")'); p.classList.add('tem-foto'); }
       if (!p.querySelector('.fc-cat-n')) {
-        var n = m[1] > 0 ? m[1] + (m[1] === 1 ? ' imóvel' : ' imóveis') : (m[1] === -1 ? 'Avaliação gratuita' : 'Consulte');
+        var n = m[1] > 0 ? m[1] + (m[1] === 1 ? ' imóvel' : ' imóveis') : (m[1] === -1 ? 'Ficha do imóvel' : 'Consulte');
         p.appendChild(el('span', 'fc-cat-n', n));
         var seta = el('span', 'fc-cat-seta'); seta.setAttribute('aria-hidden', 'true');
         seta.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>';
