@@ -1117,6 +1117,8 @@ var REDE_LENTA=!!cx.saveData||/(^|-)2g$/.test(cx.effectiveType||'');
 var CALMO=REDE_LENTA||!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function nulo(){return null;}
 function https(u){return typeof u==='string'&&/^https:\/\//i.test(u.trim());}
+/* vídeo do Cloudinary não abre mais (conta desligada em 27/12/2026) */
+function tourOk(u){return https(u)&&!/res\.cloudinary\.com\/[^\/]+\/video\//i.test(u);}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function svg(tag,attrs){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in attrs)e.setAttribute(k,attrs[k]);return e;}
 function ico(id,cls){var s=svg('svg',{'class':'ic'+(cls?' '+cls:''),'aria-hidden':'true'});s.appendChild(svg('use',{href:'#i-'+id}));return s;}
@@ -1291,7 +1293,7 @@ modulo('catalogo',function(){
   else{img.className='ph';img.src='sen_fundo_logo.png';img.alt='';}
   a.appendChild(img);
   var tg=el('span','tag '+i.status);tg.appendChild(el('i'));tg.appendChild(document.createTextNode([cod,ROT[i.status]].filter(Boolean).join(' · ')));a.appendChild(tg);
-  if(https(i.tourMp4)){var tb=el('span','tour-b');tb.appendChild(ico('play'));tb.appendChild(document.createTextNode('Vídeo'));a.appendChild(tb);}
+  if(tourOk(i.tourMp4)){var tb=el('span','tour-b');tb.appendChild(ico('play'));tb.appendChild(document.createTextNode('Vídeo'));a.appendChild(tb);}
   if(fl.length>1){var fn=el('span','fotos-n');fn.appendChild(ico('cam'));fn.appendChild(document.createTextNode(fl.length));a.appendChild(fn);}
   d.appendChild(a);
   var b=el('div','card-body');
@@ -1322,9 +1324,9 @@ modulo('catalogo',function(){
  /* abertura: fotos e vídeos do tour dos imóveis passando ao fundo, um de cada vez */
  function abertura(itens){
   var bg=document.getElementById('heroBg'),card=document.getElementById('heroCard'),dots=document.getElementById('hcDots');
-  var com=function(i){return fotosDe(i).length||https(i.tourMp4);};
+  var com=function(i){return fotosDe(i).length||tourOk(i.tourMp4);};
   /* primeiro todos os imóveis com vídeo do tour, depois os destaques com foto */
-  var l=itens.filter(function(i){return https(i.tourMp4);}).slice(0,8);
+  var l=itens.filter(function(i){return tourOk(i.tourMp4);}).slice(0,8);
   itens.forEach(function(i){if(l.length<8&&l.indexOf(i)<0&&i.destaque===true&&com(i))l.push(i);});
   itens.forEach(function(i){if(l.length<5&&l.indexOf(i)<0&&com(i))l.push(i);});
   l=l.slice(0,8);if(!l.length)return;
@@ -1333,7 +1335,7 @@ modulo('catalogo',function(){
   var sl=l.map(function(i,k){
    var s=el('div','slide'),f0=fotosDe(i)[0];
    if(f0){var im=el('img');im.alt='';im.decoding='async';if(!k)im.fetchPriority='high';s._foto=otim(f0,w);im.onerror=function(){D.erros.push(im.src);im.remove();if(!s.firstChild)tira(s);};s.appendChild(im);}
-   if(https(i.tourMp4)&&!CALMO&&VIDEO_SOZINHO){
+   if(tourOk(i.tourMp4)&&!CALMO&&VIDEO_SOZINHO){
     var v=el('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='none';
     if(f0)s._poster=otim(f0,w);
     v.src=vidUrl(i.tourMp4,w);
@@ -1804,7 +1806,7 @@ modulo('tours',function(){
   if(imv===null||ext===null)return;
   var l=[],vistos={};
   imv.forEach(function(i){
-   if(!i||!https(i.tourMp4)||i.status==='vendido')return;
+   if(!i||!tourOk(i.tourMp4)||i.status==='vendido')return;
    var u=i.tourMp4.trim();if(vistos[u])return;vistos[u]=1;
    l.push({id:String(i.codigo||i.id),url:u,titulo:tit(i.titulo)||'Tour do imóvel',preco:i.status==='aluguel'?'':preco(i.preco),info:[i.bairro,cidadeTx(i.cidade)].filter(Boolean).join(', '),cod:i.codigo||'',capa:fotosDe(i)[0]||capaVid(u),link:linkImovel(i),ts:Date.parse(i.atualizado||'')||0});
   });

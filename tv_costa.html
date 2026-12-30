@@ -429,7 +429,7 @@
                     if (!dados || typeof dados !== 'object') return;
                     if (window.fcVideoAuto) fcVideoAuto(dados);
                     const itens = Object.keys(dados).map(k => Object.assign({ _id: k }, dados[k]))
-                        .filter(i => i && typeof i === 'object' && ehHttps(i.tourMp4) &&
+                        .filter(i => i && typeof i === 'object' && ehHttps(i.tourMp4) && !/res\.cloudinary\.com\/[^\/]+\/video\//i.test(i.tourMp4) &&
                                      i.publicado !== false && i._del !== true && i._excluido !== true);
                     if (!itens.length) return;
                     const grade = document.getElementById('tours-grade');

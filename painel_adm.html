@@ -1077,10 +1077,9 @@ function cldAssinatura(){
    Se der certo no Cloudinary, o robô guarda-fotos.mjs faz a cópia sozinho. */
 var _fotoLocal={},_filaSite=Promise.resolve();
 window.addEventListener('error',function(e){var t=e.target;if(t&&t.tagName==='IMG'&&_fotoLocal[t.src]){e.stopImmediatePropagation();t.src=_fotoLocal[t.src];}},true);
+/* 30/12/2026: o Cloudinary foi desligado (plano grátis). A foto nova vai direto para o próprio site (GitHub). */
 function cldUp(blob){
-  return cldNuvem(blob).catch(function(e){
-    return fotoNoSite(blob).catch(function(e2){throw new Error('Cloudinary: '+(e&&e.message||e)+' · Site: '+(e2&&e2.message||e2));});
-  });
+  return fotoNoSite(blob);
 }
 function fotoNoSite(blob){
   var t=_filaSite.then(function(){return ghRecuperar();}).then(function(c){
@@ -1828,7 +1827,7 @@ function ghApi(c,path,opt){
 var AGENTE_LD={'@type':'RealEstateAgent','@id':'https://fcostacorretor.com/#corretor','name':'FCosta Corretor de Imóveis','url':'https://fcostacorretor.com/','telephone':'+55-11-92761-4331','image':'https://fcostacorretor.com/og-fcosta.jpg','logo':'https://fcostacorretor.com/sen_fundo_logo.png','areaServed':['Itaim Paulista','Cidade Kemel','Encosta Norte','Jardim Silva Teles','Guaianases','São Miguel Paulista','Itaquera','São Mateus','Zona Leste de São Paulo','Ferraz de Vasconcelos','Suzano','Itaquaquecetuba','Mogi das Cruzes','Guararema','Alto Tietê','Praia Grande'],'address':{'@type':'PostalAddress','addressLocality':'São Paulo','addressRegion':'SP','addressCountry':'BR'},'sameAs':['https://instagram.com/f.costa_corretor','https://youtube.com/@fcostacorretor','https://tiktok.com/@fcosta.corretor','https://facebook.com/SergioCostaRCM','https://linkedin.com/in/sergio-costa-corretor-b6a984371']};
 function paginaImovel(i,slug,todas){
   /* fotos do serviço antigo (fora do ar) não entram na página */
-  var viva=function(u){return /^https:\/\//i.test(String(u||''))&&!/supabase\.co\//i.test(String(u));};
+  var viva=function(u){return /^https:\/\//i.test(String(u||''))&&!/supabase\.co\/|res\.cloudinary\.com\/[^\/]+\/video\//i.test(String(u));};
   var cod=getCod(i),fotos=getFotos(i).filter(viva),url=SITE+slug+'/',img=viva(i.fotoDestaque)?i.fotoDestaque:(fotos[0]||'');
   if(img&&fotos.indexOf(img)<0)fotos.unshift(img);
   var tit=String(i.seoTitle||i.seoTitulo||((i.titulo||'Imóvel')+' | '+cod+' FCosta')).replace(/R\$\s*R\$/g,'R$');
@@ -2092,7 +2091,7 @@ window.addEventListener('message',function(e){
 <script>
 (function(){
   var INTERVALO=20*60*1000,PRIMEIRO=15000,timer=null;
-  function viva(u){return /^https:\/\//i.test(String(u||''))&&!/supabase\.co\//i.test(String(u));}
+  function viva(u){return /^https:\/\//i.test(String(u||''))&&!/supabase\.co\/|res\.cloudinary\.com\/[^\/]+\/video\//i.test(String(u));}
   function fotos(i){var f=i.fotos;f=!f?[]:Array.isArray(f)?f:Object.values(f);return f.filter(viva);}
   function falta(i){
     var t=String(i.tipo||'').toLowerCase(),semCasa=/terreno|sala|comercial|galp/.test(t),lanc=i.status==='lancamento',m=[];

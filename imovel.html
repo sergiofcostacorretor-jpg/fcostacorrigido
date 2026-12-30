@@ -1561,7 +1561,7 @@ function renderImovel(data, fbKey){
     }
   }
   /* Vídeo MP4 enviado pelo painel */
-  var videoMp4 = data.tourMp4 || data.videoMp4 || '';
+  var videoMp4 = [data.tourMp4, data.videoMp4].filter(function(u){ return u && !/res\.cloudinary\.com\/[^\/]+\/video\//i.test(u); })[0] || '';
   if(videoMp4){
     var box = document.getElementById('det-video-mp4');
     var vw = document.createElement('div');
