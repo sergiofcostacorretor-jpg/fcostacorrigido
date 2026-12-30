@@ -401,7 +401,7 @@ body{background:#000;color:#fff;-webkit-font-smoothing:antialiased;}
 <link rel="stylesheet" href="/tema-ouro.css"/>
 <script src="/videos/auto.js"></script>
 <script src="/foto-copia.js?v=1"></script><script src="/fotos-reserva.js"></script>
-<link rel="stylesheet" href="/estilo-noir-paginas.css?v=4"><link rel="stylesheet" href="/estilo-portal-paginas.css?v=3"><script src="/toque-fotos.js" defer></script><script src="/icones.js?v=1" defer></script><link rel="stylesheet" href="/painel-real.css?v=4"></head>
+<link rel="stylesheet" href="/estilo-noir-paginas.css?v=4"><link rel="stylesheet" href="/estilo-portal-paginas.css?v=3"><script src="/toque-fotos.js" defer></script><script src="/icones.js?v=1" defer></script><link rel="stylesheet" href="/painel-real.css?v=7"></head>
 <body>
 
 <header id="nav">
@@ -503,7 +503,7 @@ function fmtPreco(v,status){
 }
 
 function cod(i){if(i.codigo)return i.codigo;var s=SG[i.status]||'FCV';var n=i.numeroCodigo?String(i.numeroCodigo).padStart(3,'0'):(i.id.slice(-3).replace(/[^0-9]/g,'').padStart(3,'0'))||'001';return s+n;}
-function fotos(i){if(!i.fotos)return[];if(Array.isArray(i.fotos))return i.fotos.filter(Boolean);return Object.values(i.fotos).filter(Boolean);}
+function fotos(i){if(!i.fotos)return[];var f=(Array.isArray(i.fotos)?i.fotos:Object.values(i.fotos)).filter(Boolean),d=i.fotoDestaque;if(/\/capa-logo\.jpg$/.test(d||''))f=[d].concat(f.filter(function(u){return u!==d&&!/\/logo-40\.jpg$/.test(u);}));return f;}
 function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 function cldUrl(u,w){
   if(!u||typeof u!=='string')return'';

@@ -273,6 +273,22 @@ html body:has(>header>a.lg) main .gal img[src*="/logo-"]{object-fit:contain!impo
 html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]){grid-template-columns:1.6fr 1fr 1fr 1fr;grid-template-rows:auto;height:auto}
 html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img{aspect-ratio:9/16!important;height:auto!important}
 html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img:first-child{grid-row:auto;aspect-ratio:auto!important;height:0!important;min-height:100%!important}
-html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img:nth-child(n+5){display:none}}
+html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img:nth-child(n+5){display:none}
+html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]:first-child){grid-template-columns:repeat(4,1fr)}
+html body:has(>header>a.lg) main .gal:has(img[src*="/logo-"]) img[src*="/logo-"]:first-child{height:auto!important;min-height:0!important;aspect-ratio:9/16!important}}
 html body:has(>header>a.lg) main .fotos:has(img[src*="/logo-"]) .cnt{top:12px!important;bottom:auto!important}
 @media(max-width:899px){html body:has(>header>a.lg) main .gal img[src*="fcl002/01."]{object-position:0 50%!important}}
+
+/* 30/12/2026: capa com logos e celular (/capa-logo.jpg, 4:3). Selos sobem para o topo e nada cobre a faixa branca */
+html body :is(.card-media,.im-foto):has(img[src*="/capa-logo"],img[src*="/logo-"])::after{display:none!important}
+html body :is(.card-media,.im-foto):has(img[src*="/capa-logo"]){aspect-ratio:4/3!important}
+html body .im-foto:has(img[src*="/capa-logo"],img[src*="/logo-"]) .im-dest{top:46px!important;bottom:auto!important}
+html body .im-foto:has(img[src*="/capa-logo"],img[src*="/logo-"]) .im-fc{top:50px!important;bottom:auto!important;right:10px!important}
+html body .im-foto:has(img[src*="/capa-logo"],img[src*="/logo-"]) .im-fn{top:40%!important}
+html body .card-media:has(img[src*="/capa-logo"]) .fotos-n{top:60px!important;bottom:auto!important}
+html body :is(.im-foto,.card-media) img[src*="/logo-"]{object-fit:contain!important;background:#15181b!important}
+html body a.card>img[src*="/capa-logo"]{height:auto!important;aspect-ratio:4/3!important}
+html body .galeria-wrap img.galeria-principal[src*="/logo-"]{object-fit:contain!important}
+@media(max-width:899px){html body .galeria-wrap img.galeria-principal[src*="/logo-"]{aspect-ratio:9/16!important}}
+html body .galeria-wrap:has(img[src*="/logo-"]) .galeria-overlay{display:none!important}
+html body .galeria-wrap:has(img[src*="/logo-"]) .galeria-count{top:76px!important;bottom:auto!important}

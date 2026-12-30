@@ -877,7 +877,7 @@ body{background:#000;color:#fff;-webkit-font-smoothing:antialiased;}
 <link rel="stylesheet" href="/tema-ouro.css"/>
 <script src="/videos/auto.js"></script>
 <script src="/foto-copia.js?v=1"></script><script src="/fotos-reserva.js"></script>
-<link rel="stylesheet" href="/estilo-noir-paginas.css?v=4"><link rel="stylesheet" href="/estilo-portal-paginas.css?v=3"><script src="/icones.js?v=1" defer></script><link rel="stylesheet" href="/painel-real.css?v=4"></head>
+<link rel="stylesheet" href="/estilo-noir-paginas.css?v=4"><link rel="stylesheet" href="/estilo-portal-paginas.css?v=3"><script src="/icones.js?v=1" defer></script><link rel="stylesheet" href="/painel-real.css?v=7"></head>
 <body class="pg-imovel">
 
 <!-- ══ NAVBAR ══ -->
@@ -1089,7 +1089,7 @@ function normCod(s){
 /* ── Fotos ── */
 function getFotos(d){
   var arr = [];
-  if(d.fotoDestaque && d.fotoDestaque.startsWith('http')) arr.push(d.fotoDestaque);
+  if(d.fotoDestaque && d.fotoDestaque.startsWith('http') && !(d.fotos && /\/capa-logo\.jpg$/.test(d.fotoDestaque))) arr.push(d.fotoDestaque);
   if(d.fotos){
     var lista = Array.isArray(d.fotos) ? d.fotos : Object.values(d.fotos);
     lista.filter(Boolean).forEach(function(u){ if(u && u !== d.fotoDestaque) arr.push(u); });
