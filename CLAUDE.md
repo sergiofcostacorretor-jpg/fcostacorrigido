@@ -80,3 +80,7 @@ O visual vem de camadas CSS carregadas por último (só aparência, sem mexer na
 - Não repetir informação nem criar seção nova sem ele pedir. Saíram da inicial: números, destaques repetidos (o "Destaque" do painel vem primeiro na lista), bairros, galeria, blog, "como trabalho" e compartilhar. Galeria e blog continuam no menu e em "Ver todos os serviços".
 - `home-simples.css` é o último CSS da inicial. Teclas em prata; cor só no WhatsApp (verde) e na ação principal (dourado).
 - As 13 páginas de região ficam no rodapé (`#regioes`, recolhido), para o Google continuar achando.
+
+## Costinha, o mascote (01/01/2027, pedido do Sérgio: "não quero vídeo, somente o mascote")
+- `costinha.js` põe o Costinha (`costinha.webp`) apontando para uma plaquinha com recado curto na inicial, Comprar, Alugar, Lançamentos, Financiamento e Anuncie. Uma vez por página, parado, sem vídeo. Recados na lista `RECADOS`.
+- Ele aponta para a esquerda e não pode ser espelhado (a placa FCOSTA ficaria ao contrário): o texto fica sempre à esquerda dele.
