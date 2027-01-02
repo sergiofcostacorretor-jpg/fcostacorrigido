@@ -83,4 +83,5 @@ O visual vem de camadas CSS carregadas por último (só aparência, sem mexer na
 
 ## Costinha, o mascote (01/01/2027, pedido do Sérgio: "não quero vídeo, somente o mascote")
 - `costinha.js` põe o Costinha (`costinha.webp`) apontando para uma plaquinha com recado curto na inicial, Comprar, Alugar, Lançamentos, Financiamento e Anuncie. Uma vez por página, parado, sem vídeo. Recados na lista `RECADOS`.
+- 02/01/2027 (pedido do Sérgio): ele ensina o caminho em TODAS as páginas públicas, com recado próprio e, se ajudar, um botão para o próximo passo. Quem carrega o `costinha.js` é o `inicio.js`; página nova: só uma linha em `RECADOS` (geradas: `GRUPOS`). Ferramentas internas não têm recado.
 - Ele aponta para a esquerda e não pode ser espelhado (a placa FCOSTA ficaria ao contrário): o texto fica sempre à esquerda dele.
