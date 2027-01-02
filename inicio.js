@@ -41,5 +41,12 @@
     window.addEventListener('resize', altura);
     window.addEventListener('load', altura);
   }
+  /* Costinha ensinando o caminho (02/01/2027): o costinha.js só aparece nas páginas que têm recado */
+  function costinha() {
+    if (document.querySelector('script[src*="costinha.js"]')) return;
+    var c = document.createElement('script'); c.src = '/costinha.js?v=2'; document.body.appendChild(c);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', costinha); else costinha();
+
   if (document.body) por(); else document.addEventListener('DOMContentLoaded', por);
 })();
