@@ -9,7 +9,9 @@
     'alugar': ['main.imoveis-wrap', 'antes', 'Procurando para alugar?', 'Conte o que precisa. O Sérgio procura para você.'],
     'lancamentos': ['main.imoveis-wrap', 'antes', 'Olha só os lançamentos!', 'Toque na foto para conhecer cada um.'],
     'financiamento': ['.hero', 'depois', 'Financiar é mais simples com ajuda!', 'Simule aqui e tire suas dúvidas com o Sérgio.'],
-    'anuncie': ['#form', 'antes', 'Vamos anunciar o seu imóvel!', 'Preencha a ficha aqui embaixo. É rápido.']
+    'anuncie': ['#form', 'antes', 'Vamos anunciar o seu imóvel!', 'Preencha a ficha aqui embaixo. É rápido.'],
+    'cdhu': ['main .btn', 'depois', 'Imóvel da CDHU? Eu explico!', 'Leia com calma e tire suas dúvidas com o Sérgio.'],
+    'servicos': ['main .btn', 'depois', 'Deixa que a gente ajuda!', 'Veja o que separar para cada serviço.']
   };
   var IMG = '/costinha.webp?v=1';
   var pg = location.pathname.replace(/^\/|\/$/g, '').replace(/(^|\/)index(\.html)?$/, '').replace(/\.html$/, '');
